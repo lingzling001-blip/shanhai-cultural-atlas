@@ -175,10 +175,65 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .costume-viewer-grid[data-reference="missing"]{grid-template-columns:minmax(0,390px);justify-content:center}
 .costume-viewer-reference h3{font-size:1rem;margin:0 0 8px;color:#354a3c}
 .costume-viewer-reference .costume-reference-note{margin:0;color:#5c4e3c;line-height:1.65;font-size:.89rem}
+
+#home.hero{min-height:760px;height:min(940px,100svh);max-height:none;grid-template-columns:minmax(0,1fr);position:relative;padding:112px 8vw 160px;background:radial-gradient(ellipse at 74% 47%,#384d42 0%,#232f28 43%,#111710 78%);isolation:isolate}
+#home.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(ellipse at 73% 57%,#99603344,transparent 43%),linear-gradient(140deg,#101623 35%,#1d2c3b 72%,#192019);transition:opacity .75s ease}
+#home.hero[data-lighting="night"]:before{opacity:1}
+#home.hero:after{z-index:1;background:linear-gradient(90deg,#111710 0%,#111710a8 29%,transparent 55%),linear-gradient(0deg,#101711 0%,transparent 31%)}
+#home #world{inset:6% 0 13% 32%;background-position:center 48%}
+#home .hero-copy{width:min(100%,480px);max-width:none}
+.home-kicker{color:#e6c88b;font-size:.85rem;letter-spacing:.17em;margin:0 0 .55rem}
+#home h1{font-size:clamp(65px,8.6vw,136px);line-height:.96;letter-spacing:.08em;margin:.12em 0 .2em}
+#home .intro{font-size:1.02rem;line-height:1.85;color:#eee2ca;max-width:360px;margin:0 0 1.4rem}
+.home-actions .btn{display:inline-flex;align-items:center;justify-content:center;font-size:.88rem;min-height:43px;letter-spacing:.05em;padding:8px 15px}
+.home-actions #tower-lighting{box-shadow:0 0 22px #bb8e4240}.home-scene-status{min-height:1.55em;color:#e8cca0;font-size:.87rem;margin:10px 0 0}
+.home-scene-caption{position:absolute;z-index:4;right:8vw;bottom:119px;text-align:right;color:#eadaca}.home-scene-caption>a{font-size:.91rem;text-decoration:underline;text-underline-offset:4px}
+.home-scene-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px;font-size:.77rem;color:#cbbba6}
+.home-scene-tools .scene-controls{margin:0}.home-scene-tools button{font:inherit;background:#1017109e;border:1px solid #aa97707d;color:#f0e1ca;padding:4px 7px}
+.home-exhibit-links{position:absolute;z-index:4;left:8vw;right:8vw;bottom:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #9d98787d;border-bottom:1px solid #9d98784a;background:#141e17aa}
+.home-exhibit-links a{padding:10px 12px;color:#f3e5c7;font-size:.94rem;line-height:1.45}.home-exhibit-links a+a{border-left:1px solid #a798713e}.home-exhibit-links a:hover{background:#d6a65132}
+.home-exhibit-links span{display:block;color:#c7bda7;font-size:.76rem}
+@media(max-width:720px){
+  #home.hero{padding:350px 6vw 130px;height:auto;min-height:760px;align-items:end}
+  #home #world{inset:36px 0 auto;height:355px}
+  #home.hero:after{background:linear-gradient(0deg,#101711 0%,#101711 44%,transparent 62%);pointer-events:none}
+  #home h1{font-size:clamp(45px,13vw,66px);margin:.12em 0 .16em}
+  #home .intro{font-size:.92rem;margin-bottom:.8rem;line-height:1.6}
+  .home-scene-caption{top:326px;right:6vw;bottom:auto;text-shadow:0 1px 3px #121610}
+  .home-scene-caption>a{font-size:.77rem}.home-scene-tools{margin-top:4px}
+  .home-exhibit-links{left:6vw;right:6vw;bottom:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-exhibit-links a{padding:6px 8px;font-size:.82rem}.home-exhibit-links a:nth-child(3){border-left:0}.home-exhibit-links a:nth-child(n+3){border-top:1px solid #a798713e}
+  .home-exhibit-links span{font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){#home.hero:before{transition:none}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
-<section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#water-journey">体验梯田放水</a><a class="btn gold" href="#peoples">看 56 个卡通导览员</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
-<div class="ticker"><span>多元一体 ✳ 各美其美 ✳ 美美与共 ✳ 守正创新 ✳ 文化传承 ✳ 多元一体 ✳ 各美其美 ✳ 美美与共 ✳</span></div>
+<section class="hero" id="home" aria-labelledby="home-title">
+  <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意"></div>
+  <div class="hero-copy">
+    <p class="home-kicker">中华民族文化数字博物馆</p>
+    <h1 id="home-title">山海<br>经纬</h1>
+    <p class="intro">从贵州侗寨的一座鼓楼出发，走进 56 个民族的服饰、技艺与节庆。</p>
+    <div class="actions home-actions">
+      <button class="btn gold" id="tower-lighting" type="button" aria-pressed="false" hidden>点亮鼓楼</button>
+      <a class="btn home-map-link" href="#map">从地图开始</a>
+    </div>
+    <p class="home-scene-status" id="home-scene-status" role="status"></p>
+  </div>
+  <div class="home-scene-caption">
+    <a href="#featured">贵州黎平 · 肇兴鼓楼</a>
+    <div class="home-scene-tools">
+      <span class="scene-controls">拖动旋转 · 滚轮缩放</span>
+      <button type="button" id="replay" hidden>重置视角</button>
+    </div>
+  </div>
+  <nav class="home-exhibit-links" aria-label="从首页探索展馆">
+    <a href="#map">民族地图<span>按省区探索</span></a>
+    <a href="#peoples">服饰陈列<span>56 个卡通导览员</span></a>
+    <a href="#showcases">代表展台<span>从一件展品看起</span></a>
+    <a href="#water-journey">梯田沙盘<span>追踪一滴水</span></a>
+  </nav>
+</section>
 <section class="section mapsec" id="map" aria-labelledby="map-title">
   <header class="region-intro">
     <h2 id="map-title">民族文化地图</h2>
