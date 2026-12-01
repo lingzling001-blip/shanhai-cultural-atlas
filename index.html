@@ -23,7 +23,7 @@
 <section class="section experiences"><div class="head"><div><div class="label">04 / DIGITAL EXPERIENCE</div><h2>让传统，发生新的连接</h2></div><p class="lead">以数字技术连接文化知识、空间体验与视觉叙事，让传统文化以新的方式被看见。</p></div><div class="expgrid"><article class="exp"><small>01 / IMMERSIVE</small><h3>沉浸式 3D 展厅</h3><p>可拖动旋转的程序化三维亭台、山峦、云雾与粒子场景，构成数字展馆入口。</p></article><article class="exp"><small>02 / DISCOVER</small><h3>探索式文化图鉴</h3><p>专题筛选、卡片详情、地域坐标与图像内容，让观众主动探索文化线索。</p></article><article class="exp"><small>03 / NEXT CHAPTER</small><h3>可持续扩展</h3><p>后续可加入真实 GLB 文物模型、360°器物查看、传承人口述与非遗影像。</p></article></div></section>
 <div class="note">内容说明：当前为第一阶段数字展馆原型，包含程序生成的 3D 场景、网络图片与精选文化介绍。图片为氛围素材，不应视为对应民族服饰或器物的准确史料。正式发布前应替换为经授权、标注来源并由相关文化研究者核验的图像与资料。</div>
 <footer class="footer"><b>山海经纬</b><span>CHINESE ETHNIC CULTURE DIGITAL MUSEUM · 2026</span><span>多元一体 · 美美与共</span></footer>
-<div class="modal" id="modal"><div class="modalbox"><img id="mimg" alt=""><div class="modaltext"><button class="x" id="close">×</button><small id="mkicker">CULTURAL FIELD NOTES</small><h2 id="mtitle"></h2><p id="mdesc"></p><div class="tags" id="mtags"></div><div class="modelbox"><strong>3D 展品实验室 / 3D OBJECT LAB</strong><p>当前展厅已预留 3D 展品位置。下一阶段可加入经核验与授权的 GLB 模型，支持旋转、缩放和细节标注。</p></div></div></div></div>
+<div class="modal" id="modal"><div class="modalbox"><img id="mimg" alt=""><div class="modaltext"><button class="x" id="close">×</button><small id="mkicker">CULTURAL FIELD NOTES</small><h2 id="mtitle"></h2><p id="mdesc"></p><div class="tags" id="mtags"></div><div class="modelbox"><strong>3D 展品实验室 / 3D OBJECT LAB</strong><div id="artifact3d" aria-label="可拖动旋转的程序生成器物形态模型"></div><p id="artifactcaption">交互式器物形态研究模型 · 拖动旋转，滚轮缩放。此模型为数字艺术示意，不对应某件真实文物。</p></div></div></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
@@ -50,7 +50,41 @@ document.getElementById('replay').onclick=()=>{camera.position.set(10,8,16);cont
 renderer.domElement.addEventListener('pointerdown',()=>controls.autoRotate=false);
 </script>
 <script>
-const modal=document.getElementById('modal');document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{document.getElementById('mimg').src=c.querySelector('img').src;document.getElementById('mimg').alt=c.dataset.name+'文化图片';document.getElementById('mkicker').textContent='CULTURAL FIELD NOTES / '+c.dataset.name.toUpperCase();document.getElementById('mtitle').textContent=c.dataset.name;document.getElementById('mdesc').textContent=c.dataset.desc;document.getElementById('mtags').innerHTML=c.dataset.tags.split(',').map(t=>'<span>'+t+'</span>').join('');modal.classList.add('show');document.body.style.overflow='hidden'}));function close(){modal.classList.remove('show');document.body.style.overflow=''}document.getElementById('close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const modal=document.getElementById('modal');document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{document.getElementById('mimg').src=c.querySelector('img').src;document.getElementById('mimg').alt=c.dataset.name+'文化图片';document.getElementById('mkicker').textContent='CULTURAL FIELD NOTES / '+c.dataset.name.toUpperCase();document.getElementById('mtitle').textContent=c.dataset.name;document.getElementById('mdesc').textContent=c.dataset.desc;document.getElementById('mtags').innerHTML=c.dataset.tags.split(',').map(t=>'<span>'+t+'</span>').join('');modal.classList.add('show');document.body.style.overflow='hidden';window.dispatchEvent(new CustomEvent('cultural:artifact',{detail:{name:c.dataset.name}}))}));function close(){modal.classList.remove('show');document.body.style.overflow=''}document.getElementById('close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.card').forEach(c=>c.style.display=b.dataset.filter==='全部'||c.dataset.filter===b.dataset.type?'':'none')});
 const maptext={'西北':'西北地区可从丝路交流、绿洲城市、音乐艺术与多样的地方生活展开探索。','西南':'西南地区民族文化丰富，可从织染技艺、山地生活、节庆歌舞与地方建筑了解。','北方':'北方地区拥有草原、农耕与城市文化传统，可关注音乐、节庆与生产生活。','中东部':'中东部文化交汇频繁，可从地方工艺、戏曲、节庆和日常生活寻找线索。','东南':'东南地区山海相连，地方工艺、民间信俗、饮食与海洋交流构成丰富文化景观。'};document.querySelectorAll('.mapart circle').forEach(c=>c.onclick=()=>{document.getElementById('mapdesc').textContent=maptext[c.dataset.region]});
+</script><script type="module">
+import * as THREE from 'three';
+const host=document.getElementById('artifact3d');let renderer,scene,camera,object,raf,resizeObserver;
+function buildArtifact(){
+ if(!host||host.clientWidth<10)return;
+ if(renderer){renderer.dispose();host.innerHTML=''}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x121a14);
+ camera=new THREE.PerspectiveCamera(38,host.clientWidth/230,.1,50);camera.position.set(3.2,2.3,4.5);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(host.clientWidth,230);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xe8dfc7,0x382719,2));
+ const key=new THREE.DirectionalLight(0xffd99a,3);key.position.set(3,5,4);scene.add(key);
+ const bronze=new THREE.MeshStandardMaterial({color:0x987044,metalness:.78,roughness:.32});
+ const edge=new THREE.MeshStandardMaterial({color:0xd0ad70,metalness:.8,roughness:.25});
+ const dark=new THREE.MeshStandardMaterial({color:0x44301d,metalness:.55,roughness:.42});
+ object=new THREE.Group();scene.add(object);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.62,64,1,false),bronze);object.add(body);
+ for(const y of [-.27,.27]){const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.055,10,64),edge);ring.rotation.x=Math.PI/2;ring.position.y=y;object.add(ring)}
+ const top=new THREE.Mesh(new THREE.CircleGeometry(.94,64),dark);top.rotation.x=-Math.PI/2;top.position.y=.315;object.add(top);
+ for(const radius of [.34,.58,.82]){const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.018,8,64),edge);ring.rotation.x=Math.PI/2;ring.position.y=.325;object.add(ring)}
+ for(let i=0;i<24;i++){const a=i*Math.PI*2/24;const bead=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),edge);bead.position.set(Math.cos(a)*.88,.36,Math.sin(a)*.88);object.add(bead)}
+ for(let i=0;i<12;i++){const a=i*Math.PI*2/12;const stud=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),edge);stud.position.set(Math.cos(a)*1.01,0,Math.sin(a)*1.01);object.add(stud)}
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.72,.8,.13,48),dark);base.position.y=-.38;object.add(base);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshStandardMaterial({color:0x1d2a20,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.47;scene.add(floor);
+ let down=false,lastX=0,lastY=0,vel=0;
+ renderer.domElement.style.cursor='grab';
+ renderer.domElement.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);renderer.domElement.style.cursor='grabbing'});
+ renderer.domElement.addEventListener('pointermove',e=>{if(!down)return;object.rotation.y+=(e.clientX-lastX)*.012;object.rotation.x+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;vel=.002});
+ renderer.domElement.addEventListener('pointerup',()=>{down=false;renderer.domElement.style.cursor='grab'});
+ renderer.domElement.addEventListener('wheel',e=>{camera.position.z=Math.max(3,Math.min(8,camera.position.z+e.deltaY*.004))},{passive:true});
+ const tick=()=>{raf=requestAnimationFrame(tick);if(!down)object.rotation.y+=.002+vel;vel*=.985;renderer.render(scene,camera)};tick();
+ if(resizeObserver)resizeObserver.disconnect();
+ resizeObserver=new ResizeObserver(()=>{if(!host.clientWidth)return;camera.aspect=host.clientWidth/230;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,230)});resizeObserver.observe(host);
+}
+window.addEventListener('cultural:artifact',()=>{requestAnimationFrame(buildArtifact)});
 </script></body></html>
