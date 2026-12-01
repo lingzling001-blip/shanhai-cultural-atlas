@@ -22,89 +22,99 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 @media(max-width:1050px){.atlas .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.atlas .cards{grid-template-columns:1fr}.atlas .card img,.archive-cover{height:230px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker span{animation:none;padding-left:0}}
+
+[hidden]{display:none!important}
+.topic-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-block:1px solid #b9ad98}
+.topic-links{display:flex;gap:8px;flex-wrap:wrap}.topic-links a{display:inline-block;padding:8px 11px;background:#f7f1e5;border:1px solid #b9ad98;font-size:.9rem}
+.topic-toolbar label{font-weight:700;font-size:.9rem}.topic-toolbar select{margin-left:.4rem;padding:7px;color:#273427;background:#f7f1e5;border:1px solid #8e826f;font:inherit}
+.exhibit-status{margin:0;min-height:1.5em;color:#5c5145}.topic{margin:30px 0 58px}.topic:last-child{margin-bottom:0}
+.topic-head{border-left:3px solid #956839;padding-left:16px;margin-bottom:18px}.topic-head h3{font-size:clamp(1.45rem,3vw,2.15rem);margin:0;color:#283229}.topic-head p{line-height:1.8;margin:.4rem 0 0;color:#5d5146}
+#world{inset:2% 0 3% 30%;background:linear-gradient(90deg,#10140f,transparent 32%),url('assets/dong.webp') center 47% / contain no-repeat}
+#world.scene-ready{background:none}.hero:after{background:linear-gradient(90deg,#10140f 0%,#10140fee 26%,transparent 64%),linear-gradient(0deg,#10140f 0%,transparent 27%)}
+.hint{font: .85rem var(--serif);text-align:right}.hint a{text-decoration:underline;text-underline-offset:4px}.scene-controls{display:none}.hero:has(.scene-ready) .scene-controls{display:block;margin-top:6px}
+@media(max-width:720px){#world{inset:0 0 auto;height:57%}.hero{align-items:end;padding-bottom:64px}.hero:after{background:linear-gradient(0deg,#10140f 38%,#10140f15 75%)}.hero h1{font-size:clamp(45px,12vw,60px);margin:7px 0}.hero h1 br{display:none}.hero .intro{margin:10px 0 15px;line-height:1.65}.hero .scroll{display:none}.hero .hint{bottom:12px;font-size:.75rem}.scene-controls{display:none!important}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#atlas">文化图鉴</a><a href="#map">地域探索</a><a href="#spirit">文化精神</a></nav><button class="navbtn" onclick="document.querySelector('#atlas').scrollIntoView({behavior:'smooth'})">进入展馆 ↗</button></header>
-<section class="hero" id="home"><div id="world" aria-label="可拖动旋转的3D中式亭台山水场景"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><button class="btn gold" onclick="document.querySelector('#atlas').scrollIntoView({behavior:'smooth'})">探索文化图鉴 ↗</button><button class="btn" id="replay">重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint">拖动旋转 · 滚轮缩放 · 3D SCENE</div></section>
+<section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><button class="btn gold" onclick="document.querySelector('#atlas').scrollIntoView({behavior:'smooth'})">探索文化图鉴 ↗</button><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
 <div class="ticker"><span>多元一体 ✳ 各美其美 ✳ 美美与共 ✳ 守正创新 ✳ 文化传承 ✳ 多元一体 ✳ 各美其美 ✳ 美美与共 ✳</span></div>
-<section class="section atlas" id="atlas"><div class="head"><div><div class="label">01 / CULTURAL COLLECTION</div><h2>民族文化图鉴</h2></div><p class="lead">从一件器物、一处建筑或一段表演入手。每项均附观察要点和可追溯的资料出处。</p></div><div class="filters"><button class="filter active" aria-pressed="true" data-filter="全部">全部</button><button class="filter" aria-pressed="false" data-filter="服饰工艺">服饰工艺</button><button class="filter" aria-pressed="false" data-filter="音乐艺术">音乐艺术</button><button class="filter" aria-pressed="false" data-filter="节庆生活">节庆生活</button><button class="filter" aria-pressed="false" data-filter="建筑生活">建筑生活</button></div><div class="cards" id="cards">
-<article class="card" id="exhibit-miao" data-type="服饰工艺">
-<figure><img loading="lazy" src="assets/miao.webp" alt="加拿大纺织博物馆展出的贵州苗族女性头饰，20世纪中叶"><figcaption>加拿大纺织博物馆展出的贵州苗族女性头饰，20世纪中叶<small><a href="https://commons.wikimedia.org/wiki/File:Woman%27s_headdress%2C_Miao_people%2C_Guizhou_province%2C_China%2C_mid_20th_century%2C_silver%2C_glass_beads%2C_wire_-_Textile_Museum_of_Canada_-_DSC00845.JPG">图片原档 · Daderot</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · 缩放转码</small></figcaption></figure>
-<div class="exhibit-info"><p class="exhibit-group">苗族 · 服饰工艺</p><h3>贵州 · 苗族银饰</h3><p>仔细看头饰上层叠的银片和下缘的垂饰。银饰锻制涉及造型、捶打、錾刻与组装，各地的式样和佩戴场合有所不同。</p>
-<a class="source-link" href="https://www.ihchina.cn/project_details/14336/">中国非物质文化遗产网 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-potala" data-type="建筑生活">
-<figure><img loading="lazy" src="assets/potala.webp" alt="从山脚仰望拉萨布达拉宫"><figcaption>从山脚仰望拉萨布达拉宫<small><a href="https://commons.wikimedia.org/wiki/File:Potala_Palace_in_Lhasa%2C_Tibet.jpg">图片原档 · Jan Kranendonk</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption></figure>
-<div class="exhibit-info"><p class="exhibit-group">藏族 · 建筑生活</p><h3>西藏拉萨 · 布达拉宫</h3><p>布达拉宫依红山而建。白宫和红宫在建筑群中承担不同功能。观察台地、高墙和层层抬升的体量，可以读出建筑对山势的利用。</p>
-<a class="source-link" href="https://whc.unesco.org/en/list/707/">联合国教科文组织 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-morin" data-type="音乐艺术">
+<section class="section atlas" id="atlas"><div class="head"><div><div class="label">01 / CULTURAL COLLECTION</div><h2>民族文化图鉴</h2></div><p class="lead">从一件器物、一处建筑或一段表演入手。每项均附观察要点和可追溯的资料出处。</p></div><div class="topic-toolbar"><nav class="topic-links" aria-label="图鉴专题"><a href="#topic-music">音乐与舞蹈</a><a href="#topic-dress">服饰与佩饰</a><a href="#topic-craft">工艺与器物</a><a href="#topic-architecture">建筑与空间</a><a href="#topic-festival">节庆与习俗</a></nav><label for="ethnicity">按民族浏览 <select id="ethnicity"><option value="">全部民族</option><option>苗族</option><option>藏族</option><option>蒙古族</option><option>傣族</option><option>维吾尔族</option><option>彝族</option><option>朝鲜族</option><option>壮族</option><option>侗族</option></select></label></div>
+<p id="exhibit-status" class="exhibit-status" role="status"></p><section class="topic" id="topic-music" aria-labelledby="title-music"><div class="topic-head"><h3 id="title-music">音乐与舞蹈</h3><p>从马头琴的弓弦、侗族大歌的声部，到农乐舞的鼓点，听见声音如何组织表演。</p></div><div class="cards"><article class="card" id="exhibit-morin" data-ethnicity="蒙古族">
 <figure><img loading="lazy" src="assets/morin.webp" alt="日本国立民族学博物馆展出的蒙古国马头琴"><figcaption>日本国立民族学博物馆展出的蒙古国马头琴<small><a href="https://commons.wikimedia.org/wiki/File:National_Museum_of_Ethnology%2C_Osaka_-_Morin_khuur_-_Mongols.jpg">图片原档 · Yanajin33</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption></figure>
 <div class="exhibit-info"><p class="exhibit-group">蒙古族 · 音乐艺术</p><h3>器物对照 · 马头琴</h3><p>马头琴是两弦拉弦乐器。图中可辨琴首、琴弦、琴弓和共鸣箱。这里以蒙古国馆藏器物作形制对照，蒙古族在不同地区发展出不同的制琴和演奏传统。</p>
 <a class="source-link" href="https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068">联合国教科文组织 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-dai" data-type="节庆生活">
-<figure><img loading="lazy" src="assets/dai.webp" alt="西双版纳街头泼水活动"><figcaption>西双版纳街头泼水活动<small><a href="https://commons.wikimedia.org/wiki/File:Water_Splashing_Festival.jpg">图片原档 · 유신예</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption></figure>
-<div class="exhibit-info"><p class="exhibit-group">傣族 · 节庆生活</p><h3>云南西双版纳 · 泼水节</h3><p>泼水节与傣历新年相连。互相洒水表达祝福，节日期间也可见浴佛、赛龙舟等活动，各地安排随社区和场合而异。图中记录的是当代街头庆祝场景。</p>
-<a class="source-link" href="https://www.ihchina.cn/art/detail/id/10024.html">中国非物质文化遗产网 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-uyghur" data-type="音乐艺术">
+</article><article class="card" id="exhibit-uyghur" data-ethnicity="维吾尔族">
 <figure><img loading="lazy" src="assets/uyghur.webp" alt="美国凤凰城乐器博物馆的中国西北乐器展柜"><figcaption>美国凤凰城乐器博物馆的中国西北乐器展柜<small><a href="https://commons.wikimedia.org/wiki/File:Northwest_Chinese_Instruments_-_MIM_PHX_%282014-02-09_13.51.13_by_ksblack99%29.jpg">图片原档 · ksblack99</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption></figure>
 <div class="exhibit-info"><p class="exhibit-group">维吾尔族 · 音乐艺术</p><h3>新疆 · 木卡姆</h3><p>新疆维吾尔木卡姆包含歌唱、器乐与舞蹈，十二木卡姆、刀郎木卡姆等有各自的表演传统。展柜照片提供器物参照，完整的演唱、节奏和舞蹈请见教科文组织项目档案。</p>
 <a class="source-link" href="https://ich.unesco.org/en/RL/uyghur-muqam-of-xinjiang-00109?RL=00109">联合国教科文组织 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-yi" data-type="服饰工艺">
-<figure><img loading="lazy" src="assets/yi.webp" alt="云南民族博物馆展出的彝族漆器"><figcaption>云南民族博物馆展出的彝族漆器<small><a href="https://commons.wikimedia.org/wiki/File:Tools_and_utensils_in_the_Yunnan_Nationalities_Museum_-_DSC03627.jpg">图片原档 · Daderot</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption></figure>
-<div class="exhibit-info"><p class="exhibit-group">彝族 · 服饰工艺</p><h3>西南 · 彝族漆器</h3><p>从图中可观察黑、红、黄三色的组合，以及器口和器身上的分带纹饰。四川凉山也有彝族漆器髹饰传统，选材、制胎、髹漆和彩绘共同决定器物的外观与用途。</p>
-<a class="source-link" href="https://www.ihchina.cn/project_details/14552.html">中国非物质文化遗产网 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-korean" data-type="音乐艺术">
-<figure><div class="archive-cover">农乐舞<span>联合国教科文组织档案</span></div><figcaption>联合国教科文组织项目影像<small>影像由联合国教科文组织项目档案提供。</small></figcaption></figure>
-<div class="exhibit-info"><p class="exhibit-group">朝鲜族 · 音乐艺术</p><h3>东北 · 朝鲜族农乐舞</h3><p>农乐舞结合打击乐、舞蹈和集体队形。观看项目影像时，可以关注鼓点如何组织动作，以及表演者如何转动带长飘带的象帽。图鉴所述项目为中国朝鲜族农乐舞。</p>
-<a class="source-link" href="https://ich.unesco.org/en/RL/farmers-dance-of-china-s-korean-ethnic-group-00213?RL=00213">联合国教科文组织 · 观看项目影像</a></div>
-</article>
-<article class="card" id="exhibit-zhuang" data-type="服饰工艺">
-<figure><img loading="lazy" src="assets/zhuang.webp" alt="用于织造壮锦的大型织机"><figcaption>用于织造壮锦的大型织机<small><a href="https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%9E%8B%E5%A3%AE%E9%94%A6%E6%9C%BA_4072.jpg">图片原档 · Cangminzho</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption></figure>
-<div class="exhibit-info"><p class="exhibit-group">壮族 · 服饰工艺</p><h3>广西 · 壮锦织造</h3><p>壮锦纹样通过经纬交织形成。观察织机的经线和提花装置，可以理解织工如何选择经线，让彩纬按顺序形成重复纹样。广西不同产地保有各自的织造传统。</p>
-<a class="source-link" href="https://www.ihchina.cn/project_details/14288/">中国非物质文化遗产网 · 查看项目档案</a></div>
-</article>
-<article class="card" id="exhibit-dong" data-type="音乐艺术">
+</article><article class="card" id="exhibit-dong" data-ethnicity="侗族">
 <figure><img loading="lazy" src="assets/dong.webp" alt="贵州黎平肇兴侗寨鼓楼"><figcaption>贵州黎平肇兴侗寨鼓楼<small><a href="https://commons.wikimedia.org/wiki/File:ZhaoxingDrumTower.jpg">图片原档 · Doron</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption></figure>
 <div class="exhibit-info"><p class="exhibit-group">侗族 · 音乐艺术</p><h3>贵州黔东南 · 侗族大歌</h3><p>侗族大歌以多声部集体演唱见长，常以无伴奏形式呈现。鼓楼是侗寨公共活动空间之一，图中的肇兴鼓楼帮助读者认识这一文化环境。具体的声部配合可在非遗档案中聆听。</p>
 <a class="source-link" href="https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202?RL=00202">联合国教科文组织 · 查看项目档案</a></div>
-</article>
-</div></section>
+</article><article class="card" id="exhibit-korean" data-ethnicity="朝鲜族">
+<figure><div class="archive-cover">农乐舞<span>联合国教科文组织档案</span></div><figcaption>联合国教科文组织项目影像<small>影像由联合国教科文组织项目档案提供。</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">朝鲜族 · 音乐艺术</p><h3>东北 · 朝鲜族农乐舞</h3><p>农乐舞结合打击乐、舞蹈和集体队形。观看项目影像时，可以关注鼓点如何组织动作，以及表演者如何转动带长飘带的象帽。图鉴所述项目为中国朝鲜族农乐舞。</p>
+<a class="source-link" href="https://ich.unesco.org/en/RL/farmers-dance-of-china-s-korean-ethnic-group-00213?RL=00213">联合国教科文组织 · 观看项目影像</a></div>
+</article></div></section><section class="topic" id="topic-dress" aria-labelledby="title-dress"><div class="topic-head"><h3 id="title-dress">服饰与佩饰</h3><p>从衣片、边饰和佩戴位置入手，观察材料、工艺与穿着场合。</p></div><div class="cards"><article class="card" id="exhibit-jacket" data-ethnicity="苗族"><figure><img loading="lazy" src="assets/jacket.webp" alt="贵州黄平苗族节庆女上衣，袖口和襟边饰有纹样"><figcaption>贵州黄平苗族节庆女上衣，20 世纪，加拿大纺织博物馆展品<small><a href="https://commons.wikimedia.org/wiki/File:Woman%27s_festive_jacket%2C_Miao_people%2C_Huangping_county%2C_Guizhou_province%2C_China%2C_20th_century%2C_cotton%2C_silk%2C_metal_foil%2C_metal_sequin_-_Textile_Museum_of_Canada_-_DSC00842.JPG">图片原档 · Daderot</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · 缩放转码</small></figcaption></figure><div class="exhibit-info"><p class="exhibit-group">苗族 · 服饰</p><h3>黄平苗族节庆女上衣</h3><p>棉、丝与金属亮片共同构成层次。可对照袖口和衣缘的装饰，并和同展的银饰头饰比较柔性织物与金属配件的用法。</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Woman%27s_festive_jacket%2C_Miao_people%2C_Huangping_county%2C_Guizhou_province%2C_China%2C_20th_century%2C_cotton%2C_silk%2C_metal_foil%2C_metal_sequin_-_Textile_Museum_of_Canada_-_DSC00842.JPG">查看藏品照片与材料记录</a></div></article><article class="card" id="exhibit-miao" data-ethnicity="苗族">
+<figure><img loading="lazy" src="assets/miao.webp" alt="加拿大纺织博物馆展出的贵州苗族女性头饰，20世纪中叶"><figcaption>加拿大纺织博物馆展出的贵州苗族女性头饰，20世纪中叶<small><a href="https://commons.wikimedia.org/wiki/File:Woman%27s_headdress%2C_Miao_people%2C_Guizhou_province%2C_China%2C_mid_20th_century%2C_silver%2C_glass_beads%2C_wire_-_Textile_Museum_of_Canada_-_DSC00845.JPG">图片原档 · Daderot</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · 缩放转码</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">苗族 · 服饰工艺</p><h3>贵州 · 苗族银饰</h3><p>仔细看头饰上层叠的银片和下缘的垂饰。银饰锻制涉及造型、捶打、錾刻与组装，各地的式样和佩戴场合有所不同。</p>
+<a class="source-link" href="https://www.ihchina.cn/project_details/14336/">中国非物质文化遗产网 · 查看项目档案</a></div>
+</article><article class="card" id="exhibit-chuba" data-ethnicity="藏族"><figure><img loading="lazy" src="assets/chuba.webp" alt="大都会艺术博物馆藏藏式长袍"><figcaption>大都会艺术博物馆藏藏式长袍，馆藏编号 62.206<small><a href="https://commons.wikimedia.org/wiki/File:MET_62_206_F.jpeg">图片原档 · 大都会艺术博物馆</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · 缩放转码</small></figcaption></figure><div class="exhibit-info"><p class="exhibit-group">藏族 · 服饰</p><h3>藏式长袍（chuba）</h3><p>从长袍的衣身、袖形与衣缘看裁剪和装饰。档案将这件服饰归为贵族用袍，可结合馆藏说明了解这一特定服饰类型。</p><a class="source-link" href="https://commons.wikimedia.org/wiki/File:MET_62_206_F.jpeg">查看藏品照片与馆藏编号</a></div></article></div></section><section class="topic" id="topic-craft" aria-labelledby="title-craft"><div class="topic-head"><h3 id="title-craft">工艺与器物</h3><p>从成品回看工具和手法。织机的经纬交错与漆器的分层髹饰，各自留下怎样的痕迹？</p></div><div class="cards"><article class="card" id="exhibit-zhuang" data-ethnicity="壮族">
+<figure><img loading="lazy" src="assets/zhuang.webp" alt="用于织造壮锦的大型织机"><figcaption>用于织造壮锦的大型织机<small><a href="https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%9E%8B%E5%A3%AE%E9%94%A6%E6%9C%BA_4072.jpg">图片原档 · Cangminzho</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">壮族 · 服饰工艺</p><h3>广西 · 壮锦织造</h3><p>壮锦纹样通过经纬交织形成。观察织机的经线和提花装置，可以理解织工如何选择经线，让彩纬按顺序形成重复纹样。广西不同产地保有各自的织造传统。</p>
+<a class="source-link" href="https://www.ihchina.cn/project_details/14288/">中国非物质文化遗产网 · 查看项目档案</a></div>
+</article><article class="card" id="exhibit-yi" data-ethnicity="彝族">
+<figure><img loading="lazy" src="assets/yi.webp" alt="云南民族博物馆展出的彝族漆器"><figcaption>云南民族博物馆展出的彝族漆器<small><a href="https://commons.wikimedia.org/wiki/File:Tools_and_utensils_in_the_Yunnan_Nationalities_Museum_-_DSC03627.jpg">图片原档 · Daderot</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">彝族 · 服饰工艺</p><h3>西南 · 彝族漆器</h3><p>从图中可观察黑、红、黄三色的组合，以及器口和器身上的分带纹饰。四川凉山也有彝族漆器髹饰传统，选材、制胎、髹漆和彩绘共同决定器物的外观与用途。</p>
+<a class="source-link" href="https://www.ihchina.cn/project_details/14552.html">中国非物质文化遗产网 · 查看项目档案</a></div>
+</article></div></section><section class="topic" id="topic-architecture" aria-labelledby="title-architecture"><div class="topic-head"><h3 id="title-architecture">建筑与空间</h3><p>对照红山上的宫堡和侗寨中的鼓楼，观察地形、结构与公共活动怎样联系。</p></div><div class="cards"><article class="card" id="exhibit-potala" data-ethnicity="藏族">
+<figure><img loading="lazy" src="assets/potala.webp" alt="从山脚仰望拉萨布达拉宫"><figcaption>从山脚仰望拉萨布达拉宫<small><a href="https://commons.wikimedia.org/wiki/File:Potala_Palace_in_Lhasa%2C_Tibet.jpg">图片原档 · Jan Kranendonk</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">藏族 · 建筑生活</p><h3>西藏拉萨 · 布达拉宫</h3><p>布达拉宫依红山而建。白宫和红宫在建筑群中承担不同功能。观察台地、高墙和层层抬升的体量，可以读出建筑对山势的利用。</p>
+<a class="source-link" href="https://whc.unesco.org/en/list/707/">联合国教科文组织 · 查看项目档案</a></div>
+</article><article class="card" id="exhibit-dong-architecture" data-ethnicity="侗族">
+<figure><img loading="lazy" src="assets/dong.webp" alt="贵州黎平肇兴侗寨鼓楼"><figcaption>贵州黎平肇兴侗寨鼓楼<small><a href="https://commons.wikimedia.org/wiki/File:ZhaoxingDrumTower.jpg">图片原档 · Doron</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">侗族 · 建筑空间</p><h3>贵州黎平 · 肇兴鼓楼</h3><p>鼓楼是侗寨公共活动空间之一。结合首页模型观察实景中的多层屋檐、木柱和底层空间，理解鼓楼怎样为聚集与交流提供场所。</p>
+<a class="source-link" href="https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202?RL=00202">联合国教科文组织 · 查看项目档案</a></div>
+</article></div></section><section class="topic" id="topic-festival" aria-labelledby="title-festival"><div class="topic-head"><h3 id="title-festival">节庆与习俗</h3><p>从节日现场出发，了解庆祝活动如何随地区、场合与社区习惯变化。</p></div><div class="cards"><article class="card" id="exhibit-dai" data-ethnicity="傣族">
+<figure><img loading="lazy" src="assets/dai.webp" alt="西双版纳街头泼水活动"><figcaption>西双版纳街头泼水活动<small><a href="https://commons.wikimedia.org/wiki/File:Water_Splashing_Festival.jpg">图片原档 · 유신예</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption></figure>
+<div class="exhibit-info"><p class="exhibit-group">傣族 · 节庆生活</p><h3>云南西双版纳 · 泼水节</h3><p>泼水节与傣历新年相连。互相洒水表达祝福，节日期间也可见浴佛、赛龙舟等活动，各地安排随社区和场合而异。图中记录的是当代街头庆祝场景。</p>
+<a class="source-link" href="https://www.ihchina.cn/art/detail/id/10024.html">中国非物质文化遗产网 · 查看项目档案</a></div>
+</article><article class="card" id="exhibit-naadam" data-ethnicity="蒙古族"><div class="archive-cover" aria-hidden="true">那达慕<span>国家级非物质文化遗产代表性项目</span></div><div class="exhibit-info"><p class="exhibit-group">蒙古族 · 节庆与习俗</p><h3>内蒙古 · 那达慕</h3><p>那达慕是蒙古族传统群众性集会。摔跤、赛马、射箭是常见的竞技内容。浏览项目档案时，可留意竞技项目如何同当地节庆和社区交往结合。</p><a class="source-link" href="https://www.ihchina.cn/project_details/15008/">中国非物质文化遗产网 · 查看项目档案</a></div></article></div></section></section>
 <section class="section mapsec" id="map"><div class="mapgrid"><div class="mapcopy"><div class="label">02 / LAND & PEOPLE</div><h2>循着山河<br>遇见文化</h2><p>地域环境与历史交流塑造了丰富多样的文化表达。点击示意坐标，发现不同地区的文化线索。此图为互动概念示意，并非行政区划地图。</p><p id="mapdesc">选择一个坐标，开启一段地域文化探索。</p></div><div class="mapart"><svg viewBox="0 0 500 380" role="img" aria-label="文化地域示意图"><path d="M90 90 140 55 180 70 220 40 260 65 300 42 340 65 370 60 395 88 430 92 450 130 430 165 455 195 430 230 440 265 405 285 385 320 350 320 330 350 295 340 265 365 235 345 210 365 185 335 150 340 135 310 100 300 85 265 55 250 68 215 40 190 60 155 50 125Z"/><g fill="none"><path d="m100 100 65 35 40-65m-40 65 20 65-40 45m40-45 70-30 40-40 45-55m-155 125 65 55 65-20 55-35 65-55m-220 110 55 80 65-20 55 35"/></g><g><circle cx="130" cy="135" r="7" data-region="西北"/><text x="85" y="125">西北</text><circle cx="190" cy="275" r="7" data-region="西南"/><text x="145" y="300">西南</text><circle cx="315" cy="105" r="7" data-region="北方"/><text x="330" y="98">北方</text><circle cx="360" cy="225" r="7" data-region="中东部"/><text x="375" y="230">中东部</text><circle cx="410" cy="290" r="7" data-region="东南"/><text x="420" y="310">东南</text></g></svg></div></div></section>
 <section class="section story" id="spirit"><aside class="reading"><h3>怎样读一张文化照片</h3><ol><li>先看拍摄对象和地点。展馆所在地与器物的原产地可能不同。</li><li>再观察材料、结构或使用场景。展柜里的器物和节庆现场提供的线索各不相同。</li><li>沿图注查阅原档，核对作者、授权和背景资料。</li></ol></aside><div><div class="label" style="color:#916d3e">03 / SHARED ROOTS, DIVERSE BLOOMS</div><h2>各美其美<br>美美与共</h2><p>中华民族文化不是单一的色彩，而是一幅由不同地域、语言、技艺与生活经验共同绘成的长卷。每一种文化都有值得被认真理解与珍视的独特表达。</p><p>在交流、交融与共同创造中，多样性成为中华文化生生不息的力量。</p></div></section>
-<section class="section experiences"><div class="head"><div><div class="label">04 / DIGITAL EXPERIENCE</div><h2>让传统，发生新的连接</h2></div><p class="lead">以数字技术连接文化知识、空间体验与视觉叙事，让传统文化以新的方式被看见。</p></div><div class="expgrid"><article class="exp"><small>01 / IMMERSIVE</small><h3>沉浸式 3D 展厅</h3><p>可拖动旋转的程序化三维亭台、山峦、云雾与粒子场景，构成数字展馆入口。</p></article><article class="exp"><small>02 / DISCOVER</small><h3>探索式文化图鉴</h3><p>专题筛选、卡片详情、地域坐标与图像内容，让观众主动探索文化线索。</p></article><article class="exp"><small>03 / NEXT CHAPTER</small><h3>查阅资料原档</h3><p>通过展项档案查阅文化遗产项目，可从图注追溯照片的作者和授权。</p></article></div></section>
-<div class="note">图鉴聚焦具体器物、场地和文化项目。照片的作者、授权与原档均列在图注中。首页亭台山水为程序生成的数字场景。</div>
+<section class="section experiences"><div class="head"><div><div class="label">04 / DIGITAL EXPERIENCE</div><h2>让传统，发生新的连接</h2></div><p class="lead">以数字技术连接文化知识、空间体验与视觉叙事，让传统文化以新的方式被看见。</p></div><div class="expgrid"><article class="exp"><small>01 / IMMERSIVE</small><h3>沉浸式 3D 展厅</h3><p>旋转观察侗族鼓楼示意中的石台、木柱、逐层收分的屋顶和翘起的檐角。</p></article><article class="exp"><small>02 / DISCOVER</small><h3>探索式文化图鉴</h3><p>专题筛选、卡片详情、地域坐标与图像内容，让观众主动探索文化线索。</p></article><article class="exp"><small>03 / NEXT CHAPTER</small><h3>查阅资料原档</h3><p>通过展项档案查阅文化遗产项目，可从图注追溯照片的作者和授权。</p></article></div></section>
+<div class="note">图鉴聚焦具体器物、场地和文化项目。照片的作者、授权与原档均列在图注中。首页鼓楼为参考贵州黎平肇兴侗寨鼓楼照片制作的三维示意，建筑尺寸、层数和细部经过简化。</div>
 <footer class="footer"><b>山海经纬</b><span>CHINESE ETHNIC CULTURE DIGITAL MUSEUM · 2026</span><span>多元一体 · 美美与共</span></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
-const host=document.getElementById('world');const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x111810,.027);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,150);camera.position.set(10,8,16);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,2,0);controls.enableDamping=true;controls.dampingFactor=.05;controls.minDistance=8;controls.maxDistance=28;controls.maxPolarAngle=Math.PI*.48;controls.autoRotate=true;controls.autoRotateSpeed=.35;
-scene.add(new THREE.HemisphereLight(0xd9e5d0,0x32251b,2));const key=new THREE.DirectionalLight(0xffd79a,3.5);key.position.set(7,12,8);key.castShadow=true;scene.add(key);const rim=new THREE.PointLight(0x8eaf9a,35,30);rim.position.set(-8,6,-5);scene.add(rim);
-const mat=(color,rough=.72,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const jade=mat(0x304d3b),jade2=mat(0x49634a),dark=mat(0x352a20),gold=mat(0xc9a66b,.34,.72),wall=mat(0xb9a27a),red=mat(0x762e22);
-const ground=new THREE.Mesh(new THREE.CircleGeometry(28,96),mat(0x18241b));ground.rotation.x=-Math.PI/2;ground.position.y=-.28;ground.receiveShadow=true;scene.add(ground);
-function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function roof(parent,w,d,y,material){const g=new THREE.Group();const base=new THREE.Mesh(new THREE.ConeGeometry(w*.78,.78,4,1),material);base.rotation.y=Math.PI/4;base.scale.set(1,.72,d/w);base.position.y=y;g.add(base);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.1,.16,.2,8),gold);cap.position.y=y+.4;g.add(cap);parent.add(g);return g}
-function pavilion(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);box(g,4,.35,3.4,dark,0,2.7,0);box(g,3.6,1.9,3,wall,0,1.55,0);for(const a of [-1.55,1.55])for(const b of [-1.25,1.25])box(g,.16,2.5,.16,red,a,1.35,b);roof(g,4.9,4.2,3.3,red);roof(g,3.8,3.4,3.82,gold);for(let i=-1;i<=1;i++)box(g,.08,1.5,.08,gold,i*1.15,1.55,1.53);scene.add(g);return g}
-pavilion(0,0,1);pavilion(-5,-4,.56);pavilion(5,-5,.42);
-function hill(x,z,sx,sy,sz,color){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat(color));m.position.set(x,sy*.38,z);m.scale.set(sx,sy,sz);m.castShadow=true;scene.add(m)}
-hill(-9,-4,5,4,3,0x314634);hill(9,-7,6,5,4,0x273e32);hill(-8,5,5,5,4,0x40533b);hill(8,5,6,4,4,0x344b38);hill(0,-11,9,4,4,0x253b30);
-function lantern(x,y,z){const g=new THREE.Group();const core=new THREE.Mesh(new THREE.SphereGeometry(.22,16,16),new THREE.MeshStandardMaterial({color:0xe9a64c,emissive:0xd77b25,emissiveIntensity:2}));g.add(core);const ring=new THREE.Mesh(new THREE.TorusGeometry(.26,.035,8,24),gold);g.add(ring);g.position.set(x,y,z);scene.add(g);return g}
-const lights=Array.from({length:15},(_,i)=>lantern((Math.random()-.5)*18,2+Math.random()*7,(Math.random()-.5)*16));
-const pts=new THREE.BufferGeometry(),arr=[];for(let i=0;i<1800;i++){arr.push((Math.random()-.5)*42,Math.random()*17,(Math.random()-.5)*38)}pts.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const stars=new THREE.Points(pts,new THREE.PointsMaterial({color:0xd9c18b,size:.045,transparent:true,opacity:.7}));scene.add(stars);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();lights.forEach((l,i)=>{l.position.y+=Math.sin(t*.8+i)*.0018;l.rotation.y=t*.25});stars.rotation.y=t*.008;controls.update();renderer.render(scene,camera)}animate();
-const resize=()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)};new ResizeObserver(resize).observe(host);
-document.getElementById('replay').onclick=()=>{camera.position.set(10,8,16);controls.target.set(0,2,0);controls.autoRotate=true};
-renderer.domElement.addEventListener('pointerdown',()=>controls.autoRotate=false);
-</script>
+<script type="module" src="heritage-scene.js"></script>
 <script>
-document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.card').forEach(c=>c.style.display=b.dataset.filter==='全部'||c.dataset.filter===b.dataset.type?'':'none')});
+const ethnicity = document.querySelector('#ethnicity');
+const topics = [...document.querySelectorAll('.topic')];
+const status = document.querySelector('#exhibit-status');
+function filterExhibits() {
+  let visible = 0;
+  for (const topic of topics) {
+    let count = 0;
+    for (const card of topic.querySelectorAll('.card')) {
+      card.hidden = Boolean(ethnicity.value && card.dataset.ethnicity !== ethnicity.value);
+      if (!card.hidden) count++;
+    }
+    visible += count;
+    topic.hidden = count === 0;
+    document.querySelector('.topic-links a[href="#' + topic.id + '"]').hidden = topic.hidden;
+  }
+  status.textContent = ethnicity.value ? '当前展示 ' + ethnicity.value + ' · ' + visible + ' 项' : '';
+}
+ethnicity.addEventListener('change', filterExhibits);
+function revealLinkedExhibit() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target || (!target.closest('.topic')?.hidden && !target.hidden)) return;
+  ethnicity.value = '';
+  filterExhibits();
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', revealLinkedExhibit);
+filterExhibits();
+revealLinkedExhibit();
 const maptext={'西北':'西北地区可从丝路交流、绿洲城市、音乐艺术与多样的地方生活展开探索。','西南':'西南地区民族文化丰富，可从织染技艺、山地生活、节庆歌舞与地方建筑了解。','北方':'北方地区拥有草原、农耕与城市文化传统，可关注音乐、节庆与生产生活。','中东部':'中东部文化交汇频繁，可从地方工艺、戏曲、节庆和日常生活寻找线索。','东南':'东南地区山海相连，地方工艺、民间信俗、饮食与海洋交流构成丰富文化景观。'};document.querySelectorAll('.mapart circle').forEach(c=>c.onclick=()=>{document.getElementById('mapdesc').textContent=maptext[c.dataset.region]});
 </script>
 </body></html>
