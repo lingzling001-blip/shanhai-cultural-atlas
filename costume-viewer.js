@@ -2,7 +2,19 @@ const dialog = document.querySelector('#costume-viewer');
 const heading = dialog.querySelector('#costume-viewer-title');
 const portrait = dialog.querySelector('.costume-viewer-portrait');
 const reference = dialog.querySelector('.costume-viewer-reference');
-const closeButton = dialog.querySelector('button');
+const closeButton = dialog.querySelector('.costume-viewer-head button');
+const detailButtons = [...dialog.querySelectorAll('[data-costume-detail]')];
+
+function showDetail(view) {
+  portrait.dataset.detail = view;
+  for (const button of detailButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.costumeDetail === view));
+  }
+}
+
+for (const button of detailButtons) {
+  button.addEventListener('click', () => showDetail(button.dataset.costumeDetail));
+}
 
 document.querySelector('#peoples').addEventListener('click', event => {
   if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -18,7 +30,11 @@ document.querySelector('#peoples').addEventListener('click', event => {
   image.removeAttribute('height');
   const archive = card.querySelector('.people-reference figure').cloneNode(true);
   heading.textContent = image.alt.replace(/卡通形象$/, '');
-  portrait.replaceChildren(image, figure.querySelector('figcaption').cloneNode(true));
+  const art = document.createElement('div');
+  art.className = 'costume-viewer-art';
+  art.append(image);
+  portrait.replaceChildren(art, figure.querySelector('figcaption').cloneNode(true));
+  showDetail('full');
   reference.replaceChildren(archive);
   dialog.showModal();
   closeButton.focus();

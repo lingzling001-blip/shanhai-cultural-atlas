@@ -157,6 +157,20 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .costume-viewer-portrait figcaption{display:grid;gap:5px;padding:9px 11px;line-height:1.55;font-size:.85rem}.costume-viewer-portrait a{text-decoration:underline;color:#35503a}
 .costume-viewer-reference .people-pattern img,.costume-viewer-reference .people-pattern svg{max-height:46dvh;object-fit:contain;aspect-ratio:auto}
 @media(max-width:540px){.costume-viewer-grid{grid-template-columns:1fr}.costume-viewer-portrait img{max-height:47dvh}}
+
+.costume-character{border-color:#b9a282;background:#eee2ce;box-shadow:0 5px 15px #5c493018}
+.costume-character figcaption{padding:9px 10px;border-top:1px solid #c7b495}
+.costume-zoom{background:#2c4136;border:1px solid #e4d3ad;color:#fff6df}
+#costume-viewer{background:linear-gradient(125deg,#f9f0df,#eee0c8)}
+.costume-detail-controls{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.costume-detail-controls button{border:1px solid #b8a082;background:#f7eddb;color:#46392d;padding:6px 11px;font-size:.87rem}
+.costume-detail-controls button[aria-pressed="true"]{background:#354b3e;color:#fff7e3;border-color:#354b3e}
+.costume-viewer-art{position:relative;isolation:isolate;overflow:hidden;background:#eee1cb}
+.costume-viewer-art img{transform:scale(1);transition:transform .25s ease,transform-origin .25s ease}
+.costume-viewer-portrait[data-detail="head"] img{transform:scale(2.45);transform-origin:center 30%}
+.costume-viewer-portrait[data-detail="collar"] img{transform:scale(2.45);transform-origin:center 53%}
+.costume-viewer-portrait[data-detail="hem"] img{transform:scale(2.35);transform-origin:center 77%}
+@media(prefers-reduced-motion:reduce){.costume-viewer-art img{transition:none}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#water-journey">体验梯田放水</a><a class="btn gold" href="#peoples">看 56 个卡通导览员</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
@@ -523,7 +537,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </div>
 </section>
 <section class="section peoples" id="peoples" aria-labelledby="peoples-title">
-<div class="people-intro"><h2 id="peoples-title">五十六个民族 · 卡通导览员</h2><p>从一件衣裳、一段歌声或一次相聚，看看人们怎样把手艺和记忆传给下一代。从目录选一个民族，点角色图放大看帽饰、衣襟与纹样。每个角色取材于一类地方或历史服饰，器物照片与档案也可展开对照。</p></div>
+<div class="people-intro"><h2 id="peoples-title">五十六个民族 · 卡通导览员</h2><p>从一件衣裳、一段歌声或一次相聚，看看人们怎样把手艺和记忆传给下一代。从目录选一个民族，点角色图，可切换全身、帽饰、衣襟和衣摆视角。每个角色取材于一类地方或历史服饰，器物照片与档案也可展开对照。</p></div>
 <p class="costume-context">这些角色是传统服饰示意。同一民族在不同地区、时期和场合有多种穿着。</p>
 <div class="people-search" hidden>
   <label for="people-query">查找民族</label>
@@ -1696,6 +1710,12 @@ revealLinkedExhibit();
   <div class="costume-viewer-head">
     <h2 id="costume-viewer-title"></h2>
     <form method="dialog"><button type="submit">关闭</button></form>
+  </div>
+  <div class="costume-detail-controls" role="group" aria-label="服饰局部">
+    <button type="button" data-costume-detail="full" aria-pressed="true">全身</button>
+    <button type="button" data-costume-detail="head" aria-pressed="false">帽饰</button>
+    <button type="button" data-costume-detail="collar" aria-pressed="false">衣襟</button>
+    <button type="button" data-costume-detail="hem" aria-pressed="false">衣摆</button>
   </div>
   <div class="costume-viewer-grid">
     <figure class="costume-viewer-portrait"></figure>
