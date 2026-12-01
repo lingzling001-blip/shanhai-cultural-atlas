@@ -116,10 +116,229 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .people-card.people-card--brief{grid-template-columns:minmax(0,1fr) minmax(105px,39%)}
 .people-photo img{object-fit:contain;aspect-ratio:1.08;background:#332d24}
 @media(max-width:420px){.people-card.people-card--brief{grid-template-columns:minmax(0,1fr) 109px}}
+
+.loom-exhibit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,3vw,32px);margin-top:24px;border:1px solid #77735b;background:#253128;align-items:center}
+.loom-stage{position:relative;height:360px;background:radial-gradient(ellipse at center,#4b5040,#1c2821 75%);overflow:hidden}
+.loom-stage img,.loom-stage canvas{display:block;width:100%;height:100%;object-fit:contain}.loom-stage canvas{position:absolute;inset:0}.loom-ready img{visibility:hidden}
+.loom-copy{padding:18px}.loom-copy h3{margin:0 0 9px;color:#ffe4bb;font-size:1.3rem}.loom-copy p{line-height:1.7;margin:8px 0}.loom-copy .loom-caption{color:#d4c5ae;font-size:.88rem}
+.loom-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.loom-actions button{background:#32291d;color:#ffe0a8;border:1px solid #d3a96b;padding:8px 12px}.loom-actions button:hover{background:#ddbd86;color:#211910}
+#loom-note{min-height:3.4em}
+@media(max-width:760px){.loom-exhibit{grid-template-columns:1fr;gap:0}.loom-stage{height:278px}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#showcases">浏览代表展台</a><a class="btn gold" href="#peoples">浏览民族陈列</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
 <div class="ticker"><span>多元一体 ✳ 各美其美 ✳ 美美与共 ✳ 守正创新 ✳ 文化传承 ✳ 多元一体 ✳ 各美其美 ✳ 美美与共 ✳</span></div>
+<section class="section mapsec" id="map" aria-labelledby="map-title">
+  <header class="region-intro">
+    <h2 id="map-title">民族文化地图</h2>
+    <p>选择省区查看当地展项，再进入民族陈列。各地按大致方位排列，标注的是导览涉及的地点，其中汉族以江苏的地方文化展项为浏览入口。</p>
+  </header>
+  <div class="region-layout">
+    <nav class="region-map" aria-label="按省区探索文化">
+      <a class="region-marker" href="#map-region-xinjiang" style="--col:1;--row:1">新疆</a>
+      <a class="region-marker" href="#map-region-inner-mongolia" style="--col:4;--row:1">内蒙古</a>
+      <a class="region-marker" href="#map-region-heilongjiang" style="--col:6;--row:1">黑龙江</a>
+      <a class="region-marker" href="#map-region-qinghai" style="--col:2;--row:2">青海</a>
+      <a class="region-marker" href="#map-region-gansu" style="--col:3;--row:2">甘肃</a>
+      <a class="region-marker" href="#map-region-ningxia" style="--col:4;--row:2">宁夏</a>
+      <a class="region-marker" href="#map-region-jilin" style="--col:6;--row:2">吉林</a>
+      <a class="region-marker" href="#map-region-tibet" style="--col:1;--row:3">西藏</a>
+      <a class="region-marker" href="#map-region-sichuan" style="--col:2;--row:3">四川</a>
+      <a class="region-marker" href="#map-region-jiangsu" style="--col:5;--row:3">江苏</a>
+      <a class="region-marker" href="#map-region-liaoning" style="--col:6;--row:3">辽宁</a>
+      <a class="region-marker" href="#map-region-yunnan" style="--col:2;--row:4">云南</a>
+      <a class="region-marker" href="#map-region-guizhou" style="--col:3;--row:4">贵州</a>
+      <a class="region-marker" href="#map-region-hunan" style="--col:4;--row:4">湖南</a>
+      <a class="region-marker" href="#map-region-zhejiang" style="--col:5;--row:4">浙江</a>
+      <a class="region-marker" href="#map-region-guangxi" style="--col:3;--row:5">广西</a>
+      <a class="region-marker" href="#map-region-fujian" style="--col:5;--row:5">福建</a>
+      <a class="region-marker" href="#map-region-taiwan" style="--col:6;--row:5">台湾</a>
+      <a class="region-marker" href="#map-region-hainan" style="--col:3;--row:6">海南</a>
+    </nav>
+    <div class="region-results">
+      <p class="map-sr" id="region-status" role="status"></p>
+    <section class="region-panel" id="map-region-xinjiang" aria-labelledby="map-region-xinjiang-title">
+      <h3 id="map-region-xinjiang-title">新疆</h3>
+      <p class="region-sites">喀什与新疆木卡姆传统</p>
+      <ul>
+        <li><h4><a href="#people-uyghur">维吾尔族</a></h4><p>从多帕花帽的绣纹看日常服饰，再探索木卡姆里歌、乐、舞的配合。</p><a href="#people-uyghur">查看详细陈列<span class="map-sr">：维吾尔族</span></a></li>
+        <li><h4><a href="#people-hskz">哈萨克族</a></h4><p>冬不拉上的两根弦</p><a href="#people-hskz">查看详细陈列<span class="map-sr">：哈萨克族</span></a></li>
+        <li><h4><a href="#people-kekzz">柯尔克孜族</a></h4><p>一部史诗怎样唱下去</p><a href="#people-kekzz">查看详细陈列<span class="map-sr">：柯尔克孜族</span></a></li>
+        <li><h4><a href="#people-xbz">锡伯族</a></h4><p>弓箭传统与地方生活</p><a href="#people-xbz">查看详细陈列<span class="map-sr">：锡伯族</span></a></li>
+        <li><h4><a href="#people-tjkz">塔吉克族</a></h4><p>鹰舞的动作从哪里来</p><a href="#people-tjkz">查看详细陈列<span class="map-sr">：塔吉克族</span></a></li>
+        <li><h4><a href="#people-wzbkz">乌孜别克族</a></h4><p>城市生活里的节庆与歌舞</p><a href="#people-wzbkz">查看详细陈列<span class="map-sr">：乌孜别克族</span></a></li>
+        <li><h4><a href="#people-elsz">俄罗斯族</a></h4><p>俄语歌谣如何在家庭流传</p><a href="#people-elsz">查看详细陈列<span class="map-sr">：俄罗斯族</span></a></li>
+        <li><h4><a href="#people-ttez">塔塔尔族</a></h4><p>萨班节里的竞技和聚会</p><a href="#people-ttez">查看详细陈列<span class="map-sr">：塔塔尔族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-inner-mongolia" aria-labelledby="map-region-inner-mongolia-title">
+      <h3 id="map-region-inner-mongolia-title">内蒙古</h3>
+      <p class="region-sites">内蒙古那达慕</p>
+      <ul>
+        <li><h4><a href="#people-mongol">蒙古族</a></h4><p>观看那达慕中的摔跤、赛马和射箭，再到音乐展项辨认马头琴的琴首和弓弦。</p><a href="#people-mongol">查看详细陈列<span class="map-sr">：蒙古族</span></a></li>
+        <li><h4><a href="#people-dwz">达斡尔族</a></h4><p>听口弦上的细微变化</p><a href="#people-dwz">查看详细陈列<span class="map-sr">：达斡尔族</span></a></li>
+        <li><h4><a href="#people-ewkz">鄂温克族</a></h4><p>从驯鹿看森林生活</p><a href="#people-ewkz">查看详细陈列<span class="map-sr">：鄂温克族</span></a></li>
+        <li><h4><a href="#people-elcz">鄂伦春族</a></h4><p>桦树皮怎样做成器物</p><a href="#people-elcz">查看详细陈列<span class="map-sr">：鄂伦春族</span></a></li>
+        <li><h4><a href="#people-elsz">俄罗斯族</a></h4><p>俄语歌谣如何在家庭流传</p><a href="#people-elsz">查看详细陈列<span class="map-sr">：俄罗斯族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-heilongjiang" aria-labelledby="map-region-heilongjiang-title">
+      <h3 id="map-region-heilongjiang-title">黑龙江</h3>
+      <p class="region-sites">赫哲族伊玛堪</p>
+      <ul>
+        <li><h4><a href="#people-hezhen">赫哲族</a></h4><p>沿档案听传承者如何用赫哲语交替说唱，并在陈列中观察鱼皮衣的边饰。</p><a href="#people-hezhen">查看详细陈列<span class="map-sr">：赫哲族</span></a></li>
+        <li><h4><a href="#people-elcz">鄂伦春族</a></h4><p>桦树皮怎样做成器物</p><a href="#people-elcz">查看详细陈列<span class="map-sr">：鄂伦春族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-jilin" aria-labelledby="map-region-jilin-title">
+      <h3 id="map-region-jilin-title">吉林</h3>
+      <p class="region-sites">延边朝鲜族自治州</p>
+      <ul>
+        <li><h4><a href="#people-korean">朝鲜族</a></h4><p>跟随农乐舞的鼓点观察队形变化，以及象帽飘带怎样随舞步转动。</p><a href="#people-korean">查看详细陈列<span class="map-sr">：朝鲜族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-tibet" aria-labelledby="map-region-tibet-title">
+      <h3 id="map-region-tibet-title">西藏</h3>
+      <p class="region-sites">拉萨与藏式服饰</p>
+      <ul>
+        <li><h4><a href="#people-tibetan">藏族</a></h4><p>看布达拉宫如何依红山层层展开，再观察藏式长袍的衣身纹样。</p><a href="#people-tibetan">查看详细陈列<span class="map-sr">：藏族</span></a></li>
+        <li><h4><a href="#people-mbz">门巴族</a></h4><p>竹编如何应对日常搬运</p><a href="#people-mbz">查看详细陈列<span class="map-sr">：门巴族</span></a></li>
+        <li><h4><a href="#people-lbz">珞巴族</a></h4><p>从竹藤器看地方材料的用法</p><a href="#people-lbz">查看详细陈列<span class="map-sr">：珞巴族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-sichuan" aria-labelledby="map-region-sichuan-title">
+      <h3 id="map-region-sichuan-title">四川</h3>
+      <p class="region-sites">凉山漆器与四川羌年</p>
+      <ul>
+        <li><h4><a href="#people-yi">彝族</a></h4><p>近看漆器上黑地、红黄纹带的组合，再进入凉山特展旋转观察 3D 漆碗。</p><a href="#people-yi">查看详细陈列<span class="map-sr">：彝族</span></a></li>
+        <li><h4><a href="#people-qiang">羌族</a></h4><p>从祈福、歌舞和亲友团聚看羌年怎样把村寨聚在一起。</p><a href="#people-qiang">查看详细陈列<span class="map-sr">：羌族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-jiangsu" aria-labelledby="map-region-jiangsu-title">
+      <h3 id="map-region-jiangsu-title">江苏</h3>
+      <p class="region-sites">南京云锦</p>
+      <ul>
+        <li><h4><a href="#exhibit-yunjin">南京云锦</a></h4><p>看两位织工怎样在织机上下配合，将纹样织进布面。</p><a href="#exhibit-yunjin">查看详细展项<span class="map-sr">：南京云锦</span></a></li>
+        <li><h4><a href="#people-hz">汉族</a></h4><p>节令与地方风俗</p><a href="#people-hz">查看详细陈列<span class="map-sr">：汉族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-yunnan" aria-labelledby="map-region-yunnan-title">
+      <h3 id="map-region-yunnan-title">云南</h3>
+      <p class="region-sites">西双版纳与云南馆藏</p>
+      <ul>
+        <li><h4><a href="#people-dai">傣族</a></h4><p>从西双版纳泼水节的现场照片走进傣历新年，看看洒水如何表达祝福。</p><a href="#people-dai">查看详细陈列<span class="map-sr">：傣族</span></a></li>
+        <li><h4><a href="#people-yi">彝族</a></h4><p>对照云南民族博物馆展出的彝族漆器，观察器身上红黄纹带的排列。</p><a href="#people-yi">查看详细陈列<span class="map-sr">：彝族</span></a></li>
+        <li><h4><a href="#people-bz">白族</a></h4><p>把蓝色留在布上</p><a href="#people-bz">查看详细陈列<span class="map-sr">：白族</span></a></li>
+        <li><h4><a href="#people-hnz">哈尼族</a></h4><p>从山顶的水读梯田</p><a href="#people-hnz">查看详细陈列<span class="map-sr">：哈尼族</span></a></li>
+        <li><h4><a href="#people-ssz">傈僳族</a></h4><p>阔时节为何辞旧迎新</p><a href="#people-ssz">查看详细陈列<span class="map-sr">：傈僳族</span></a></li>
+        <li><h4><a href="#people-wz">佤族</a></h4><p>木鼓如何发声</p><a href="#people-wz">查看详细陈列<span class="map-sr">：佤族</span></a></li>
+        <li><h4><a href="#people-lhz">拉祜族</a></h4><p>葫芦怎样成为乐器</p><a href="#people-lhz">查看详细陈列<span class="map-sr">：拉祜族</span></a></li>
+        <li><h4><a href="#people-nxz">纳西族</a></h4><p>东巴文如何记下叙事</p><a href="#people-nxz">查看详细陈列<span class="map-sr">：纳西族</span></a></li>
+        <li><h4><a href="#people-jpz">景颇族</a></h4><p>目瑙纵歌如何组织队伍</p><a href="#people-jpz">查看详细陈列<span class="map-sr">：景颇族</span></a></li>
+        <li><h4><a href="#people-blz">布朗族</a></h4><p>一叶茶如何进入日常</p><a href="#people-blz">查看详细陈列<span class="map-sr">：布朗族</span></a></li>
+        <li><h4><a href="#people-acz">阿昌族</a></h4><p>户撒刀怎样经过多道工序</p><a href="#people-acz">查看详细陈列<span class="map-sr">：阿昌族</span></a></li>
+        <li><h4><a href="#people-pmz">普米族</a></h4><p>叙事怎样随家庭传习</p><a href="#people-pmz">查看详细陈列<span class="map-sr">：普米族</span></a></li>
+        <li><h4><a href="#people-nz">怒族</a></h4><p>峡谷里如何织布</p><a href="#people-nz">查看详细陈列<span class="map-sr">：怒族</span></a></li>
+        <li><h4><a href="#people-daz">德昂族</a></h4><p>酸茶是怎样做出来的</p><a href="#people-daz">查看详细陈列<span class="map-sr">：德昂族</span></a></li>
+        <li><h4><a href="#people-dlz">独龙族</a></h4><p>独龙毯如何用条纹组织色彩</p><a href="#people-dlz">查看详细陈列<span class="map-sr">：独龙族</span></a></li>
+        <li><h4><a href="#people-jnz">基诺族</a></h4><p>从大鼓声走进特懋克节</p><a href="#people-jnz">查看详细陈列<span class="map-sr">：基诺族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-guizhou" aria-labelledby="map-region-guizhou-title">
+      <h3 id="map-region-guizhou-title">贵州</h3>
+      <p class="region-sites">黔东南 · 黄平与黎平</p>
+      <ul>
+        <li><h4><a href="#people-miao">苗族</a></h4><p>观察黄平节庆女上衣上的棉丝织物与金属亮片，再对比苗族银头饰。</p><a href="#people-miao">查看详细陈列<span class="map-sr">：苗族</span></a></li>
+        <li><h4><a href="#people-dong">侗族</a></h4><p>从黎平肇兴鼓楼的层檐走进侗寨，再听侗族大歌中的多声部配合。</p><a href="#people-dong">查看详细陈列<span class="map-sr">：侗族</span></a></li>
+        <li><h4><a href="#people-byz">布依族</a></h4><p>石头筑起的村寨</p><a href="#people-byz">查看详细陈列<span class="map-sr">：布依族</span></a></li>
+        <li><h4><a href="#people-shuiz">水族</a></h4><p>水书用在什么场合</p><a href="#people-shuiz">查看详细陈列<span class="map-sr">：水族</span></a></li>
+        <li><h4><a href="#people-glz">仡佬族</a></h4><p>从地方节俗看仡佬族文化</p><a href="#people-glz">查看详细陈列<span class="map-sr">：仡佬族</span></a></li>
+        <li><h4><a href="#people-tjz">土家族</a></h4><p>摆手舞里的共同节奏</p><a href="#people-tjz">查看详细陈列<span class="map-sr">：土家族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-fujian" aria-labelledby="map-region-fujian-title">
+      <h3 id="map-region-fujian-title">福建</h3>
+      <p class="region-sites">泉州南音</p>
+      <ul>
+        <li><h4><a href="#exhibit-nanyin">泉州南音</a></h4><p>听辨琵琶、洞箫和拍板，了解泉州南音及它在闽南移民社群中的传承。</p><a href="#exhibit-nanyin">查看详细展项<span class="map-sr">：泉州南音</span></a></li>
+        <li><h4><a href="#people-sz">畲族</a></h4><p>山歌怎样一句接一句</p><a href="#people-sz">查看详细陈列<span class="map-sr">：畲族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-guangxi" aria-labelledby="map-region-guangxi-title">
+      <h3 id="map-region-guangxi-title">广西</h3>
+      <p class="region-sites">壮锦织造</p>
+      <ul>
+        <li><h4><a href="#people-zhuang">壮族</a></h4><p>顺着壮锦织机的经线和纬线，看几何纹样如何逐行成形。</p><a href="#people-zhuang">查看详细陈列<span class="map-sr">：壮族</span></a></li>
+        <li><h4><a href="#people-yaoz">瑶族</a></h4><p>盘王节里的歌与祭</p><a href="#people-yaoz">查看详细陈列<span class="map-sr">：瑶族</span></a></li>
+        <li><h4><a href="#people-mlz">仫佬族</a></h4><p>从依饭节看村寨聚会</p><a href="#people-mlz">查看详细陈列<span class="map-sr">：仫佬族</span></a></li>
+        <li><h4><a href="#people-mnz">毛南族</a></h4><p>竹篾怎样编成花竹帽</p><a href="#people-mnz">查看详细陈列<span class="map-sr">：毛南族</span></a></li>
+        <li><h4><a href="#people-jz">京族</a></h4><p>独弦琴如何用一根弦奏旋律</p><a href="#people-jz">查看详细陈列<span class="map-sr">：京族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-hainan" aria-labelledby="map-region-hainan-title">
+      <h3 id="map-region-hainan-title">海南</h3>
+      <p class="region-sites">黎族传统纺织</p>
+      <ul>
+        <li><h4><a href="#people-li">黎族</a></h4><p>从实拍织物的菱格纹入手，看纺、染、织、绣怎样通过口授和示范传习。</p><a href="#people-li">查看详细陈列<span class="map-sr">：黎族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-ningxia" aria-labelledby="map-region-ningxia-title">
+      <h3 id="map-region-ningxia-title">宁夏</h3>
+      <p class="region-sites">西北 · 花儿与地方生活</p>
+      <ul>
+        <li><h4><a href="#people-huiz">回族</a></h4><p>听花儿怎样应答</p><a href="#people-huiz">查看详细陈列<span class="map-sr">：回族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-liaoning" aria-labelledby="map-region-liaoning-title">
+      <h3 id="map-region-liaoning-title">辽宁</h3>
+      <p class="region-sites">东北 · 满族说部</p>
+      <ul>
+        <li><h4><a href="#people-manz">满族</a></h4><p>从一部口述长篇读家族记忆</p><a href="#people-manz">查看详细陈列<span class="map-sr">：满族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-hunan" aria-labelledby="map-region-hunan-title">
+      <h3 id="map-region-hunan-title">湖南</h3>
+      <p class="region-sites">湘西及周边 · 摆手舞与盘王节</p>
+      <ul>
+        <li><h4><a href="#people-yaoz">瑶族</a></h4><p>盘王节里的歌与祭</p><a href="#people-yaoz">查看详细陈列<span class="map-sr">：瑶族</span></a></li>
+        <li><h4><a href="#people-tjz">土家族</a></h4><p>摆手舞里的共同节奏</p><a href="#people-tjz">查看详细陈列<span class="map-sr">：土家族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-zhejiang" aria-labelledby="map-region-zhejiang-title">
+      <h3 id="map-region-zhejiang-title">浙江</h3>
+      <p class="region-sites">浙南 · 畲族歌唱</p>
+      <ul>
+        <li><h4><a href="#people-sz">畲族</a></h4><p>山歌怎样一句接一句</p><a href="#people-sz">查看详细陈列<span class="map-sr">：畲族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-taiwan" aria-labelledby="map-region-taiwan-title">
+      <h3 id="map-region-taiwan-title">台湾</h3>
+      <p class="region-sites">台湾原住民族群文化线索</p>
+      <ul>
+        <li><h4><a href="#people-gsz">高山族</a></h4><p>从部落歌唱理解地方差异</p><a href="#people-gsz">查看详细陈列<span class="map-sr">：高山族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-gansu" aria-labelledby="map-region-gansu-title">
+      <h3 id="map-region-gansu-title">甘肃</h3>
+      <p class="region-sites">临夏、积石山与肃南</p>
+      <ul>
+        <li><h4><a href="#people-dxz">东乡族</a></h4><p>语言如何在生活中传递</p><a href="#people-dxz">查看详细陈列<span class="map-sr">：东乡族</span></a></li>
+        <li><h4><a href="#people-baz">保安族</a></h4><p>从保安腰刀看分工</p><a href="#people-baz">查看详细陈列<span class="map-sr">：保安族</span></a></li>
+        <li><h4><a href="#people-ygz">裕固族</a></h4><p>民歌如何保存不同语言的声音</p><a href="#people-ygz">查看详细陈列<span class="map-sr">：裕固族</span></a></li>
+      </ul>
+    </section>
+    <section class="region-panel" id="map-region-qinghai" aria-labelledby="map-region-qinghai-title">
+      <h3 id="map-region-qinghai-title">青海</h3>
+      <p class="region-sites">互助与循化</p>
+      <ul>
+        <li><h4><a href="#people-tz">土族</a></h4><p>盘绣怎样铺出颜色</p><a href="#people-tz">查看详细陈列<span class="map-sr">：土族</span></a></li>
+        <li><h4><a href="#people-slz">撒拉族</a></h4><p>黄河谷地中的口传故事</p><a href="#people-slz">查看详细陈列<span class="map-sr">：撒拉族</span></a></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+  <p class="region-footnote">同一地区可有多个民族和文化项目，同一民族也可在不同地区有各自的文化实践。</p>
+</section>
 <section class="section showcases" id="showcases" aria-labelledby="showcases-title">
   <header class="showcase-intro"><h2 id="showcases-title">代表文化展台</h2>
   <p>从一件器物、一座建筑、一幅织物和一片梯田，走近四种具体的文化实践。</p></header>
@@ -154,6 +373,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <h3>黎族织物 · 沿着菱格看经纬</h3>
       <p>先在展台照片里找到几何图案反复出现的地方，再观察图案之间颜色如何切换。项目档案记录了海南黎族传统纺、染、织、绣，以及以口授和示范传习的过程。沿着织工的双手看线如何进出，比只看成品更容易理解纹样。</p>
       <a href="https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153">查阅教科文组织项目档案</a>
+      <a href="#loom-exhibit">看织机演示</a>
       <a href="#people-li">进入黎族陈列</a>
     </article>
     <article id="hani-showcase">
@@ -163,6 +383,20 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <a href="#people-hnz">进入哈尼族陈列</a>
     </article>
   </div>
+  <section class="loom-exhibit" id="loom-exhibit" aria-labelledby="loom-title">
+    <div class="loom-stage" role="img" aria-label="经纬交织原理的三维织机示意">
+      <img src="assets/li.webp" alt="海南当地出售的黎族织物" loading="lazy" decoding="async">
+    </div>
+    <div class="loom-copy">
+      <h3 id="loom-title">看梭子怎样把纬线织进去</h3>
+      <p>对照上面的黎族织物，看两组经线怎样分开、让梭子穿过，再交换高低。红线表示新送入的纬线。</p>
+      <p class="loom-caption">模型演示经纬交织的基本原理，机架和操作经过简化。照片显示海南黎族织物。</p>
+      <div class="loom-controls" hidden>
+        <div class="loom-actions"><button type="button" id="loom-toggle">播放织机</button><button type="button" id="loom-step">下一步</button></div>
+        <p id="loom-note"></p><p class="loom-caption">拖动模型可从侧面观察。</p>
+      </div>
+    </div>
+  </section>
 </section>
 <section class="section featured" id="featured" aria-labelledby="featured-title">
 <div class="featured-intro"><p class="feature-kicker">焦点展 · 贵州黔东南</p><h2 id="featured-title">鼓楼之下，听见侗寨</h2><p>从一座鼓楼读懂侗寨的公共空间，再到项目影像中听多声部歌声怎样交汇。</p></div>
@@ -914,217 +1148,6 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 <div class="exhibit-info"><p class="exhibit-group">傣族 · 节庆生活</p><h3>云南西双版纳 · 泼水节</h3><p>泼水节与傣历新年相连。互相洒水表达祝福，节日期间也可见浴佛、赛龙舟等活动，各地安排随社区和场合而异。图中记录的是当代街头庆祝场景。</p>
 <a class="source-link" href="https://www.ihchina.cn/art/detail/id/10024.html">中国非物质文化遗产网 · 查看项目档案</a></div>
 </article><article class="card" id="exhibit-naadam" data-ethnicity="蒙古族"><div class="archive-cover" aria-hidden="true">那达慕<span>国家级非物质文化遗产代表性项目</span></div><div class="exhibit-info"><p class="exhibit-group">蒙古族 · 节庆与习俗</p><h3>内蒙古 · 那达慕</h3><p>那达慕是蒙古族传统群众性集会。摔跤、赛马、射箭是常见的竞技内容。浏览项目档案时，可留意竞技项目如何同当地节庆和社区交往结合。</p><a class="source-link" href="https://www.ihchina.cn/project_details/15008/">中国非物质文化遗产网 · 查看项目档案</a></div></article><article class="card" id="exhibit-qiang" data-ethnicity="羌族"><div class="archive-cover" aria-hidden="true">羌年<span>节庆影像档案</span></div><div class="exhibit-info"><p class="exhibit-group">羌族 · 非遗项目</p><h3>四川 · 羌年</h3><p>羌年于农历十月初一举行。教科文组织档案记载，庆祝活动把祈福、歌舞和团聚联系起来。观看影像时，可以顺着参与者的动作辨认仪式、集体歌舞与家庭相聚这些不同环节。</p><a class="source-link" href="https://ich.unesco.org/en/RL/qiang-new-year-festival-02155">联合国教科文组织 · 查看项目档案</a></div></article></div></section></section>
-<section class="section mapsec" id="map" aria-labelledby="map-title">
-  <header class="region-intro">
-    <h2 id="map-title">民族文化地图</h2>
-    <p>选择省区查看当地展项，再进入民族陈列。各地按大致方位排列，标注的是导览涉及的地点，其中汉族以江苏的地方文化展项为浏览入口。</p>
-  </header>
-  <div class="region-layout">
-    <nav class="region-map" aria-label="按省区探索文化">
-      <a class="region-marker" href="#map-region-xinjiang" style="--col:1;--row:1">新疆</a>
-      <a class="region-marker" href="#map-region-inner-mongolia" style="--col:4;--row:1">内蒙古</a>
-      <a class="region-marker" href="#map-region-heilongjiang" style="--col:6;--row:1">黑龙江</a>
-      <a class="region-marker" href="#map-region-qinghai" style="--col:2;--row:2">青海</a>
-      <a class="region-marker" href="#map-region-gansu" style="--col:3;--row:2">甘肃</a>
-      <a class="region-marker" href="#map-region-ningxia" style="--col:4;--row:2">宁夏</a>
-      <a class="region-marker" href="#map-region-jilin" style="--col:6;--row:2">吉林</a>
-      <a class="region-marker" href="#map-region-tibet" style="--col:1;--row:3">西藏</a>
-      <a class="region-marker" href="#map-region-sichuan" style="--col:2;--row:3">四川</a>
-      <a class="region-marker" href="#map-region-jiangsu" style="--col:5;--row:3">江苏</a>
-      <a class="region-marker" href="#map-region-liaoning" style="--col:6;--row:3">辽宁</a>
-      <a class="region-marker" href="#map-region-yunnan" style="--col:2;--row:4">云南</a>
-      <a class="region-marker" href="#map-region-guizhou" style="--col:3;--row:4">贵州</a>
-      <a class="region-marker" href="#map-region-hunan" style="--col:4;--row:4">湖南</a>
-      <a class="region-marker" href="#map-region-zhejiang" style="--col:5;--row:4">浙江</a>
-      <a class="region-marker" href="#map-region-guangxi" style="--col:3;--row:5">广西</a>
-      <a class="region-marker" href="#map-region-fujian" style="--col:5;--row:5">福建</a>
-      <a class="region-marker" href="#map-region-taiwan" style="--col:6;--row:5">台湾</a>
-      <a class="region-marker" href="#map-region-hainan" style="--col:3;--row:6">海南</a>
-    </nav>
-    <div class="region-results">
-      <p class="map-sr" id="region-status" role="status"></p>
-    <section class="region-panel" id="map-region-xinjiang" aria-labelledby="map-region-xinjiang-title">
-      <h3 id="map-region-xinjiang-title">新疆</h3>
-      <p class="region-sites">喀什与新疆木卡姆传统</p>
-      <ul>
-        <li><h4><a href="#people-uyghur">维吾尔族</a></h4><p>从多帕花帽的绣纹看日常服饰，再探索木卡姆里歌、乐、舞的配合。</p><a href="#people-uyghur">查看详细陈列<span class="map-sr">：维吾尔族</span></a></li>
-        <li><h4><a href="#people-hskz">哈萨克族</a></h4><p>冬不拉上的两根弦</p><a href="#people-hskz">查看详细陈列<span class="map-sr">：哈萨克族</span></a></li>
-        <li><h4><a href="#people-kekzz">柯尔克孜族</a></h4><p>一部史诗怎样唱下去</p><a href="#people-kekzz">查看详细陈列<span class="map-sr">：柯尔克孜族</span></a></li>
-        <li><h4><a href="#people-xbz">锡伯族</a></h4><p>弓箭传统与地方生活</p><a href="#people-xbz">查看详细陈列<span class="map-sr">：锡伯族</span></a></li>
-        <li><h4><a href="#people-tjkz">塔吉克族</a></h4><p>鹰舞的动作从哪里来</p><a href="#people-tjkz">查看详细陈列<span class="map-sr">：塔吉克族</span></a></li>
-        <li><h4><a href="#people-wzbkz">乌孜别克族</a></h4><p>城市生活里的节庆与歌舞</p><a href="#people-wzbkz">查看详细陈列<span class="map-sr">：乌孜别克族</span></a></li>
-        <li><h4><a href="#people-elsz">俄罗斯族</a></h4><p>俄语歌谣如何在家庭流传</p><a href="#people-elsz">查看详细陈列<span class="map-sr">：俄罗斯族</span></a></li>
-        <li><h4><a href="#people-ttez">塔塔尔族</a></h4><p>萨班节里的竞技和聚会</p><a href="#people-ttez">查看详细陈列<span class="map-sr">：塔塔尔族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-inner-mongolia" aria-labelledby="map-region-inner-mongolia-title">
-      <h3 id="map-region-inner-mongolia-title">内蒙古</h3>
-      <p class="region-sites">内蒙古那达慕</p>
-      <ul>
-        <li><h4><a href="#people-mongol">蒙古族</a></h4><p>观看那达慕中的摔跤、赛马和射箭，再到音乐展项辨认马头琴的琴首和弓弦。</p><a href="#people-mongol">查看详细陈列<span class="map-sr">：蒙古族</span></a></li>
-        <li><h4><a href="#people-dwz">达斡尔族</a></h4><p>听口弦上的细微变化</p><a href="#people-dwz">查看详细陈列<span class="map-sr">：达斡尔族</span></a></li>
-        <li><h4><a href="#people-ewkz">鄂温克族</a></h4><p>从驯鹿看森林生活</p><a href="#people-ewkz">查看详细陈列<span class="map-sr">：鄂温克族</span></a></li>
-        <li><h4><a href="#people-elcz">鄂伦春族</a></h4><p>桦树皮怎样做成器物</p><a href="#people-elcz">查看详细陈列<span class="map-sr">：鄂伦春族</span></a></li>
-        <li><h4><a href="#people-elsz">俄罗斯族</a></h4><p>俄语歌谣如何在家庭流传</p><a href="#people-elsz">查看详细陈列<span class="map-sr">：俄罗斯族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-heilongjiang" aria-labelledby="map-region-heilongjiang-title">
-      <h3 id="map-region-heilongjiang-title">黑龙江</h3>
-      <p class="region-sites">赫哲族伊玛堪</p>
-      <ul>
-        <li><h4><a href="#people-hezhen">赫哲族</a></h4><p>沿档案听传承者如何用赫哲语交替说唱，并在陈列中观察鱼皮衣的边饰。</p><a href="#people-hezhen">查看详细陈列<span class="map-sr">：赫哲族</span></a></li>
-        <li><h4><a href="#people-elcz">鄂伦春族</a></h4><p>桦树皮怎样做成器物</p><a href="#people-elcz">查看详细陈列<span class="map-sr">：鄂伦春族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-jilin" aria-labelledby="map-region-jilin-title">
-      <h3 id="map-region-jilin-title">吉林</h3>
-      <p class="region-sites">延边朝鲜族自治州</p>
-      <ul>
-        <li><h4><a href="#people-korean">朝鲜族</a></h4><p>跟随农乐舞的鼓点观察队形变化，以及象帽飘带怎样随舞步转动。</p><a href="#people-korean">查看详细陈列<span class="map-sr">：朝鲜族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-tibet" aria-labelledby="map-region-tibet-title">
-      <h3 id="map-region-tibet-title">西藏</h3>
-      <p class="region-sites">拉萨与藏式服饰</p>
-      <ul>
-        <li><h4><a href="#people-tibetan">藏族</a></h4><p>看布达拉宫如何依红山层层展开，再观察藏式长袍的衣身纹样。</p><a href="#people-tibetan">查看详细陈列<span class="map-sr">：藏族</span></a></li>
-        <li><h4><a href="#people-mbz">门巴族</a></h4><p>竹编如何应对日常搬运</p><a href="#people-mbz">查看详细陈列<span class="map-sr">：门巴族</span></a></li>
-        <li><h4><a href="#people-lbz">珞巴族</a></h4><p>从竹藤器看地方材料的用法</p><a href="#people-lbz">查看详细陈列<span class="map-sr">：珞巴族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-sichuan" aria-labelledby="map-region-sichuan-title">
-      <h3 id="map-region-sichuan-title">四川</h3>
-      <p class="region-sites">凉山漆器与四川羌年</p>
-      <ul>
-        <li><h4><a href="#people-yi">彝族</a></h4><p>近看漆器上黑地、红黄纹带的组合，再进入凉山特展旋转观察 3D 漆碗。</p><a href="#people-yi">查看详细陈列<span class="map-sr">：彝族</span></a></li>
-        <li><h4><a href="#people-qiang">羌族</a></h4><p>从祈福、歌舞和亲友团聚看羌年怎样把村寨聚在一起。</p><a href="#people-qiang">查看详细陈列<span class="map-sr">：羌族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-jiangsu" aria-labelledby="map-region-jiangsu-title">
-      <h3 id="map-region-jiangsu-title">江苏</h3>
-      <p class="region-sites">南京云锦</p>
-      <ul>
-        <li><h4><a href="#exhibit-yunjin">南京云锦</a></h4><p>看两位织工怎样在织机上下配合，将纹样织进布面。</p><a href="#exhibit-yunjin">查看详细展项<span class="map-sr">：南京云锦</span></a></li>
-        <li><h4><a href="#people-hz">汉族</a></h4><p>节令与地方风俗</p><a href="#people-hz">查看详细陈列<span class="map-sr">：汉族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-yunnan" aria-labelledby="map-region-yunnan-title">
-      <h3 id="map-region-yunnan-title">云南</h3>
-      <p class="region-sites">西双版纳与云南馆藏</p>
-      <ul>
-        <li><h4><a href="#people-dai">傣族</a></h4><p>从西双版纳泼水节的现场照片走进傣历新年，看看洒水如何表达祝福。</p><a href="#people-dai">查看详细陈列<span class="map-sr">：傣族</span></a></li>
-        <li><h4><a href="#people-yi">彝族</a></h4><p>对照云南民族博物馆展出的彝族漆器，观察器身上红黄纹带的排列。</p><a href="#people-yi">查看详细陈列<span class="map-sr">：彝族</span></a></li>
-        <li><h4><a href="#people-bz">白族</a></h4><p>把蓝色留在布上</p><a href="#people-bz">查看详细陈列<span class="map-sr">：白族</span></a></li>
-        <li><h4><a href="#people-hnz">哈尼族</a></h4><p>从山顶的水读梯田</p><a href="#people-hnz">查看详细陈列<span class="map-sr">：哈尼族</span></a></li>
-        <li><h4><a href="#people-ssz">傈僳族</a></h4><p>阔时节为何辞旧迎新</p><a href="#people-ssz">查看详细陈列<span class="map-sr">：傈僳族</span></a></li>
-        <li><h4><a href="#people-wz">佤族</a></h4><p>木鼓如何发声</p><a href="#people-wz">查看详细陈列<span class="map-sr">：佤族</span></a></li>
-        <li><h4><a href="#people-lhz">拉祜族</a></h4><p>葫芦怎样成为乐器</p><a href="#people-lhz">查看详细陈列<span class="map-sr">：拉祜族</span></a></li>
-        <li><h4><a href="#people-nxz">纳西族</a></h4><p>东巴文如何记下叙事</p><a href="#people-nxz">查看详细陈列<span class="map-sr">：纳西族</span></a></li>
-        <li><h4><a href="#people-jpz">景颇族</a></h4><p>目瑙纵歌如何组织队伍</p><a href="#people-jpz">查看详细陈列<span class="map-sr">：景颇族</span></a></li>
-        <li><h4><a href="#people-blz">布朗族</a></h4><p>一叶茶如何进入日常</p><a href="#people-blz">查看详细陈列<span class="map-sr">：布朗族</span></a></li>
-        <li><h4><a href="#people-acz">阿昌族</a></h4><p>户撒刀怎样经过多道工序</p><a href="#people-acz">查看详细陈列<span class="map-sr">：阿昌族</span></a></li>
-        <li><h4><a href="#people-pmz">普米族</a></h4><p>叙事怎样随家庭传习</p><a href="#people-pmz">查看详细陈列<span class="map-sr">：普米族</span></a></li>
-        <li><h4><a href="#people-nz">怒族</a></h4><p>峡谷里如何织布</p><a href="#people-nz">查看详细陈列<span class="map-sr">：怒族</span></a></li>
-        <li><h4><a href="#people-daz">德昂族</a></h4><p>酸茶是怎样做出来的</p><a href="#people-daz">查看详细陈列<span class="map-sr">：德昂族</span></a></li>
-        <li><h4><a href="#people-dlz">独龙族</a></h4><p>独龙毯如何用条纹组织色彩</p><a href="#people-dlz">查看详细陈列<span class="map-sr">：独龙族</span></a></li>
-        <li><h4><a href="#people-jnz">基诺族</a></h4><p>从大鼓声走进特懋克节</p><a href="#people-jnz">查看详细陈列<span class="map-sr">：基诺族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-guizhou" aria-labelledby="map-region-guizhou-title">
-      <h3 id="map-region-guizhou-title">贵州</h3>
-      <p class="region-sites">黔东南 · 黄平与黎平</p>
-      <ul>
-        <li><h4><a href="#people-miao">苗族</a></h4><p>观察黄平节庆女上衣上的棉丝织物与金属亮片，再对比苗族银头饰。</p><a href="#people-miao">查看详细陈列<span class="map-sr">：苗族</span></a></li>
-        <li><h4><a href="#people-dong">侗族</a></h4><p>从黎平肇兴鼓楼的层檐走进侗寨，再听侗族大歌中的多声部配合。</p><a href="#people-dong">查看详细陈列<span class="map-sr">：侗族</span></a></li>
-        <li><h4><a href="#people-byz">布依族</a></h4><p>石头筑起的村寨</p><a href="#people-byz">查看详细陈列<span class="map-sr">：布依族</span></a></li>
-        <li><h4><a href="#people-shuiz">水族</a></h4><p>水书用在什么场合</p><a href="#people-shuiz">查看详细陈列<span class="map-sr">：水族</span></a></li>
-        <li><h4><a href="#people-glz">仡佬族</a></h4><p>从地方节俗看仡佬族文化</p><a href="#people-glz">查看详细陈列<span class="map-sr">：仡佬族</span></a></li>
-        <li><h4><a href="#people-tjz">土家族</a></h4><p>摆手舞里的共同节奏</p><a href="#people-tjz">查看详细陈列<span class="map-sr">：土家族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-fujian" aria-labelledby="map-region-fujian-title">
-      <h3 id="map-region-fujian-title">福建</h3>
-      <p class="region-sites">泉州南音</p>
-      <ul>
-        <li><h4><a href="#exhibit-nanyin">泉州南音</a></h4><p>听辨琵琶、洞箫和拍板，了解泉州南音及它在闽南移民社群中的传承。</p><a href="#exhibit-nanyin">查看详细展项<span class="map-sr">：泉州南音</span></a></li>
-        <li><h4><a href="#people-sz">畲族</a></h4><p>山歌怎样一句接一句</p><a href="#people-sz">查看详细陈列<span class="map-sr">：畲族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-guangxi" aria-labelledby="map-region-guangxi-title">
-      <h3 id="map-region-guangxi-title">广西</h3>
-      <p class="region-sites">壮锦织造</p>
-      <ul>
-        <li><h4><a href="#people-zhuang">壮族</a></h4><p>顺着壮锦织机的经线和纬线，看几何纹样如何逐行成形。</p><a href="#people-zhuang">查看详细陈列<span class="map-sr">：壮族</span></a></li>
-        <li><h4><a href="#people-yaoz">瑶族</a></h4><p>盘王节里的歌与祭</p><a href="#people-yaoz">查看详细陈列<span class="map-sr">：瑶族</span></a></li>
-        <li><h4><a href="#people-mlz">仫佬族</a></h4><p>从依饭节看村寨聚会</p><a href="#people-mlz">查看详细陈列<span class="map-sr">：仫佬族</span></a></li>
-        <li><h4><a href="#people-mnz">毛南族</a></h4><p>竹篾怎样编成花竹帽</p><a href="#people-mnz">查看详细陈列<span class="map-sr">：毛南族</span></a></li>
-        <li><h4><a href="#people-jz">京族</a></h4><p>独弦琴如何用一根弦奏旋律</p><a href="#people-jz">查看详细陈列<span class="map-sr">：京族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-hainan" aria-labelledby="map-region-hainan-title">
-      <h3 id="map-region-hainan-title">海南</h3>
-      <p class="region-sites">黎族传统纺织</p>
-      <ul>
-        <li><h4><a href="#people-li">黎族</a></h4><p>从实拍织物的菱格纹入手，看纺、染、织、绣怎样通过口授和示范传习。</p><a href="#people-li">查看详细陈列<span class="map-sr">：黎族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-ningxia" aria-labelledby="map-region-ningxia-title">
-      <h3 id="map-region-ningxia-title">宁夏</h3>
-      <p class="region-sites">西北 · 花儿与地方生活</p>
-      <ul>
-        <li><h4><a href="#people-huiz">回族</a></h4><p>听花儿怎样应答</p><a href="#people-huiz">查看详细陈列<span class="map-sr">：回族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-liaoning" aria-labelledby="map-region-liaoning-title">
-      <h3 id="map-region-liaoning-title">辽宁</h3>
-      <p class="region-sites">东北 · 满族说部</p>
-      <ul>
-        <li><h4><a href="#people-manz">满族</a></h4><p>从一部口述长篇读家族记忆</p><a href="#people-manz">查看详细陈列<span class="map-sr">：满族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-hunan" aria-labelledby="map-region-hunan-title">
-      <h3 id="map-region-hunan-title">湖南</h3>
-      <p class="region-sites">湘西及周边 · 摆手舞与盘王节</p>
-      <ul>
-        <li><h4><a href="#people-yaoz">瑶族</a></h4><p>盘王节里的歌与祭</p><a href="#people-yaoz">查看详细陈列<span class="map-sr">：瑶族</span></a></li>
-        <li><h4><a href="#people-tjz">土家族</a></h4><p>摆手舞里的共同节奏</p><a href="#people-tjz">查看详细陈列<span class="map-sr">：土家族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-zhejiang" aria-labelledby="map-region-zhejiang-title">
-      <h3 id="map-region-zhejiang-title">浙江</h3>
-      <p class="region-sites">浙南 · 畲族歌唱</p>
-      <ul>
-        <li><h4><a href="#people-sz">畲族</a></h4><p>山歌怎样一句接一句</p><a href="#people-sz">查看详细陈列<span class="map-sr">：畲族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-taiwan" aria-labelledby="map-region-taiwan-title">
-      <h3 id="map-region-taiwan-title">台湾</h3>
-      <p class="region-sites">台湾原住民族群文化线索</p>
-      <ul>
-        <li><h4><a href="#people-gsz">高山族</a></h4><p>从部落歌唱理解地方差异</p><a href="#people-gsz">查看详细陈列<span class="map-sr">：高山族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-gansu" aria-labelledby="map-region-gansu-title">
-      <h3 id="map-region-gansu-title">甘肃</h3>
-      <p class="region-sites">临夏、积石山与肃南</p>
-      <ul>
-        <li><h4><a href="#people-dxz">东乡族</a></h4><p>语言如何在生活中传递</p><a href="#people-dxz">查看详细陈列<span class="map-sr">：东乡族</span></a></li>
-        <li><h4><a href="#people-baz">保安族</a></h4><p>从保安腰刀看分工</p><a href="#people-baz">查看详细陈列<span class="map-sr">：保安族</span></a></li>
-        <li><h4><a href="#people-ygz">裕固族</a></h4><p>民歌如何保存不同语言的声音</p><a href="#people-ygz">查看详细陈列<span class="map-sr">：裕固族</span></a></li>
-      </ul>
-    </section>
-    <section class="region-panel" id="map-region-qinghai" aria-labelledby="map-region-qinghai-title">
-      <h3 id="map-region-qinghai-title">青海</h3>
-      <p class="region-sites">互助与循化</p>
-      <ul>
-        <li><h4><a href="#people-tz">土族</a></h4><p>盘绣怎样铺出颜色</p><a href="#people-tz">查看详细陈列<span class="map-sr">：土族</span></a></li>
-        <li><h4><a href="#people-slz">撒拉族</a></h4><p>黄河谷地中的口传故事</p><a href="#people-slz">查看详细陈列<span class="map-sr">：撒拉族</span></a></li>
-      </ul>
-    </section>
-    </div>
-  </div>
-  <p class="region-footnote">同一地区可有多个民族和文化项目，同一民族也可在不同地区有各自的文化实践。</p>
-</section>
 <section class="section story" id="spirit"><aside class="reading"><h3>怎样读一张文化照片</h3><ol><li>先看拍摄对象和地点。展馆所在地与器物的原产地可能不同。</li><li>再观察材料、结构或使用场景。展柜里的器物和节庆现场提供的线索各不相同。</li><li>沿图注查阅原档，核对作者、授权和背景资料。</li></ol></aside><div><div class="label" style="color:#916d3e">03 / SHARED ROOTS, DIVERSE BLOOMS</div><h2>各美其美<br>美美与共</h2><p>中华民族文化不是单一的色彩，而是一幅由不同地域、语言、技艺与生活经验共同绘成的长卷。每一种文化都有值得被认真理解与珍视的独特表达。</p><p>在交流、交融与共同创造中，多样性成为中华文化生生不息的力量。</p></div></section>
 <section class="section experiences"><div class="head"><div><div class="label">04 / DIGITAL EXPERIENCE</div><h2>让传统，发生新的连接</h2></div><p class="lead">以数字技术连接文化知识、空间体验与视觉叙事，让传统文化以新的方式被看见。</p></div><div class="expgrid"><article class="exp"><small>01 / IMMERSIVE</small><h3>沉浸式 3D 展厅</h3><p>旋转观察侗族鼓楼示意中的石台、木柱、逐层收分的屋顶和翘起的檐角。</p></article><article class="exp"><small>02 / DISCOVER</small><h3>探索式文化图鉴</h3><p>专题筛选、卡片详情、地域坐标与图像内容，让观众主动探索文化线索。</p></article><article class="exp"><small>03 / NEXT CHAPTER</small><h3>查阅资料原档</h3><p>通过展项档案查阅文化遗产项目，可从图注追溯照片的作者和授权。</p></article></div></section>
 <div class="note">图鉴聚焦具体器物、场地和文化项目。照片的作者、授权与原档均列在图注中。首页鼓楼为参考贵州黎平肇兴侗寨鼓楼照片制作的三维示意，建筑尺寸、层数和细部经过简化。</div>
@@ -1132,6 +1155,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="heritage-scene.js"></script>
 <script type="module" src="yi-exhibit.js"></script>
+<script type="module" src="loom-exhibit.js"></script>
 <script>
 const ethnicity = document.querySelector('#ethnicity');
 const topics = [...document.querySelectorAll('.topic')];
