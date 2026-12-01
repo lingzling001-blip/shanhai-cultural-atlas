@@ -1,19 +1,20 @@
-# 山海经纬 · 中华民族文化数字博物馆
+# 山海经纬 · 中华民族文化数字典藏
 
-一个可部署到 GitHub Pages 的沉浸式文化展示原型。
+基于 HTML/CSS/JavaScript 与 Three.js 的沉浸式文化展览原型。
 
-## 当前功能
-- Three.js 程序化 3D 中式亭台、山峦、灯笼与粒子场景
-- OrbitControls 鼠标拖动旋转、滚轮缩放
-- 民族文化专题卡片、分类筛选与详情弹窗
-- 地域文化示意坐标交互
-- 响应式布局，适配桌面和移动设备
+## 功能
+- Three.js 实时程序化山水与中式亭阁，支持指针视差
+- 民族专题卡片、分类筛选与详情弹窗
+- 可交互的程序生成 3D 器物展示
+- 响应式布局，适配桌面与移动设备
 
-## 本地预览
-直接打开 GitHub Pages，或用任意静态 HTTP 服务运行根目录。
+## GitHub Pages 部署
+本项目是纯静态 HTML，无需构建步骤。请在仓库 **Settings → Pages** 中设置：
+- Source：**Deploy from a branch**
+- Branch：**main**
+- Folder：**/(root)**
 
-## 发布
-仓库已包含 GitHub Actions Pages 工作流。首次使用需在仓库 Settings → Pages → Build and deployment 中将 Source 设为 GitHub Actions。
+保存后 GitHub Pages 会直接发布仓库根目录的 `index.html`。根目录的 `.nojekyll` 文件用于跳过 Jekyll 处理。
 
-## 重要说明
-当前三维场景为 Three.js 程序化几何模型，并非扫描文物或真实建筑复原。图片为远程氛围素材，不应被误认为特定民族服饰、器物或历史场景的准确记录。正式公开前请替换为有授权、标注来源且经相关文化研究者核验的图片与资料。后续可接入经过授权的 GLB/GLTF 文物模型。
+## 内容说明
+当前为精选民族文化入口。图片仅作主题氛围示意，不代表对应民族服饰或仪式的真实记录。正式发布前应补充经授权的实地影像、权威资料与传承人审校。
