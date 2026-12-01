@@ -1,7 +1,7 @@
 const map = document.querySelector('#map');
 const markers = [...map.querySelectorAll('.region-marker')];
 const panels = [...map.querySelectorAll('.region-panel')];
-const status = map.querySelector('#region-status');
+const regionStatus = map.querySelector('#region-status');
 
 function showRegion(id, announce = false) {
   for (const panel of panels) panel.hidden = panel.id !== id;
@@ -11,7 +11,7 @@ function showRegion(id, announce = false) {
   }
   if (announce) {
     const panel = document.getElementById(id);
-    status.textContent = '已显示' + panel.querySelector('h3').textContent + '的文化展项。';
+    regionStatus.textContent = '已显示' + panel.querySelector('h3').textContent + '的文化展项。';
     if (matchMedia('(max-width: 820px)').matches) {
       panel.scrollIntoView({ block: 'start' });
     }
