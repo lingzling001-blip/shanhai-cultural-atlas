@@ -34,6 +34,18 @@ document.querySelector('#peoples').addEventListener('click', event => {
   const art = document.createElement('div');
   art.className = 'costume-viewer-art';
   art.append(image);
+  for (const [view, label, y] of [['head', '看帽饰', '28%'], ['collar', '看衣襟', '52%'], ['hem', '看衣摆', '78%']]) {
+    const hotspot = document.createElement('button');
+    hotspot.type = 'button';
+    hotspot.className = 'costume-hotspot';
+    hotspot.textContent = label;
+    hotspot.style.setProperty('--hotspot-y', y);
+    hotspot.addEventListener('click', () => {
+      showDetail(view);
+      detailButtons.find(button => button.dataset.costumeDetail === view)?.focus();
+    });
+    art.append(hotspot);
+  }
   portrait.replaceChildren(art, figure.querySelector('figcaption').cloneNode(true));
   showDetail('full');
   grid.dataset.reference = archive ? 'available' : 'missing';

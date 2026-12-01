@@ -207,6 +207,24 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 }
 @media(prefers-reduced-motion:reduce){#home.hero:before{transition:none}}
 .costume-original-link{display:block;margin-top:7px}
+
+.costume-trail{background:#e9dfcb;color:#2c3429}
+.trail-intro{max-width:700px;margin-bottom:20px}.trail-intro p{line-height:1.75;color:#5b5143}
+.costume-trail-activity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#f6eedf;border:1px solid #b9a787;align-items:stretch}
+.trail-photo{margin:0;background:#2b3328;color:#eaddc1;display:flex;flex-direction:column}.trail-photo img{width:100%;height:330px;display:block;object-fit:contain}
+.trail-photo figcaption{font-size:.82rem;padding:9px 12px;min-height:37px;line-height:1.5}.trail-photo a{text-decoration:underline;text-underline-offset:3px}
+.trail-play{padding:clamp(16px,4vw,36px)}#trail-progress{margin:0 0 8px;font-size:.85rem;color:#725630}
+#trail-question{margin:0 0 14px;font-size:clamp(1.15rem,2.5vw,1.6rem)}#trail-question:focus{outline:none}
+#trail-choices,.trail-actions{display:flex;flex-wrap:wrap;gap:8px}
+#trail-choices button,#trail-next{background:#fff8e9;color:#3b3a2a;border:1px solid #aa987b;padding:8px 12px}
+#trail-choices button:hover,#trail-next:hover{background:#e6d6b8}
+#trail-choices button[data-answer="correct"]{background:#d7e7d4;border-color:#617960}
+#trail-choices button[data-answer="selected"]{background:#efdfce;border-color:#aa755a}
+#trail-feedback{min-height:3em;margin:13px 0;line-height:1.75}#trail-feedback[data-result]{padding:8px 10px;background:#e9ecdd;border-left:3px solid #688366}
+.trail-actions{align-items:center}.trail-actions a{text-decoration:underline;text-underline-offset:3px;color:#37543b}
+.costume-hotspot{position:absolute;z-index:1;right:5%;top:var(--hotspot-y);transform:translateY(-50%);padding:3px 6px;background:#314638;color:#fff5de;border:1px solid #eee0b8;font-size:.76rem;min-height:30px;box-shadow:0 1px 6px #3d332c66}
+.costume-hotspot:hover{background:#597b5e}.costume-viewer-portrait:not([data-detail="full"]) .costume-hotspot{display:none}
+@media(max-width:720px){.costume-trail-activity{grid-template-columns:1fr}.trail-photo img{height:245px}}
 </style>
 <link rel="stylesheet" href="typography.css">
 </head><body>
@@ -233,7 +251,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   <nav class="home-exhibit-links" aria-label="从首页探索展馆">
     <a href="#map">民族地图<span>按省区探索</span></a>
     <a href="#peoples">服饰陈列<span>56 个卡通导览员</span></a>
-    <a href="#showcases">代表展台<span>从一件展品看起</span></a>
+    <a href="#costume-trail">看图找服饰<span>四件档案，四道题</span></a>
     <a href="#water-journey">梯田沙盘<span>追踪一滴水</span></a>
   </nav>
 </section>
@@ -595,6 +613,21 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <p>漆器展现了如何把工艺带入日常。火把节则让人看见节庆里的集体活动。凉山项目档案记录了点火把、歌舞和竞技等活动，可以沿着记录观察人们如何共同参与。</p>
       <p><a href="https://www.ihchina.cn/project_details/14948">查阅彝族火把节项目档案</a></p>
       <a href="#people-yi">回到彝族陈列</a>
+    </div>
+  </div>
+</section>
+<section class="section costume-trail" id="costume-trail" aria-labelledby="costume-trail-title">
+  <header class="trail-intro"><h2 id="costume-trail-title">看图找服饰</h2>
+    <p>观察四件带出处的服饰档案，找到它们所在的民族陈列。答完每道题，都能看到辨认线索。</p>
+  </header>
+  <div class="costume-trail-activity" hidden>
+    <figure class="trail-photo"><img id="trail-photo" alt=""><figcaption id="trail-credit"></figcaption></figure>
+    <div class="trail-play">
+      <p id="trail-progress"></p>
+      <h3 id="trail-question" tabindex="-1"></h3>
+      <div id="trail-choices" role="group" aria-label="选择民族陈列"></div>
+      <p id="trail-feedback" role="status"></p>
+      <div class="trail-actions"><button type="button" id="trail-next" hidden>下一题</button><a id="trail-read" href="#peoples" hidden>进入民族陈列</a></div>
     </div>
   </div>
 </section>
@@ -1987,5 +2020,6 @@ revealLinkedExhibit();
 </dialog>
 <script type="module" src="people-directory.js"></script>
 <script type="module" src="costume-viewer.js"></script>
+<script type="module" src="costume-trail.js"></script>
 <script type="module" src="click-feedback.js"></script>
 </body></html>
