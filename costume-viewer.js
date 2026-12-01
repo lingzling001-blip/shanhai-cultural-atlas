@@ -2,6 +2,7 @@ const dialog = document.querySelector('#costume-viewer');
 const heading = dialog.querySelector('#costume-viewer-title');
 const portrait = dialog.querySelector('.costume-viewer-portrait');
 const reference = dialog.querySelector('.costume-viewer-reference');
+const grid = dialog.querySelector('.costume-viewer-grid');
 const closeButton = dialog.querySelector('.costume-viewer-head button');
 const detailButtons = [...dialog.querySelectorAll('[data-costume-detail]')];
 
@@ -28,14 +29,24 @@ document.querySelector('#peoples').addEventListener('click', event => {
   image.loading = 'eager';
   image.removeAttribute('width');
   image.removeAttribute('height');
-  const archive = card.querySelector('.people-reference figure').cloneNode(true);
+  const archive = card.querySelector('[data-costume-reference]');
   heading.textContent = image.alt.replace(/卡通形象$/, '');
   const art = document.createElement('div');
   art.className = 'costume-viewer-art';
   art.append(image);
   portrait.replaceChildren(art, figure.querySelector('figcaption').cloneNode(true));
   showDetail('full');
-  reference.replaceChildren(archive);
+  grid.dataset.reference = archive ? 'available' : 'missing';
+  if (archive) {
+    const title = document.createElement('h3');
+    title.textContent = '相关服饰资料';
+    reference.replaceChildren(title, archive.cloneNode(true));
+  } else {
+    const message = document.createElement('p');
+    message.className = 'costume-reference-note';
+    message.textContent = '暂无可核验的服饰对照图。服饰线索可见插画下方的资料链接。';
+    reference.replaceChildren(message);
+  }
   dialog.showModal();
   closeButton.focus();
 });
