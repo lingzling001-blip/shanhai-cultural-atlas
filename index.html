@@ -144,6 +144,19 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .people-reference{margin-top:7px;color:#53432e}.people-reference summary{padding:6px 0;font-size:.78rem;cursor:pointer;color:#304d3b;text-decoration:underline;text-underline-offset:3px}
 .people-reference figure{margin-top:5px}
 @media(max-width:420px){.people-card,.people-card.people-card--brief{grid-template-columns:minmax(0,1fr) 122px}}
+
+.costume-enlarge{position:relative;display:block}.costume-character .costume-enlarge{text-decoration:none}
+.costume-zoom{position:absolute;right:5px;bottom:5px;background:#28372e;color:#fff4dc;padding:3px 7px;font-size:.73rem;border-radius:3px}
+.costume-enlarge:hover .costume-zoom{background:#4e664d}.costume-enlarge:focus-visible{outline-offset:-3px}
+#costume-viewer{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#f3e9d6;color:#2c2d22;border:1px solid #ad9470;padding:clamp(12px,3vw,23px);box-shadow:0 22px 75px #14141080}
+#costume-viewer::backdrop{background:#151b16bb}
+.costume-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.costume-viewer-head h2{font-size:clamp(1.02rem,3vw,1.45rem);margin:0}.costume-viewer-head form{margin:0;flex:none}.costume-viewer-head button{color:#f7edd6;background:#30483a;border:0;padding:7px 12px}
+.costume-viewer-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+.costume-viewer-portrait{min-width:0;margin:0;background:#e6d6bc;border:1px solid #b9a57f}.costume-viewer-portrait img{display:block;width:100%;max-height:54dvh;object-fit:contain}
+.costume-viewer-portrait figcaption{display:grid;gap:5px;padding:9px 11px;line-height:1.55;font-size:.85rem}.costume-viewer-portrait a{text-decoration:underline;color:#35503a}
+.costume-viewer-reference .people-pattern img,.costume-viewer-reference .people-pattern svg{max-height:46dvh;object-fit:contain;aspect-ratio:auto}
+@media(max-width:540px){.costume-viewer-grid{grid-template-columns:1fr}.costume-viewer-portrait img{max-height:47dvh}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#water-journey">体验梯田放水</a><a class="btn gold" href="#peoples">看 56 个卡通导览员</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
@@ -510,7 +523,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </div>
 </section>
 <section class="section peoples" id="peoples" aria-labelledby="peoples-title">
-<div class="people-intro"><h2 id="peoples-title">五十六个民族 · 卡通导览员</h2><p>从一件衣裳、一段歌声或一次相聚，看看人们怎样把手艺和记忆传给下一代。从目录选一个民族，看看导览员的帽饰、衣襟和纹样。每个角色取材于一类地方或历史服饰，器物照片与档案也可展开对照。</p></div>
+<div class="people-intro"><h2 id="peoples-title">五十六个民族 · 卡通导览员</h2><p>从一件衣裳、一段歌声或一次相聚，看看人们怎样把手艺和记忆传给下一代。从目录选一个民族，点角色图放大看帽饰、衣襟与纹样。每个角色取材于一类地方或历史服饰，器物照片与档案也可展开对照。</p></div>
 <p class="costume-context">这些角色是传统服饰示意。同一民族在不同地区、时期和场合有多种穿着。</p>
 <div class="people-search" hidden>
   <label for="people-query">查找民族</label>
@@ -576,7 +589,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   <a href="#people-jnz">基诺族</a>
 </nav><div class="people-grid"><article class="people-card" id="people-dong"><div class="people-copy"><p class="people-meta">侗族 · 贵州黎平</p><h3>鼓楼里为什么需要彼此听见</h3><p>沿着肇兴鼓楼的柱列看底层空间。再进入侗族大歌档案，听演唱者如何保持各自的声部，又在别人的声音中找到自己的位置。</p><div class="people-sources"><a href="#exhibit-dong-architecture">看肇兴鼓楼</a><a href="#exhibit-dong">听侗族大歌</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/dong.webp" width="260" height="328" alt="侗族 · 亮布与银项饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/dong.webp" aria-haspopup="dialog"><img src="assets/characters/dong.webp" width="260" height="328" alt="侗族 · 亮布与银项饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>亮布与银项饰</strong><span>选取深色上衣、分层裙片和项饰作为侗族盛装的观察点。</span><a href="https://www.neac.gov.cn/seac/ztzl/dz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -584,7 +597,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-miao"><div class="people-copy"><p class="people-meta">苗族 · 贵州黄平及贵州其他地区</p><h3>一件盛装，怎样由两种手艺完成</h3><p>黄平节庆女上衣把棉、丝和金属亮片缝在衣缘与袖口。再看另一件贵州苗族银头饰，比较可随身体运动的衣袖和会随步伐轻晃的垂饰。两件藏品提供了不同地方服饰实践的线索。</p><div class="people-sources"><a href="#exhibit-jacket">看黄平女上衣</a><a href="#exhibit-miao">看银饰头饰</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/miao.webp" width="260" height="328" alt="苗族 · 银角与绣衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/miao.webp" aria-haspopup="dialog"><img src="assets/characters/miao.webp" width="260" height="328" alt="苗族 · 银角与绣衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>银角与绣衣</strong><span>把银饰和刺绣衣缘画成盛装角色，服饰线索来自馆藏银饰与节庆衣。</span><a href="https://www.neac.gov.cn/seac/ztzl/mz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -592,7 +605,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-li"><div class="people-copy"><p class="people-meta">黎族 · 海南</p><h3>把辨认纹样的本领交给下一代</h3><p>黎族纺织包括纺、染、织、绣。教科文组织档案记录了口授和示范的传承方式。可以先看海南织物上的重复图案，再跟随档案观察示范者怎样用手势带着学习者辨认经线。</p><div class="people-sources"><a href="#exhibit-li">看黎族纺织</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/li.webp" width="260" height="328" alt="黎族 · 筒裙与织带卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/li.webp" aria-haspopup="dialog"><img src="assets/characters/li.webp" width="260" height="328" alt="黎族 · 筒裙与织带卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>筒裙与织带</strong><span>用海南黎族织物照片里的菱格启发筒裙装饰。</span><a href="https://www.neac.gov.cn/seac/ztzl/lz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -600,7 +613,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-hezhen"><div class="people-copy"><p class="people-meta">赫哲族 · 中国东北</p><h3>用声音把故事传下去</h3><p>伊玛堪把说与唱交替起来。档案记录了传承者用赫哲语讲述故事的传统。观看时可留意讲述转入歌唱后，节奏和语调怎样帮助听众辨认情节与人物。</p><div class="people-sources"><a href="#exhibit-hezhen">看伊玛堪档案</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/hezhen.webp" width="260" height="328" alt="赫哲族 · 鱼皮衣与衣缘装饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/hezhen.webp" aria-haspopup="dialog"><img src="assets/characters/hezhen.webp" width="260" height="328" alt="赫哲族 · 鱼皮衣与衣缘装饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>鱼皮衣与衣缘装饰</strong><span>衣缘与浅色衣身参考上海博物馆鱼皮衣照片。</span><a href="https://www.neac.gov.cn/seac/ztzl/hzz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -608,7 +621,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-qiang"><div class="people-copy"><p class="people-meta">羌族 · 四川</p><h3>一年一度，村寨怎样相聚</h3><p>羌年在农历十月初一举行。沿项目档案看节日仪式、歌舞和亲友团聚，理解同一个节日如何为家庭重聚，也为社区共同参与提供机会。</p><div class="people-sources"><a href="#exhibit-qiang">看羌年档案</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/qiang.webp" width="260" height="328" alt="羌族 · 绣花围腰与头帕卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/qiang.webp" aria-haspopup="dialog"><img src="assets/characters/qiang.webp" width="260" height="328" alt="羌族 · 绣花围腰与头帕卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>绣花围腰与头帕</strong><span>参考陈列中的羌族妇女服饰，把彩绣集中在围腰与衣袖。</span><a href="https://www.neac.gov.cn/seac/ztzl/qz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -616,7 +629,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-mongol"><div class="people-copy"><p class="people-meta">蒙古族 · 内蒙古及蒙古文化地域</p><h3>从一把琴到一场集会</h3><p>先辨认马头琴的琴弓、弦和共鸣箱，再看内蒙古那达慕中的摔跤、赛马和射箭。器物档案与节庆档案分别记录了音乐传统和集会现场。</p><div class="people-sources"><a href="#exhibit-morin">看马头琴</a><a href="#exhibit-naadam">看那达慕</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/mongol.webp" width="260" height="328" alt="蒙古族 · 长袍与宽腰带卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/mongol.webp" aria-haspopup="dialog"><img src="assets/characters/mongol.webp" width="260" height="328" alt="蒙古族 · 长袍与宽腰带卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>长袍与宽腰带</strong><span>参考蒙古袍的大襟、长身和束腰方式。</span><a href="https://www.neac.gov.cn/seac/ztzl/mgz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -624,7 +637,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-zhuang"><div class="people-copy"><p class="people-meta">壮族 · 广西</p><h3>把图案织进布面</h3><p>光看成品，很难看出纹样如何成形。从壮锦织机的经线入手，想象织工怎样选择要提起的经线，再送入彩纬，让几何纹样逐行出现。</p><div class="people-sources"><a href="#exhibit-zhuang">看壮锦织机</a><a href="#exhibit-yunjin">对看南京云锦织机</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/zhuang.webp" width="260" height="328" alt="壮族 · 织锦与大襟衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/zhuang.webp" aria-haspopup="dialog"><img src="assets/characters/zhuang.webp" width="260" height="328" alt="壮族 · 织锦与大襟衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>织锦与大襟衣</strong><span>以陈列中的壮锦为线索，把几何纹放在裙前织片。</span><a href="https://www.neac.gov.cn/seac/ztzl/zhz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -632,7 +645,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-yi"><div class="people-copy"><p class="people-meta">彝族 · 云南及四川凉山</p><h3>器物上的颜色怎样留下来</h3><p>云南民族博物馆展出的漆器上，红、黄纹带沿器身排列。对照凉山漆器髹饰档案，可以从制胎、髹漆和彩绘理解纹饰是在什么工序中形成的。</p><div class="people-sources"><a href="#yi-special">进入彝族特展</a><a href="#exhibit-yi">看彝族漆器</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/yi.webp" width="260" height="328" alt="彝族 · 察尔瓦与大襟卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/yi.webp" aria-haspopup="dialog"><img src="assets/characters/yi.webp" width="260" height="328" alt="彝族 · 察尔瓦与大襟卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>察尔瓦与大襟</strong><span>参考凉山彝族披毡与右衽大襟。红黄边饰是本角色的绘画配色。</span><a href="https://www.neac.gov.cn/seac/ztzl/yz/fsxg.shtml">国家民委 · 凉山服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -640,7 +653,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-tibetan"><div class="people-copy"><p class="people-meta">藏族 · 西藏</p><h3>一件袍与一座宫堡</h3><p>在藏式长袍上看衣片和边饰，在布达拉宫看建筑怎样沿红山分层布置。从具体藏品和地标建筑各读一段当地物质文化。</p><div class="people-sources"><a href="#exhibit-chuba">看藏式长袍</a><a href="#exhibit-potala">看布达拉宫</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/tibetan.webp" width="260" height="328" alt="藏族 · 藏袍与彩条围裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/tibetan.webp" aria-haspopup="dialog"><img src="assets/characters/tibetan.webp" width="260" height="328" alt="藏族 · 藏袍与彩条围裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>藏袍与彩条围裙</strong><span>选取藏袍与彩条围裙组合，围裙在部分藏区的穿用有其地方习惯。</span><a href="https://www.neac.gov.cn/seac/ztzl/zz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -648,7 +661,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-dai"><div class="people-copy"><p class="people-meta">傣族 · 云南西双版纳</p><h3>为什么人们在新年互相洒水</h3><p>用当代街头的庆祝照片开启阅读，再沿项目档案认识傣历新年中的祝福、浴佛和赛龙舟。各地的习俗和节庆安排有所不同。</p><div class="people-sources"><a href="#exhibit-dai">看泼水节</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/dai.webp" width="260" height="328" alt="傣族 · 紧身短衣与筒裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/dai.webp" aria-haspopup="dialog"><img src="assets/characters/dai.webp" width="260" height="328" alt="傣族 · 紧身短衣与筒裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>紧身短衣与筒裙</strong><span>参考傣族短衣和筒裙的组合，裙纹以馆藏筒裙的几何织纹为线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/daiz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -656,7 +669,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-uyghur"><div class="people-copy"><p class="people-meta">维吾尔族 · 新疆</p><h3>一场木卡姆包含哪些声音</h3><p>先从档案寻找唱、奏、舞交替的段落。再用展柜里的弦乐与打击乐器作器物参照，看一种表演如何容纳多种角色和声音。</p><div class="people-sources"><a href="#exhibit-uyghur">看新疆木卡姆</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/uyghur.webp" width="260" height="328" alt="维吾尔族 · 多帕花帽与绸裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/uyghur.webp" aria-haspopup="dialog"><img src="assets/characters/uyghur.webp" width="260" height="328" alt="维吾尔族 · 多帕花帽与绸裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>多帕花帽与绸裙</strong><span>花帽参考乌鲁木齐多帕照片，裙面以艾德莱斯绸的色块作示意。</span><a href="https://www.neac.gov.cn/seac/ztzl/wwez/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -664,7 +677,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </details>
 </div></article><article class="people-card" id="people-korean"><div class="people-copy"><p class="people-meta">朝鲜族 · 中国东北</p><h3>鼓点怎样让舞步合在一起</h3><p>在中国朝鲜族农乐舞的项目影像里，先跟着鼓点看队形变化，再观察象帽长飘带如何随舞者的动作转动。</p><div class="people-sources"><a href="#exhibit-korean">看农乐舞影像</a></div></div><div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/korean.webp" width="260" height="328" alt="朝鲜族 · 短上衣与长裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/korean.webp" aria-haspopup="dialog"><img src="assets/characters/korean.webp" width="260" height="328" alt="朝鲜族 · 短上衣与长裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>短上衣与长裙</strong><span>以短襦、长裙和衣带为服饰线索，颜色用于演示两件衣物的层次。</span><a href="https://www.neac.gov.cn/seac/ztzl/cxz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -681,7 +694,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/hz.webp" width="260" height="328" alt="汉族 · 交领右衽与系带卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/hz.webp" aria-haspopup="dialog"><img src="assets/characters/hz.webp" width="260" height="328" alt="汉族 · 交领右衽与系带卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>交领右衽与系带</strong><span>折取交领右衽和腰间系带，画成一套汉族历史服饰示意。</span><a href="https://www.neac.gov.cn/seac/ztzl/hz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -702,7 +715,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/huiz.webp" width="260" height="328" alt="回族 · 白帽与深色坎肩卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/huiz.webp" aria-haspopup="dialog"><img src="assets/characters/huiz.webp" width="260" height="328" alt="回族 · 白帽与深色坎肩卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>白帽与深色坎肩</strong><span>选取一种白色圆帽搭配深色坎肩的传统穿着。</span><a href="https://www.neac.gov.cn/seac/ztzl/huiz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -723,7 +736,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/byz.webp" width="260" height="328" alt="布依族 · 亮布衣与头帕卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/byz.webp" aria-haspopup="dialog"><img src="assets/characters/byz.webp" width="260" height="328" alt="布依族 · 亮布衣与头帕卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>亮布衣与头帕</strong><span>上衣参考云南民族博物馆的亮布服饰，轮廓取短身大襟。</span><a href="https://www.neac.gov.cn/seac/ztzl/byz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -744,7 +757,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/manz.webp" width="260" height="328" alt="满族 · 旗袍与花头饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/manz.webp" aria-haspopup="dialog"><img src="assets/characters/manz.webp" width="260" height="328" alt="满族 · 旗袍与花头饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>旗袍与花头饰</strong><span>选取清代满族女性服饰中的长袍和展翼式头饰线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/manz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -765,7 +778,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/yaoz.webp" width="260" height="328" alt="瑶族 · 刺绣与长绑腿卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/yaoz.webp" aria-haspopup="dialog"><img src="assets/characters/yaoz.webp" width="260" height="328" alt="瑶族 · 刺绣与长绑腿卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>刺绣与长绑腿</strong><span>参考馆藏瑶族婚礼服饰，以深衣上的彩绣和绑腿作主要细节。</span><a href="https://www.neac.gov.cn/seac/ztzl/yaoz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -786,7 +799,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/bz.webp" width="260" height="328" alt="白族 · 白衣与绣花坎肩卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/bz.webp" aria-haspopup="dialog"><img src="assets/characters/bz.webp" width="260" height="328" alt="白族 · 白衣与绣花坎肩卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>白衣与绣花坎肩</strong><span>参考大理地区常见的白衣配坎肩、彩色头饰的穿着线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/bz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -807,7 +820,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/tjz.webp" width="260" height="328" alt="土家族 · 大襟上衣与织锦卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/tjz.webp" aria-haspopup="dialog"><img src="assets/characters/tjz.webp" width="260" height="328" alt="土家族 · 大襟上衣与织锦卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>大襟上衣与织锦</strong><span>把土家族织锦的几何色块作为衣边创作线索，未照摹具体织品。</span><a href="https://www.neac.gov.cn/seac/ztzl/tjz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -828,7 +841,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/hnz.webp" width="260" height="328" alt="哈尼族 · 靛蓝短衣与银饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/hnz.webp" aria-haspopup="dialog"><img src="assets/characters/hnz.webp" width="260" height="328" alt="哈尼族 · 靛蓝短衣与银饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>靛蓝短衣与银饰</strong><span>选取靛蓝衣和银饰的组合。哈尼族各地衣帽形制有差异。</span><a href="https://www.neac.gov.cn/seac/ztzl/hnz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -849,7 +862,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/hskz.webp" width="260" height="328" alt="哈萨克族 · 绣边长袍与毡帽卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/hskz.webp" aria-haspopup="dialog"><img src="assets/characters/hskz.webp" width="260" height="328" alt="哈萨克族 · 绣边长袍与毡帽卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>绣边长袍与毡帽</strong><span>以有绣边的长袍和冬用毡皮帽为形制线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/hskz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -870,7 +883,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/ssz.webp" width="260" height="328" alt="傈僳族 · 彩色裙带与头饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/ssz.webp" aria-haspopup="dialog"><img src="assets/characters/ssz.webp" width="260" height="328" alt="傈僳族 · 彩色裙带与头饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>彩色裙带与头饰</strong><span>参考馆藏傈僳族绣衣，夸张彩色裙带与层叠头饰方便辨认。</span><a href="https://www.neac.gov.cn/seac/ztzl/ssz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -891,7 +904,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/wz.webp" width="260" height="328" alt="佤族 · 织锦衣与横纹筒裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/wz.webp" aria-haspopup="dialog"><img src="assets/characters/wz.webp" width="260" height="328" alt="佤族 · 织锦衣与横纹筒裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>织锦衣与横纹筒裙</strong><span>选取佤族织锦服装的红黑横纹，在卡通中简化衣料。</span><a href="https://www.neac.gov.cn/seac/ztzl/wz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -912,7 +925,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/sz.webp" width="260" height="328" alt="畲族 · 彩绣衣襟与凤冠线索卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/sz.webp" aria-haspopup="dialog"><img src="assets/characters/sz.webp" width="260" height="328" alt="畲族 · 彩绣衣襟与凤冠线索卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>彩绣衣襟与凤冠线索</strong><span>示意部分畲族盛装的彩绣衣襟和凤冠轮廓。</span><a href="https://www.neac.gov.cn/seac/ztzl/sz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -933,7 +946,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/gsz.webp" width="260" height="328" alt="高山族 · 布农族服饰线索卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/gsz.webp" aria-haspopup="dialog"><img src="assets/characters/gsz.webp" width="260" height="328" alt="高山族 · 布农族服饰线索卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>布农族服饰线索</strong><span>以台湾布农族舞者档案为线索，画出一套有几何织纹的表演装束示意。</span><a href="https://www.neac.gov.cn/seac/ztzl/gsz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -954,7 +967,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/lhz.webp" width="260" height="328" alt="拉祜族 · 拼布与银饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/lhz.webp" aria-haspopup="dialog"><img src="assets/characters/lhz.webp" width="260" height="328" alt="拉祜族 · 拼布与银饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>拼布与银饰</strong><span>参考馆藏拉祜族妇女服饰，把拼接块和银饰转成简化图形。</span><a href="https://www.neac.gov.cn/seac/ztzl/lhz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -975,7 +988,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/shuiz.webp" width="260" height="328" alt="水族 · 大襟绣衣与头帕卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/shuiz.webp" aria-haspopup="dialog"><img src="assets/characters/shuiz.webp" width="260" height="328" alt="水族 · 大襟绣衣与头帕卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>大襟绣衣与头帕</strong><span>取材于水族馆藏绣衣，突出深色大襟和局部绣边。</span><a href="https://www.neac.gov.cn/seac/ztzl/shuiz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -996,7 +1009,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/dxz.webp" width="260" height="328" alt="东乡族 · 冬帽与长衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/dxz.webp" aria-haspopup="dialog"><img src="assets/characters/dxz.webp" width="260" height="328" alt="东乡族 · 冬帽与长衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>冬帽与长衣</strong><span>头部参考甘肃东乡冬帽历史照片，长衣轮廓作简化处理。</span><a href="https://www.k3sys.com/dcmz/ns/ctfz/675574/index.html">中国民族文化资源库 · 东乡族服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1017,7 +1030,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/nxz.webp" width="260" height="328" alt="纳西族 · 羊皮披肩线索卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/nxz.webp" aria-haspopup="dialog"><img src="assets/characters/nxz.webp" width="260" height="328" alt="纳西族 · 羊皮披肩线索卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>羊皮披肩线索</strong><span>从丽江地区常见的羊皮披肩及其圆形装饰取形。</span><a href="https://www.neac.gov.cn/seac/ztzl/nxz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1038,7 +1051,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/jpz.webp" width="260" height="328" alt="景颇族 · 银泡与织锦裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/jpz.webp" aria-haspopup="dialog"><img src="assets/characters/jpz.webp" width="260" height="328" alt="景颇族 · 银泡与织锦裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>银泡与织锦裙</strong><span>以馆藏景颇族织锦服饰为线索，示意上衣装饰和横向裙纹。</span><a href="https://www.neac.gov.cn/seac/ztzl/jpz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1059,7 +1072,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/kekzz.webp" width="260" height="328" alt="柯尔克孜族 · 白毡帽与束腰长衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/kekzz.webp" aria-haspopup="dialog"><img src="assets/characters/kekzz.webp" width="260" height="328" alt="柯尔克孜族 · 白毡帽与束腰长衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>白毡帽与束腰长衣</strong><span>帽形参考白毡帽的竖向轮廓，并配束腰长衣。</span><a href="https://www.neac.gov.cn/seac/ztzl/kekzz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1080,7 +1093,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/tz.webp" width="260" height="328" alt="土族 · 彩袖与绣边卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/tz.webp" aria-haspopup="dialog"><img src="assets/characters/tz.webp" width="260" height="328" alt="土族 · 彩袖与绣边卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>彩袖与绣边</strong><span>参考青海土族服饰展品的彩袖，在袖部强调不同颜色的拼接。</span><a href="https://www.neac.gov.cn/seac/ztzl/tz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1101,7 +1114,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/dwz.webp" width="260" height="328" alt="达斡尔族 · 长袍与坎肩卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/dwz.webp" aria-haspopup="dialog"><img src="assets/characters/dwz.webp" width="260" height="328" alt="达斡尔族 · 长袍与坎肩卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>长袍与坎肩</strong><span>选取达斡尔族传统袍服与坎肩搭配的穿着线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/dwz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1122,7 +1135,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/mlz.webp" width="260" height="328" alt="仫佬族 · 青布大襟与素边卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/mlz.webp" aria-haspopup="dialog"><img src="assets/characters/mlz.webp" width="260" height="328" alt="仫佬族 · 青布大襟与素边卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>青布大襟与素边</strong><span>以青布大襟短衣为服饰线索，衣边保留简洁的线条。</span><a href="https://gx.people.com.cn/n2/2021/0421/c179462-34686959.html">人民网广西频道 · 仫佬族服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1143,7 +1156,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/blz.webp" width="260" height="328" alt="布朗族 · 织锦筒裙与头帕卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/blz.webp" aria-haspopup="dialog"><img src="assets/characters/blz.webp" width="260" height="328" alt="布朗族 · 织锦筒裙与头帕卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>织锦筒裙与头帕</strong><span>参考馆藏布朗族织锦女装，以横向织纹表现筒裙。</span><a href="https://www.neac.gov.cn/seac/ztzl/blz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1164,7 +1177,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/slz.webp" width="260" height="328" alt="撒拉族 · 白帽与深浅叠穿卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/slz.webp" aria-haspopup="dialog"><img src="assets/characters/slz.webp" width="260" height="328" alt="撒拉族 · 白帽与深浅叠穿卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>白帽与深浅叠穿</strong><span>以传统白帽、浅色内衣及深色外衣轮廓组织画面。</span><a href="https://www.ihchina.cn/project_details/15269/">中国非遗网 · 撒拉族服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1185,7 +1198,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/mnz.webp" width="260" height="328" alt="毛南族 · 大襟衣与花竹帽卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/mnz.webp" aria-haspopup="dialog"><img src="assets/characters/mnz.webp" width="260" height="328" alt="毛南族 · 大襟衣与花竹帽卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>大襟衣与花竹帽</strong><span>花竹帽取材于广西环江毛南族编织传统，衣身用青蓝主色。</span><a href="https://museum.jift.edu.cn/info/1085/1284.htm">服装博物馆 · 毛南族服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1206,7 +1219,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/glz.webp" width="260" height="328" alt="仡佬族 · 短衣与分段桶裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/glz.webp" aria-haspopup="dialog"><img src="assets/characters/glz.webp" width="260" height="328" alt="仡佬族 · 短衣与分段桶裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>短衣与分段桶裙</strong><span>参考仡佬族服饰记录中的分段桶裙，以红色和青白条带区分裙段。</span><a href="https://mjys.org.cn/2023/07/08/3363/">中国民艺网 · 仡佬族服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1227,7 +1240,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/xbz.webp" width="260" height="328" alt="锡伯族 · 袍服与马甲卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/xbz.webp" aria-haspopup="dialog"><img src="assets/characters/xbz.webp" width="260" height="328" alt="锡伯族 · 袍服与马甲卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>袍服与马甲</strong><span>选取袍服外罩马甲的传统搭配，衣襟作曲线化处理。</span><a href="https://www.neac.gov.cn/seac/ztzl/xbz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1248,7 +1261,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/acz.webp" width="260" height="328" alt="阿昌族 · 织锦长裙与包头卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/acz.webp" aria-haspopup="dialog"><img src="assets/characters/acz.webp" width="260" height="328" alt="阿昌族 · 织锦长裙与包头卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>织锦长裙与包头</strong><span>参考馆藏阿昌族织锦连身服饰，袖端和裙片突出色带。</span><a href="https://www.neac.gov.cn/seac/ztzl/acz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1269,7 +1282,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/pmz.webp" width="260" height="328" alt="普米族 · 长裙与束腰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/pmz.webp" aria-haspopup="dialog"><img src="assets/characters/pmz.webp" width="260" height="328" alt="普米族 · 长裙与束腰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>长裙与束腰</strong><span>选取馆藏普米族女装的长裙与腰带轮廓。</span><a href="https://www.neac.gov.cn/seac/ztzl/pmz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1290,7 +1303,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/tjkz.webp" width="260" height="328" alt="塔吉克族 · 圆帽与绣边长衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/tjkz.webp" aria-haspopup="dialog"><img src="assets/characters/tjkz.webp" width="260" height="328" alt="塔吉克族 · 圆帽与绣边长衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>圆帽与绣边长衣</strong><span>取材于塔什库尔干地区传统服装的圆帽和绣边线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/tjkz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1311,7 +1324,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/nz.webp" width="260" height="328" alt="怒族 · 麻布衣与披肩卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/nz.webp" aria-haspopup="dialog"><img src="assets/characters/nz.webp" width="260" height="328" alt="怒族 · 麻布衣与披肩卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>麻布衣与披肩</strong><span>参考贡山怒族麻布衣和围护用的怒毯，配色与披搭为绘画简化。</span><a href="https://www.neac.gov.cn/seac/ztzl/nz/fsxg.shtml">国家民委 · 怒族风俗习惯</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1332,7 +1345,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/wzbkz.webp" width="260" height="328" alt="乌孜别克族 · 绣花帽与长袍卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/wzbkz.webp" aria-haspopup="dialog"><img src="assets/characters/wzbkz.webp" width="260" height="328" alt="乌孜别克族 · 绣花帽与长袍卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>绣花帽与长袍</strong><span>选取花帽和长袍形制，袍面色块为示意。</span><a href="https://www.neac.gov.cn/seac/ztzl/201806/1067530.shtml">国家民委 · 乌孜别克族风俗习惯</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1353,7 +1366,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/elsz.webp" width="260" height="328" alt="俄罗斯族 · 长裙外层与头巾卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/elsz.webp" aria-haspopup="dialog"><img src="assets/characters/elsz.webp" width="260" height="328" alt="俄罗斯族 · 长裙外层与头巾卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>长裙外层与头巾</strong><span>选取俄罗斯族传统女装中长裙外层与头巾的搭配线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/elsz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1374,7 +1387,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/ewkz.webp" width="260" height="328" alt="鄂温克族 · 皮袍与保暖衣缘卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/ewkz.webp" aria-haspopup="dialog"><img src="assets/characters/ewkz.webp" width="260" height="328" alt="鄂温克族 · 皮袍与保暖衣缘卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>皮袍与保暖衣缘</strong><span>以部分鄂温克族社群传统皮袍的保暖衣缘作为观察点。</span><a href="https://www.neac.gov.cn/seac/ztzl/ewkz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1395,7 +1408,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/daz.webp" width="260" height="328" alt="德昂族 · 分色裙纹与腰箍卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/daz.webp" aria-haspopup="dialog"><img src="assets/characters/daz.webp" width="260" height="328" alt="德昂族 · 分色裙纹与腰箍卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>分色裙纹与腰箍</strong><span>参考德昂族织锦服饰，在角色腰间标出腰箍轮廓。</span><a href="https://www.neac.gov.cn/seac/ztzl/daz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1416,7 +1429,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/baz.webp" width="260" height="328" alt="保安族 · 白帽与叠穿长衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/baz.webp" aria-haspopup="dialog"><img src="assets/characters/baz.webp" width="260" height="328" alt="保安族 · 白帽与叠穿长衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>白帽与叠穿长衣</strong><span>选取保安族部分历史服饰记录中的白帽与长衣组合。</span><a href="https://www.neac.gov.cn/seac/ztzl/baz/fsxg.shtml">国家民委 · 保安族风俗习惯</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1437,7 +1450,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/ygz.webp" width="260" height="328" alt="裕固族 · 高帽与长袍卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/ygz.webp" aria-haspopup="dialog"><img src="assets/characters/ygz.webp" width="260" height="328" alt="裕固族 · 高帽与长袍卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>高帽与长袍</strong><span>选取裕固族传统盛装的高帽和长袍线索，帽边用彩带示意。</span><a href="https://www.neac.gov.cn/seac/ztzl/ygz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1458,7 +1471,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/jz.webp" width="260" height="328" alt="京族 · 哈节长衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/jz.webp" aria-haspopup="dialog"><img src="assets/characters/jz.webp" width="260" height="328" alt="京族 · 哈节长衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>哈节长衣</strong><span>衣身取材于广西东兴的京族哈节服饰馆藏。</span><a href="https://www.neac.gov.cn/seac/ztzl/jz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1479,7 +1492,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/ttez.webp" width="260" height="328" alt="塔塔尔族 · 绣花帽与彩色长裙卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/ttez.webp" aria-haspopup="dialog"><img src="assets/characters/ttez.webp" width="260" height="328" alt="塔塔尔族 · 绣花帽与彩色长裙卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>绣花帽与彩色长裙</strong><span>选取塔塔尔族绣花帽与长裙的传统穿着线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/ttez/fsxg.shtml">国家民委 · 塔塔尔族风俗习惯</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1500,7 +1513,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/dlz.webp" width="260" height="328" alt="独龙族 · 斜披的条纹织毯卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/dlz.webp" aria-haspopup="dialog"><img src="assets/characters/dlz.webp" width="260" height="328" alt="独龙族 · 斜披的条纹织毯卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>斜披的条纹织毯</strong><span>用独龙毯的彩色条带启发斜披轮廓，麻布质感用细线示意。</span><a href="https://www.neac.gov.cn/seac/ztzl/dlz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1521,7 +1534,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/elcz.webp" width="260" height="328" alt="鄂伦春族 · 狍头帽与皮衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/elcz.webp" aria-haspopup="dialog"><img src="assets/characters/elcz.webp" width="260" height="328" alt="鄂伦春族 · 狍头帽与皮衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>狍头帽与皮衣</strong><span>帽形取材于内蒙古博物院的鄂伦春族狍头帽。</span><a href="https://www.hlj.gov.cn/hlj/c108504/202503/c00_31820372.shtml">黑龙江省政府 · 鄂伦春族</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1542,7 +1555,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/mbz.webp" width="260" height="328" alt="门巴族 · 毡帽与束腰长衣卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/mbz.webp" aria-haspopup="dialog"><img src="assets/characters/mbz.webp" width="260" height="328" alt="门巴族 · 毡帽与束腰长衣卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>毡帽与束腰长衣</strong><span>参考山南资料中的巴拉嘎帽，帽檐用红色并保留缺口。</span><a href="https://www.shannan.gov.cn/zjsn/snly/mfms/201811/t20181130_857.html">山南市政府 · 门巴服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1563,7 +1576,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/lbz.webp" width="260" height="328" alt="珞巴族 · 披搭织物与串饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/lbz.webp" aria-haspopup="dialog"><img src="assets/characters/lbz.webp" width="260" height="328" alt="珞巴族 · 披搭织物与串饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>披搭织物与串饰</strong><span>选取部分珞巴族服饰中的披搭织物与串饰线索。</span><a href="https://www.shannan.gov.cn/zjsn/snly/mfms/201811/t20181130_857.html">山南市政府 · 珞巴服饰</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1584,7 +1597,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 
   <div class="people-visuals">
   <figure class="costume-character">
-    <img src="assets/characters/jnz.webp" width="260" height="328" alt="基诺族 · 尖帽与棉麻服饰卡通形象" loading="lazy" decoding="async">
+    <a class="costume-enlarge" href="assets/characters/jnz.webp" aria-haspopup="dialog"><img src="assets/characters/jnz.webp" width="260" height="328" alt="基诺族 · 尖帽与棉麻服饰卡通形象" loading="lazy" decoding="async"><span class="costume-zoom">放大看服饰</span></a>
     <figcaption><strong>尖帽与棉麻服饰</strong><span>参考馆藏基诺族棉麻服饰，并以尖帽作为地方服饰线索。</span><a href="https://www.neac.gov.cn/seac/ztzl/jnz/gk.shtml">国家民委 · 民族概况</a></figcaption>
   </figure>
   <details class="people-reference"><summary>查看相关档案图片</summary>
@@ -1679,6 +1692,17 @@ revealLinkedExhibit();
 
 </script>
 <script src="region-map.js" defer></script>
+<dialog id="costume-viewer" aria-labelledby="costume-viewer-title">
+  <div class="costume-viewer-head">
+    <h2 id="costume-viewer-title"></h2>
+    <form method="dialog"><button type="submit">关闭</button></form>
+  </div>
+  <div class="costume-viewer-grid">
+    <figure class="costume-viewer-portrait"></figure>
+    <div class="costume-viewer-reference"></div>
+  </div>
+</dialog>
 <script type="module" src="people-directory.js"></script>
+<script type="module" src="costume-viewer.js"></script>
 <script type="module" src="click-feedback.js"></script>
 </body></html>
