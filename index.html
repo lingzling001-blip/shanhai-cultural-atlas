@@ -124,9 +124,19 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .loom-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.loom-actions button{background:#32291d;color:#ffe0a8;border:1px solid #d3a96b;padding:8px 12px}.loom-actions button:hover{background:#ddbd86;color:#211910}
 #loom-note{min-height:3.4em}
 @media(max-width:760px){.loom-exhibit{grid-template-columns:1fr;gap:0}.loom-stage{height:278px}}
+
+.water-journey{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch;margin-top:26px;border:1px solid #668375;background:#25392e}
+.water-stage{position:relative;min-height:430px;background:radial-gradient(ellipse at 45% 32%,#476354,#20362d 78%);overflow:hidden}
+.water-stage canvas,.water-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.water-ready img{visibility:hidden}
+.water-copy{padding:clamp(16px,3vw,30px)}.water-copy h3{color:#e9fae9;font-size:clamp(1.3rem,2.8vw,1.85rem);margin:.35rem 0;line-height:1.45}
+.water-copy p{line-height:1.75;margin:.46rem 0 .85rem}.water-location{color:#b8dac2;font-size:.86rem}.water-copy .water-credit{color:#c8d7ca;font-size:.83rem}.water-credit a{text-decoration:underline;text-underline-offset:3px}
+.water-command,.water-stops{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.water-actions button{padding:7px 10px;background:#24392e;color:#e6f5e7;border:1px solid #9bb6a1;font-size:.9rem}
+#water-release,.water-actions [aria-pressed="true"]{background:#c2e9ce;color:#172d24;border-color:#c2e9ce}.water-actions button:hover{filter:brightness(1.16)}
+#water-note{min-height:3.5em;padding:9px 10px;border-left:2px solid #9edbbc;background:#1d3027;color:#e3f4e6}
+@media(max-width:760px){.water-journey{grid-template-columns:1fr}.water-stage{min-height:310px}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
-<section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#showcases">浏览代表展台</a><a class="btn gold" href="#peoples">浏览民族陈列</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
+<section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#water-journey">体验梯田放水</a><a class="btn gold" href="#peoples">浏览民族陈列</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
 <div class="ticker"><span>多元一体 ✳ 各美其美 ✳ 美美与共 ✳ 守正创新 ✳ 文化传承 ✳ 多元一体 ✳ 各美其美 ✳ 美美与共 ✳</span></div>
 <section class="section mapsec" id="map" aria-labelledby="map-title">
   <header class="region-intro">
@@ -365,7 +375,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   <figure><img src="assets/hani.webp" alt="云南元阳多依树梯田" loading="lazy">
   <figcaption>云南元阳多依树梯田 · <a href="https://commons.wikimedia.org/wiki/File:Yuanyang_Rice_Terraces_%2848639450842%29.jpg">David Stanley／原图</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 局部裁切</figcaption></figure>
   <div class="showcase-copy"><p class="showcase-place">哈尼族 · 云南红河</p><h3>顺着水流读梯田</h3>
-  <p>从元阳多依树梯田的田埂入手，理解高处的森林、村寨和下方水田如何相连。</p><a class="showcase-enter" href="#hani-showcase">进入梯田展台</a></div>
+  <p>从元阳多依树梯田的田埂入手，理解高处的森林、村寨和下方水田如何相连。</p><a class="showcase-enter" href="#water-journey">体验一滴水的旅程</a></div>
 </article>
   </div>
   <div class="showcase-studies">
@@ -380,9 +390,30 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <h3>哈尼梯田 · 田埂之外的水路</h3>
       <p>在多依树实拍里，从一块块水田往坡上看。世界遗产档案描述了森林涵养水源、沟渠引水、村寨与梯田相连的关系。把照片中的田埂与档案里的水路对照，可看见景观背后持续的管理与协作。</p>
       <a href="https://whc.unesco.org/en/list/1111/">查阅世界遗产档案</a>
+      <a href="#water-journey">打开梯田沙盘</a>
       <a href="#people-hnz">进入哈尼族陈列</a>
     </article>
   </div>
+  <section class="water-journey" id="water-journey" aria-labelledby="water-title">
+    <div class="water-stage" role="img" aria-label="哈尼梯田水路示意，展示山林、村寨和多层梯田">
+      <img src="assets/hani.webp" alt="云南元阳多依树梯田实景" loading="lazy" decoding="async">
+    </div>
+    <div class="water-copy">
+      <p class="water-location">云南红河 · 哈尼梯田</p>
+      <h3 id="water-title">让一滴水走过哈尼梯田</h3>
+      <p>从山林放出一滴水，看它沿沟渠经过村寨，所到之处，田面依次亮起。也可以直接跳到其中一站。</p>
+      <div class="water-actions" hidden>
+        <div class="water-command"><button type="button" id="water-release">放出一滴水</button><button type="button" id="water-reset">重置水路</button></div>
+        <div class="water-stops" role="group" aria-label="水路观察点">
+          <button type="button" data-water-stop="forest" aria-pressed="false">山林</button>
+          <button type="button" data-water-stop="village" aria-pressed="false">村寨与水渠</button>
+          <button type="button" data-water-stop="fields" aria-pressed="false">梯田</button>
+        </div>
+        <p id="water-note" role="status">从上方的山林放出一滴水，或者选一站开始观察。</p>
+      </div>
+      <p class="water-credit">沙盘简化了高差与水路。实景照片为元阳多依树梯田，<a href="https://commons.wikimedia.org/wiki/File:Yuanyang_Rice_Terraces_(48639450842).jpg">David Stanley／原图</a>，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。<a href="https://whc.unesco.org/en/list/1111/">查阅世界遗产档案</a></p>
+    </div>
+  </section>
   <section class="loom-exhibit" id="loom-exhibit" aria-labelledby="loom-title">
     <div class="loom-stage" role="img" aria-label="经纬交织原理的三维织机示意">
       <img src="assets/li.webp" alt="海南当地出售的黎族织物" loading="lazy" decoding="async">
@@ -1156,6 +1187,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 <script type="module" src="heritage-scene.js"></script>
 <script type="module" src="yi-exhibit.js"></script>
 <script type="module" src="loom-exhibit.js"></script>
+<script type="module" src="terrace-exhibit.js"></script>
 <script>
 const ethnicity = document.querySelector('#ethnicity');
 const topics = [...document.querySelectorAll('.topic')];
