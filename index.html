@@ -109,6 +109,13 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .yi-film video{display:block;width:100%;aspect-ratio:16/9;background:#100b08;object-fit:contain}.yi-film-media>p{margin:7px 0 0;color:#d6bea5;font-size:.82rem;line-height:1.6}
 .yi-film-copy h3{margin:.45rem 0;font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.45}.yi-film-copy p{line-height:1.75}.yi-film-copy a{display:block;margin-top:10px;font-size:.9rem}
 @media(max-width:760px){.showcase-grid,.showcase-studies,.yi-film{grid-template-columns:1fr}.showcase-card img{height:200px}}
+
+:where(button,summary,.nav a,.btn,.showcase-enter,.region-marker,.people-index a,.topic-links a):active{outline:2px solid #d8aa65;outline-offset:2px}
+:where(.people-sources a,.region-panel a):active{color:#a76426}
+
+.people-card.people-card--brief{grid-template-columns:minmax(0,1fr) minmax(105px,39%)}
+.people-photo img{object-fit:contain;aspect-ratio:1.08;background:#332d24}
+@media(max-width:420px){.people-card.people-card--brief{grid-template-columns:minmax(0,1fr) 109px}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home"><div id="world" role="img" aria-label="侗族鼓楼三维示意或肇兴鼓楼参考照片"></div><div class="hero-copy"><div class="eyebrow">AN IMMERSIVE DIGITAL HERITAGE MUSEUM</div><h1>山海<br>经纬</h1><div class="sub">在多元中，看见中华之美</div><p class="intro">从山川地貌到生活技艺，从传统服饰到节庆艺术。以沉浸式数字体验，探索中华民族文化的多样表达与共同创造。</p><div class="actions"><a class="btn" href="#map">打开民族地图</a><a class="btn" href="#yi-special">看彝族特展</a><a class="btn" href="#showcases">浏览代表展台</a><a class="btn gold" href="#peoples">浏览民族陈列</a><button class="btn" id="replay" hidden>重置 3D 视角 ⟳</button></div></div><div class="scroll">SCROLL TO DISCOVER　向下探索</div><div class="hint"><a href="#exhibit-dong-architecture">侗族鼓楼 · 查看肇兴鼓楼原照</a><span class="scene-controls">拖动旋转 · 滚轮缩放</span></div></section>
@@ -228,7 +235,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   </div>
 </section>
 <section class="section peoples" id="peoples" aria-labelledby="peoples-title">
-<div class="people-intro"><h2 id="peoples-title">五十六个民族陈列</h2><p>从一件衣裳、一段歌声或一次相聚，看看人们怎样把手艺和记忆传给下一代。从目录可直达 56 个民族的文化导览。馆藏照片和表演示意附有原图或档案出处。</p></div>
+<div class="people-intro"><h2 id="peoples-title">五十六个民族陈列</h2><p>从一件衣裳、一段歌声或一次相聚，看看人们怎样把手艺和记忆传给下一代。从目录可直达 56 个民族的文化导览。每个陈列都配有实拍照片、档案图像或注明主题的示意，图注可查出处。</p></div>
 <div class="people-search" hidden>
   <label for="people-query">查找民族</label>
   <input id="people-query" type="search" autocomplete="off" placeholder="输入民族名称">
@@ -299,6 +306,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从春节的年夜饭、拜年和地方年俗入手，观察同一节令怎样随家庭、地域和城乡生活而变化。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/hz/gk.shtml">国家民委 · 汉族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/hz.webp" loading="lazy" decoding="async" alt="北京地坛公园春节红灯笼">
+    <figcaption>北京地坛公园春节红灯笼<small><a href="https://commons.wikimedia.org/wiki/File:Red_lanterns%2C_Spring_Festival%2C_Ditan_Park_Beijing.JPG">Paul Louis · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-huiz">
   <div class="people-copy">
@@ -307,6 +319,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>西北多个民族共同传唱花儿。可以从不同曲调和即兴唱词入手，了解回族歌手如何参与这一跨地域传统。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/huiz/gk.shtml">国家民委 · 回族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/huiz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 回族礼仪服饰细部">
+    <figcaption>云南民族博物馆 · 回族礼仪服饰细部<small><a href="https://commons.wikimedia.org/wiki/File:Hui_ceremonial_costume_detail_-_Yunnan_Nationalities_Museum_-_DSC04171.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-byz">
   <div class="people-copy">
@@ -315,6 +332,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>在黔中布依族石板房中，石材可用于墙体和屋面。从一片片石板的搭接方式看地方材料如何进入日常居住。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/byz/gk.shtml">国家民委 · 布依族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/byz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 布依族妇女亮布服饰">
+    <figcaption>云南民族博物馆 · 布依族妇女亮布服饰<small><a href="https://commons.wikimedia.org/wiki/File:Buyi_woman_polished-cloth_clothes_-_Yunnan_Nationalities_Museum_-_DSC04248.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-manz">
   <div class="people-copy">
@@ -323,6 +345,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>满族说部以口头讲述传递故事，可从讲述者如何串起人物、地点与世代关系来理解这一叙事传统。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/manz/gk.shtml">国家民委 · 满族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/manz.webp" loading="lazy" decoding="async" alt="身着传统服装的满族青年">
+    <figcaption>身着传统服装的满族青年<small><a href="https://commons.wikimedia.org/wiki/File:A_Manchu_young_man_dressed_in_traditional_clothes.jpg">Šolon · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-yaoz">
   <div class="people-copy">
@@ -331,6 +358,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>盘王节在一些瑶族社区有祭仪、歌唱和聚会。不同地方的庆祝方式有差别，可沿地方记录比较仪式与歌辞。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/yaoz/gk.shtml">国家民委 · 瑶族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/yaoz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 瑶族婚礼服饰">
+    <figcaption>云南民族博物馆 · 瑶族婚礼服饰<small><a href="https://commons.wikimedia.org/wiki/File:Yao_woman_wedding_clothes_-_Yunnan_Nationalities_Museum_-_DSC04283.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-bz">
   <div class="people-copy">
@@ -339,6 +371,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>大理白族扎染以扎结、缝扎阻挡染液。拆线后，受保护的布面与蓝地形成深浅相间的图案。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/bz/gk.shtml">国家民委 · 白族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/bz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 白族妇女刺绣服饰">
+    <figcaption>云南民族博物馆 · 白族妇女刺绣服饰<small><a href="https://commons.wikimedia.org/wiki/File:Bai_woman_embroidered_clothes_-_Yunnan_Nationalities_Museum_-_DSC04341.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-tjz">
   <div class="people-copy">
@@ -347,6 +384,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>观察摆手舞的队形和摆臂动作，看看日常劳动和生活经验怎样进入集体舞蹈。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/tjz/gk.shtml">国家民委 · 土家族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/tjz.webp" loading="lazy" decoding="async" alt="土家族白虎纹样织品">
+    <figcaption>土家族白虎纹样织品<small><a href="https://commons.wikimedia.org/wiki/File:%E5%9C%9F%E5%AE%B6%E6%97%8F%E7%99%BD%E8%99%8E%E5%9B%BE%E8%85%BE_%E7%BC%96%E7%BB%87%E5%93%81.jpg">Tanjintao2009 · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-hnz">
   <div class="people-copy">
@@ -355,6 +397,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>在红河哈尼梯田景观中，森林、村寨、梯田与水系相互联系。顺着流向看水怎样引入不同高度的田块。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/hnz/gk.shtml">国家民委 · 哈尼族概况</a><a href="https://whc.unesco.org/en/list/1111/">联合国教科文组织 · 红河哈尼梯田</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/hani.webp" loading="lazy" decoding="async" alt="云南元阳 · 多依树梯田">
+    <figcaption>云南元阳 · 多依树梯田<small><a href="https://commons.wikimedia.org/wiki/File:Yuanyang_Rice_Terraces_%2848639450842%29.jpg">David Stanley · 图片原档</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-hskz">
   <div class="people-copy">
@@ -363,6 +410,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从两根弦、共鸣箱和拨弦手法入手，听同一件乐器怎样承担伴唱与独奏。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/hskz/gk.shtml">国家民委 · 哈萨克族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/hskz.webp" loading="lazy" decoding="async" alt="新疆特克斯的哈萨克族牧民">
+    <figcaption>新疆特克斯的哈萨克族牧民<small><a href="https://commons.wikimedia.org/wiki/File:%E7%89%B9%E5%85%8B%E6%96%AF%E7%9A%84%E5%93%88%E8%90%A8%E5%85%8B%E7%89%A7%E6%B0%91.png">Y Chen · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-ssz">
   <div class="people-copy">
@@ -371,6 +423,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>阔时节是傈僳族的传统年节。在怒江不同地方，可结合节庆记录比较聚会、歌舞和拜访亲友的形式。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/ssz/gk.shtml">国家民委 · 傈僳族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/ssz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 傈僳族妇女刺绣服饰">
+    <figcaption>云南民族博物馆 · 傈僳族妇女刺绣服饰<small><a href="https://commons.wikimedia.org/wiki/File:Lisu_woman_embroidered_dress_-_Yunnan_Nationalities_Museum_-_DSC04306.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-wz">
   <div class="people-copy">
@@ -379,6 +436,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>木鼓由木材加工而成。可从中空鼓体与敲击位置入手，理解它为何能传出低沉而有穿透力的声音。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/wz/gk.shtml">国家民委 · 佤族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/wz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 佤族结绳记事展品">
+    <figcaption>云南民族博物馆 · 佤族结绳记事展品<small><a href="https://commons.wikimedia.org/wiki/File:Wa_knot_system-Manuscripts_in_the_Yunnan_Nationalities_Museum_-_DSC04049.jpg">Daderot · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-sz">
   <div class="people-copy">
@@ -387,6 +449,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>闽东、浙南等地的畲族歌唱传统可从对唱入手，观察歌手怎样接住对方的主题，再组织自己的唱词。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/sz/gk.shtml">国家民委 · 畲族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/sz.webp" loading="lazy" decoding="async" alt="畲族表演者">
+    <figcaption>畲族表演者<small><a href="https://commons.wikimedia.org/wiki/File:She_ethnic_minority_performers.jpg">Lishuilynn · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-gsz">
   <div class="people-copy">
@@ -395,6 +462,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>台湾不同原住民族群有各自的语言、歌曲与仪式。可从布农人的合唱传统入手，听不同声部如何汇合，并留意传统所属的具体社群。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/gsz/gk.shtml">国家民委 · 高山族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/gsz.webp" loading="lazy" decoding="async" alt="台湾布农族舞者">
+    <figcaption>台湾布农族舞者<small><a href="https://commons.wikimedia.org/wiki/File:Taiwan_bunun_dancer.jpg">Jeremy Kemp · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-lhz">
   <div class="people-copy">
@@ -403,6 +475,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>拉祜族芦笙可利用葫芦作气室。从吹气到簧片振动，再到不同音管发声，能看出材料与声音之间的关系。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/lhz/gk.shtml">国家民委 · 拉祜族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/lhz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 拉祜族妇女服饰及银饰">
+    <figcaption>云南民族博物馆 · 拉祜族妇女服饰及银饰<small><a href="https://commons.wikimedia.org/wiki/File:Lahu_woman_cut-and-stick%2C_silver-ornamented_dress_-_Yunnan_Nationalities_Museum_-_DSC04226.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-shuiz">
   <div class="people-copy">
@@ -411,6 +488,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>水书文献可记录历法、时令和民俗知识。阅读时可把文字形态与具体使用场合联系起来。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/shuiz/gk.shtml">国家民委 · 水族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/shuiz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 水族妇女十字绣服饰">
+    <figcaption>云南民族博物馆 · 水族妇女十字绣服饰<small><a href="https://commons.wikimedia.org/wiki/File:Shui_woman_cross-stitched_dress_-_Yunnan_Nationalities_Museum_-_DSC04244.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-dxz">
   <div class="people-copy">
@@ -419,6 +501,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从家庭交谈与民间叙事入手了解东乡语。观察口耳传递怎样把地方词汇和生活经验带给下一代。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/dxz/gk.shtml">国家民委 · 东乡族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/dxz.webp" loading="lazy" decoding="async" alt="1934 年甘肃东乡 · 冬季佩戴皮帽的东乡族男子">
+    <figcaption>1934 年甘肃东乡 · 冬季佩戴皮帽的东乡族男子<small><a href="https://commons.wikimedia.org/wiki/File:A_Dongxiang_Muslim_wears_a_fur_hat_in_the_winter%2C_Dongxiang_County%2C_Gansu%2C_1934.jpg">Carter D. Holton · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-nxz">
   <div class="people-copy">
@@ -427,6 +514,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>东巴文可见于东巴经书。观察图形、读法与口头诵述如何配合，了解文字的具体使用情境。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/nxz/gk.shtml">国家民委 · 纳西族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/nxz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 纳西族东巴服饰">
+    <figcaption>云南民族博物馆 · 纳西族东巴服饰<small><a href="https://commons.wikimedia.org/wiki/File:Naxi_dongba_wizard_costume_-_Yunnan_Nationalities_Museum_-_DSC04165.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-jpz">
   <div class="people-copy">
@@ -435,6 +527,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>在德宏的目瑙纵歌现场，领舞引导参与者沿路线集体行进。可从队形变化认识节庆中协作的节奏。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/jpz/gk.shtml">国家民委 · 景颇族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/jpz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 景颇族妇女织锦服饰">
+    <figcaption>云南民族博物馆 · 景颇族妇女织锦服饰<small><a href="https://commons.wikimedia.org/wiki/File:Jingpo_woman_brocade_clothes_-_Yunnan_Nationalities_Museum_-_DSC04286.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-kekzz">
   <div class="people-copy">
@@ -443,6 +540,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>《玛纳斯》通过演唱和口传流传。可关注演唱者如何借助节奏、反复和人物线索组织长篇叙事。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/kekzz/gk.shtml">国家民委 · 柯尔克孜族概况</a><a href="https://ich.unesco.org/en/RL/manas-00209">联合国教科文组织 · 《玛纳斯》</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/kekzz.webp" loading="lazy" decoding="async" alt="新疆克孜勒苏 · 柯尔克孜族毡房">
+    <figcaption>新疆克孜勒苏 · 柯尔克孜族毡房<small><a href="https://commons.wikimedia.org/wiki/File:Yurt_of_Kyrgyz%2CKizilsu_Kirghiz_Autonomous_Pref.%2CXinjiang%2Cchina.JPG">katorisi · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-tz">
   <div class="people-copy">
@@ -451,6 +553,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>互助土族盘绣可用盘绕与固定线条的方法形成纹样。近看能分辨色线的走向和边缘的层次。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/tz/gk.shtml">国家民委 · 土族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/tz.webp" loading="lazy" decoding="async" alt="土族服饰展品">
+    <figcaption>土族服饰展品<small><a href="https://commons.wikimedia.org/wiki/File:Mongolian_Tu_costumes.jpg">Popolon · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-dwz">
   <div class="people-copy">
@@ -459,6 +566,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>达斡尔族口弦可通过拨动簧片发声。口腔形状变化会改变共鸣，可以从细小的音色差别理解演奏技巧。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/dwz/gk.shtml">国家民委 · 达斡尔族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/dwz.webp" loading="lazy" decoding="async" alt="两名达斡尔族男子摔跤">
+    <figcaption>两名达斡尔族男子摔跤<small><a href="https://commons.wikimedia.org/wiki/File:Two_Daur_men_wrestling.jpg">Khereid · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-mlz">
   <div class="people-copy">
@@ -467,6 +579,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>罗城一些仫佬族社区保有依饭节传统。可从仪式、亲友往来和社区参与理解节日为何需要共同准备。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/mlz/gk.shtml">国家民委 · 仫佬族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/mlz.webp" loading="lazy" decoding="async" alt="广西民族博物馆 · 罗城仫佬族扎染织物">
+    <figcaption>广西民族博物馆 · 罗城仫佬族扎染织物<small><a href="https://commons.wikimedia.org/wiki/File:%E7%BD%97%E5%9F%8E%E4%BB%AB%E4%BD%AC%E6%97%8F_4064.jpg">Cangminzho · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-blz">
   <div class="people-copy">
@@ -475,6 +592,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>在部分布朗族社区，种茶、制茶和待客相连。可沿茶园、加工与饮用三个场景理解茶如何参与日常交流。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/blz/gk.shtml">国家民委 · 布朗族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/blz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 布朗族妇女织锦服饰">
+    <figcaption>云南民族博物馆 · 布朗族妇女织锦服饰<small><a href="https://commons.wikimedia.org/wiki/File:Blang_woman_brocade_dress_-_Yunnan_Nationalities_Museum_-_DSC04300.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-slz">
   <div class="people-copy">
@@ -483,6 +605,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从撒拉族的迁徙传说和地方口述入手，观察同一故事怎样把路途、家园与代际记忆串起来。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/slz/gk.shtml">国家民委 · 撒拉族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/slz.webp" loading="lazy" decoding="async" alt="青海循化撒拉族自治县 · 街子清真寺礼拜殿">
+    <figcaption>青海循化撒拉族自治县 · 街子清真寺礼拜殿<small><a href="https://commons.wikimedia.org/wiki/File:Gai_zi_mosque_prayer_hall_in_Salar_Xunhua_county_in_Qinghai.jpg">Rev. Claude L. Pickens Jr. · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-mnz">
   <div class="people-copy">
@@ -491,6 +618,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>毛南族花竹帽以细篾编成。可沿帽面观察篾条交错的方向，理解疏密与色差怎样构成纹样。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/mnz/gk.shtml">国家民委 · 毛南族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/mnz.webp" loading="lazy" decoding="async" alt="地方生活 · 广西环江毛南族自治县集市">
+    <figcaption>地方生活 · 广西环江毛南族自治县集市<small><a href="https://commons.wikimedia.org/wiki/File:Huanjiang_Market.jpg">Alexceltare2 · 图片原档</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-glz">
   <div class="people-copy">
@@ -499,6 +631,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>可从贵州部分仡佬族社区的吃新习俗入手，了解尝新粮、家庭往来与农时之间的联系。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/glz/gk.shtml">国家民委 · 仡佬族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/glz.webp" loading="lazy" decoding="async" alt="广西隆林么基村 · 仡佬族服饰">
+    <figcaption>广西隆林么基村 · 仡佬族服饰<small><a href="https://commons.wikimedia.org/wiki/File:%E5%BB%A3%E8%A5%BF%E9%9A%86%E6%9E%97%E9%BA%BC%E5%9F%BA%E6%9D%91%E4%BB%A1%E4%BD%AC%E6%97%8F%EF%BC%88%E5%A4%9A%E7%BE%85%E6%96%B9%E8%A8%80%EF%BC%89.jpg">沙坪火柴厂 · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-xbz">
   <div class="people-copy">
@@ -507,6 +644,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>在察布查尔，可从锡伯族射箭传统看器具、姿势和训练如何相互配合，并结合迁徙史理解传统在当地的延续。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/xbz/gk.shtml">国家民委 · 锡伯族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/xbz.webp" loading="lazy" decoding="async" alt="锡伯家庙展陈 · 喜利妈妈">
+    <figcaption>锡伯家庙展陈 · 喜利妈妈<small><a href="https://commons.wikimedia.org/wiki/File:%E9%94%A1%E4%BC%AF%E5%AE%B6%E5%BA%99%E5%86%85%E5%B1%95%E7%A4%BA%E7%9A%84%E5%96%9C%E5%88%A9%E5%A6%88%E5%A6%88.jpg">三猎 · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-acz">
   <div class="people-copy">
@@ -515,6 +657,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>阿昌族户撒刀制作涉及锻打、打磨与装配。观察刀身、刀柄和刀鞘，能看出不同材料与工序怎样配合。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/acz/gk.shtml">国家民委 · 阿昌族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/acz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 阿昌族妇女织锦服饰">
+    <figcaption>云南民族博物馆 · 阿昌族妇女织锦服饰<small><a href="https://commons.wikimedia.org/wiki/File:Achang_woman_brocade_dress_-_Yunnan_Nationalities_Museum_-_DSC04291.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-pmz">
   <div class="people-copy">
@@ -523,6 +670,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>可从普米族口传故事和歌谣入手，留意地名、家族关系和生活经验怎样在讲述中连接。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/pmz/gk.shtml">国家民委 · 普米族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/pmz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 普米族妇女服饰">
+    <figcaption>云南民族博物馆 · 普米族妇女服饰<small><a href="https://commons.wikimedia.org/wiki/File:Pumi_woman_dress_-_Yunnan_Nationalities_Museum_-_DSC04242.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-tjkz">
   <div class="people-copy">
@@ -531,6 +683,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从展演中观察手臂展开、身体转向和步伐变化，认识塔吉克族鹰舞如何以动作呈现鹰的姿态。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/tjkz/gk.shtml">国家民委 · 塔吉克族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/tjkz.webp" loading="lazy" decoding="async" alt="新疆塔什库尔干 · 塔吉克族农民">
+    <figcaption>新疆塔什库尔干 · 塔吉克族农民<small><a href="https://commons.wikimedia.org/wiki/File:Chinese_Tajik_farmer_in_Tashkurgan%2C_Xinjiang.jpg">kevincure · 图片原档</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-nz">
   <div class="people-copy">
@@ -539,6 +696,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>怒族部分地方保有麻织传统。可从取纤、纺线和织造的顺序理解一块布如何由植物材料制成。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/nz/gk.shtml">国家民委 · 怒族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/nz.webp" loading="lazy" decoding="async" alt="地方环境 · 云南贡山独龙族怒族自治县怒江第一湾">
+    <figcaption>地方环境 · 云南贡山独龙族怒族自治县怒江第一湾<small><a href="https://commons.wikimedia.org/wiki/File:1.the_first_bend_of_Nu_river.jpg">Claire liy · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-wzbkz">
   <div class="people-copy">
@@ -547,6 +709,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从新疆乌孜别克族社区的节庆聚会和歌舞入手，了解不同家庭如何在城市交往中延续习俗。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/wzbkz/gk.shtml">国家民委 · 乌孜别克族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/wzbkz.webp" loading="lazy" decoding="async" alt="地方环境 · 新疆伊宁市解放南路清真寺">
+    <figcaption>地方环境 · 新疆伊宁市解放南路清真寺<small><a href="https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E5%AE%81%E5%B8%82%E8%A7%A3%E6%94%BE%E5%8D%97%E8%B7%AF%E6%B8%85%E7%9C%9F%E5%AF%BA.jpg">HaziiDozen · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-elsz">
   <div class="people-copy">
@@ -555,6 +722,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从部分俄罗斯族社区的俄语歌谣与节日聚会入手，观察语言、歌曲和亲友往来怎样相互联系。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/elsz/gk.shtml">国家民委 · 俄罗斯族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/elsz.webp" loading="lazy" decoding="async" alt="内蒙古俄罗斯族柳条节 · 影像画面">
+    <figcaption>内蒙古俄罗斯族柳条节 · 影像画面<small><a href="https://commons.wikimedia.org/wiki/File:2023%E5%B9%B44%E6%9C%8811%E6%97%A5_Russian_ethnic_group_celebrates_the_Wicker_Festival_in_Inner_Mongolia.webm">中国新闻社 · 视频原档</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-ewkz">
   <div class="people-copy">
@@ -563,6 +735,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>敖鲁古雅鄂温克族的驯鹿饲养可从鹿群、苔藓与季节移动的关系理解。这是特定地方社群的生活传统。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/ewkz/gk.shtml">国家民委 · 鄂温克族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/ewkz.webp" loading="lazy" decoding="async" alt="内蒙古敖鲁古雅 · 鄂温克族饲养的鹿">
+    <figcaption>内蒙古敖鲁古雅 · 鄂温克族饲养的鹿<small><a href="https://commons.wikimedia.org/wiki/File:Evenk.cerfs.jpg">Popolon · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-daz">
   <div class="people-copy">
@@ -571,6 +748,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>德昂族酸茶制作可从茶叶发酵、处理与饮用入手，理解一项工艺怎样形成独特的风味。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/daz/gk.shtml">国家民委 · 德昂族概况</a><a href="https://www.ihchina.cn/Article/Index/detail?id=26458">中国非物质文化遗产网 · 制茶技艺</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/daz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 德昂族妇女织锦服饰">
+    <figcaption>云南民族博物馆 · 德昂族妇女织锦服饰<small><a href="https://commons.wikimedia.org/wiki/File:De%27ang_woman_brocade_clothes_-_Yunnan_Nationalities_Museum_-_DSC04295.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-baz">
   <div class="people-copy">
@@ -579,6 +761,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>保安腰刀制作包含锻、磨与装饰等环节。可比较刀体与刀鞘，看铁工与其他手艺如何在一件器物上汇合。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/baz/gk.shtml">国家民委 · 保安族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/baz.webp" loading="lazy" decoding="async" alt="地方环境 · 甘肃积石山一所小学">
+    <figcaption>地方环境 · 甘肃积石山一所小学<small><a href="https://commons.wikimedia.org/wiki/File:Primary_School_in_Jishishan_County_1.jpg">Peter Morgan from Nomadic · 图片原档</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-ygz">
   <div class="people-copy">
@@ -587,6 +774,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>裕固族不同地方使用的语言有所区别。从民歌的歌词与旋律出发，可以了解口头传统如何承载记忆。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/ygz/gk.shtml">国家民委 · 裕固族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/ygz.webp" loading="lazy" decoding="async" alt="1962 年甘肃 · 裕固族冬猎历史照片">
+    <figcaption>1962 年甘肃 · 裕固族冬猎历史照片<small><a href="https://commons.wikimedia.org/wiki/File:1962-01_1962%E5%B9%B4_%E7%94%98%E8%82%83%E8%A3%95%E5%9B%BA%E6%97%8F%E5%86%AC%E7%8C%8E.jpg">《人民画报》 · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-jz">
   <div class="people-copy">
@@ -595,6 +787,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>京族独弦琴通过拨弦和操控摇杆改变音高。留意滑音如何连接音符，再看乐器如何进入节庆表演。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/jz/gk.shtml">国家民委 · 京族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/jz.webp" loading="lazy" decoding="async" alt="广西民族博物馆 · 京族服饰">
+    <figcaption>广西民族博物馆 · 京族服饰<small><a href="https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E6%97%8F%E6%9C%8D_4068.jpg">Cangminzho · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-ttez">
   <div class="people-copy">
@@ -603,6 +800,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>塔塔尔族萨班节可从竞技、歌舞和亲友聚会三个场景入手，认识节庆中的社区交往。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/ttez/gk.shtml">国家民委 · 塔塔尔族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/ttez.webp" loading="lazy" decoding="async" alt="2003 年与中国塔塔尔族社群的会面记录">
+    <figcaption>2003 年与中国塔塔尔族社群的会面记录<small><a href="https://commons.wikimedia.org/wiki/File:Shaimiev_with_Tatar_diaspora_in_China_%282003-02-06%29.jpg">Mikhail Kozlovsky · 图片原档</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-dlz">
   <div class="people-copy">
@@ -611,6 +813,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>观察独龙毯上平行色带的宽窄变化，可由成品反推织造中怎样安排不同颜色的线。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/dlz/gk.shtml">国家民委 · 独龙族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/dlz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 独龙族男子麻织服饰">
+    <figcaption>云南民族博物馆 · 独龙族男子麻织服饰<small><a href="https://commons.wikimedia.org/wiki/File:Drung_man_hemp_clothes_-_Yunnan_Nationalities_Museum_-_DSC04337.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-elcz">
   <div class="people-copy">
@@ -619,6 +826,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>鄂伦春族桦树皮器物可从折合、缝接和收边观察材料处理，理解森林材料如何变成容器。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/elcz/gk.shtml">国家民委 · 鄂伦春族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/elcz.webp" loading="lazy" decoding="async" alt="鄂伦春族狍头帽">
+    <figcaption>鄂伦春族狍头帽<small><a href="https://commons.wikimedia.org/wiki/File:%E7%8B%8D%E5%A4%B4%E5%B8%BD.jpg">三猎 · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-mbz">
   <div class="people-copy">
@@ -627,6 +839,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>从部分门巴族地区的竹编器物入手，观察容器的编织方向、开口和背负结构怎样配合。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/mbz/gk.shtml">国家民委 · 门巴族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/mbz.webp" loading="lazy" decoding="async" alt="地方环境 · 西藏墨脱解放大桥一带">
+    <figcaption>地方环境 · 西藏墨脱解放大桥一带<small><a href="https://commons.wikimedia.org/wiki/File:%E5%A2%A8%E8%84%AB%E8%A7%A3%E6%94%BE%E5%A4%A7%E6%A9%8B.jpg">王明强（Mingqiang Wang） · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-lbz">
   <div class="people-copy">
@@ -635,6 +852,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>竹藤编器物提供了观察部分珞巴族社区日常生活的入口。看清条篾怎样交错、拐弯和收口，再思考容器如何满足存放与搬运。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/lbz/gk.shtml">国家民委 · 珞巴族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/lbz.webp" loading="lazy" decoding="async" alt="地方环境 · 西藏米林南伊沟">
+    <figcaption>地方环境 · 西藏米林南伊沟<small><a href="https://commons.wikimedia.org/wiki/File:Nanyi_Valley_%E5%8D%97%E4%BC%8A%E6%B2%9F%2C_Tibet%2C_2012_%2852003730102%29.jpg">JL Cogburn · 图片原档</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 <article class="people-card people-card--brief" id="people-jnz">
   <div class="people-copy">
@@ -643,6 +865,11 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p>特懋克节是基诺族传统节日。可从大鼓、舞步和参与者的站位入手，观察集体表演怎样组织起来。</p>
     <div class="people-sources"><a href="https://www.neac.gov.cn/seac/ztzl/jnz/gk.shtml">国家民委 · 基诺族概况</a></div>
   </div>
+
+  <figure class="people-pattern people-photo">
+    <img src="assets/people/jnz.webp" loading="lazy" decoding="async" alt="云南民族博物馆 · 基诺族妇女棉麻服饰">
+    <figcaption>云南民族博物馆 · 基诺族妇女棉麻服饰<small><a href="https://commons.wikimedia.org/wiki/File:Jino_woman_cotton-and-hemp%2C_cross-stitched_clothes_-_Yunnan_Nationalities_Museum_-_DSC04304.JPG">Daderot · 图片原档</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">公有领域</a> · 缩放转码</small></figcaption>
+  </figure>
 </article>
 </div></section>
 <section class="section atlas" id="atlas"><div class="head"><div><div class="label">01 / CULTURAL COLLECTION</div><h2>民族文化图鉴</h2></div><p class="lead">从一件器物、一处建筑或一段表演入手。每项均附观察要点和可追溯的资料出处。</p></div><div class="topic-toolbar"><nav class="topic-links" aria-label="图鉴专题"><a href="#topic-music">音乐、舞蹈与口传</a><a href="#topic-dress">服饰与佩饰</a><a href="#topic-craft">工艺与器物</a><a href="#topic-architecture">建筑与空间</a><a href="#topic-festival">节庆与习俗</a></nav><label for="ethnicity">按民族浏览 <select id="ethnicity"><option value="">全部民族</option><option>苗族</option><option>藏族</option><option>蒙古族</option><option>傣族</option><option>维吾尔族</option><option>彝族</option><option>朝鲜族</option><option>壮族</option><option>侗族</option><option>黎族</option><option>赫哲族</option><option>羌族</option></select></label></div>
@@ -938,4 +1165,5 @@ revealLinkedExhibit();
 </script>
 <script src="region-map.js" defer></script>
 <script type="module" src="people-directory.js"></script>
+<script type="module" src="click-feedback.js"></script>
 </body></html>
