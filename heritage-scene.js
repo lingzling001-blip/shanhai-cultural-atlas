@@ -140,3 +140,17 @@ renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);
 });
+
+const guidedViews = {
+  roof: { position: [6.9, 7.5, 7.8], target: [0, 4.25, 0] },
+  base: { position: [4.6, 2.8, 7.7], target: [0, 1.25, 0] }
+};
+for (const link of document.querySelectorAll('[data-tower-view]')) {
+  const view = guidedViews[link.dataset.towerView];
+  link.hidden = false;
+  link.addEventListener('click', () => {
+    camera.position.set(...view.position);
+    controls.target.set(...view.target);
+    controls.update();
+  });
+}
