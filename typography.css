@@ -1,0 +1,115 @@
+@font-face {
+  font-family: "Atlas Brush";
+  src: url("assets/fonts/ma-shan-zheng-title.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+5C71, U+6D77, U+7ECF, U+7EAC;
+}
+
+@font-face {
+  font-family: "Atlas Song";
+  src: url("assets/fonts/noto-serif-sc-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atlas Sans";
+  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --serif: "Atlas Song", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Atlas Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+body {
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+#home h1 {
+  font-family: "Atlas Brush", "Kaiti SC", KaiTi, var(--serif);
+  font-weight: 400;
+  font-size: clamp(74px, 9.1vw, 142px);
+  line-height: .95;
+  letter-spacing: .075em;
+}
+
+.section h2,
+.section h3,
+#costume-viewer-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: .025em;
+}
+
+.section h2 {
+  text-wrap: balance;
+}
+
+.home-kicker {
+  font-family: var(--sans);
+  letter-spacing: .12em;
+}
+
+#home .intro, .lead, .region-panel li p, .exhibit-info p, .people-card p {
+  font-family: var(--sans);
+  line-height: 1.8;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.nav .links {
+  font-family: var(--sans);
+  font-size: .81rem;
+  letter-spacing: .055em;
+}
+
+.home-exhibit-links a, .region-marker, .people-index a, .topic-links a, .home-scene-caption, button, summary {
+  font-family: var(--sans);
+}
+
+.people-meta, .people-sources, .costume-character figcaption, .people-pattern figcaption, .showcase-card figcaption {
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+.costume-character figcaption, .people-pattern figcaption {
+  font-size: .81rem;
+}
+
+.costume-character figcaption strong {
+  font-family: var(--serif);
+  font-size: .9rem;
+}
+
+.region-panel h3, .people-card h3, .exhibit-info h3, .showcase-copy h3 {
+  line-height: 1.47;
+}
+
+@media (max-width: 1050px) {
+  .nav .links { gap: 13px; }
+}
+
+@media (max-width: 720px) {
+  #home h1 {
+    font-size: clamp(46px, 13vw, 69px);
+    letter-spacing: .065em;
+  }
+
+  .nav .links { gap: 5px 8px; }
+  .nav .links a { font-size: .77rem; }
+  .section h2 { letter-spacing: .015em; }
+}
