@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildTowerMaterials } from './tower-materials.js';
 
 const host = document.querySelector('#world');
 const hero = document.querySelector('#home');
@@ -17,7 +18,11 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.28;
+renderer.toneMappingExposure = 1.31;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 host.append(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -48,23 +53,30 @@ resize();
 new ResizeObserver(resize).observe(host);
 
 
-const sky = new THREE.HemisphereLight(0xe3ecda, 0x36241a, 2.1);
+const sky = new THREE.HemisphereLight(0xe6f1dc, 0x564232, 1.48);
 scene.add(sky);
-const sun = new THREE.DirectionalLight(0xffd9a2, 3.1);
-sun.position.set(-5, 10, 7);
-scene.add(sun);
+const sun = new THREE.DirectionalLight(0xffddb1, 3.35);
+sun.position.set(-7, 12, 7);
+sun.target.position.set(0, 3, 0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 8, bottom: -7, near: 0.5, far: 30 });
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias = -0.00015;
+sun.shadow.normalBias = 0.045;
+sun.shadow.radius = 2.1;
+scene.add(sun, sun.target);
+
+const rimLight = new THREE.DirectionalLight(0xb9d4ef, 0.78);
+rimLight.position.set(5, 8, -6);
+scene.add(rimLight);
 
 const material = color => new THREE.MeshStandardMaterial({ color, roughness: 0.83 });
-const stone = material(0x646a60);
-const timber = material(0x663d29);
-const beam = material(0x482c22);
-const roofSlate = material(0x31423e);
-const ridge = material(0x59706a);
-const brass = material(0xb18549);
-const eaveEdge = material(0x847151);
+const {
+  stone, stoneTop, timber, beam, roofSlate, roofUnderside, ridge, brass, eaveEdge, lanternGlass
+} = buildTowerMaterials(renderer);
 const postWood = timber.clone();
 const postBeam = beam.clone();
-const lanternGlass = new THREE.MeshStandardMaterial({ color: 0xb17c48, emissive: 0xff9a42, emissiveIntensity: 0 });
 
 function mesh(geometry, surface, x, y, z, parent = scene) {
   const object = new THREE.Mesh(geometry, surface);
@@ -82,47 +94,71 @@ function box(w, h, d, surface, x, y, z, parent) {
 }
 
 function drawRoof(y, radius, rise, parent) {
-  // Eight roof faces follow the same section. The perimeter rises at each hip.
   const positions = [];
+  const uvs = [];
+  const indices = [];
+  const fasciaPositions = [];
   const sides = 8;
-  const bays = 8;
-  const profile = [[1, 0], [0.8, 0.10], [0.56, 0.36], [0.35, 0.71], [0.23, 1]];
+  const bays = 12;
+  const profile = [[1, 0], [0.91, 0.035], [0.8, 0.10], [0.56, 0.36], [0.35, 0.71], [0.23, 1]];
   function point(side, u, ring) {
     const [scale, elevation] = profile[ring];
     const a = side * Math.PI / 4;
     const b = a + Math.PI / 4;
-    const lift = 0.10 * Math.pow(Math.abs(u * 2 - 1), 3) * (1 - elevation);
+    const lift = 0.13 * Math.pow(Math.abs(u * 2 - 1), 3) * (1 - elevation);
     return new THREE.Vector3(
       radius * scale * THREE.MathUtils.lerp(Math.sin(a), Math.sin(b), u),
       y + rise * elevation + lift,
       radius * scale * THREE.MathUtils.lerp(Math.cos(a), Math.cos(b), u)
     );
   }
+  const tileColumns = Math.max(4, Math.round(radius * 5.2));
+  const tileRows = Math.max(5, Math.round(radius * 5.4));
+  const rowWidth = bays + 1;
   for (let side = 0; side < sides; side++) {
-    for (let ring = 0; ring < profile.length - 1; ring++) {
-      for (let bay = 0; bay < bays; bay++) {
-        const a = point(side, bay / bays, ring);
-        const b = point(side, (bay + 1) / bays, ring);
-        const c = point(side, bay / bays, ring + 1);
-        const d = point(side, (bay + 1) / bays, ring + 1);
-        for (const p of [a, b, c, b, d, c]) positions.push(p.x, p.y, p.z);
+    const offset = positions.length / 3;
+    for (let ring = 0; ring < profile.length; ring++) {
+      for (let bay = 0; bay <= bays; bay++) {
+        const p = point(side, bay / bays, ring);
+        positions.push(p.x, p.y, p.z);
+        uvs.push(bay / bays * tileColumns, (1 - profile[ring][0]) / 0.77 * tileRows);
+        if (ring + 1 < profile.length && bay < bays) {
+          const i = offset + ring * rowWidth + bay;
+          indices.push(i, i + 1, i + rowWidth, i + 1, i + rowWidth + 1, i + rowWidth);
+        }
       }
     }
-    for (const u of [0, 0.25, 0.5, 0.75]) {
-      const path = new THREE.CatmullRomCurve3(profile.map((_, ring) => point(side, u, ring)));
-      mesh(new THREE.TubeGeometry(path, 12, u === 0 ? 0.045 : 0.019, 5, false), ridge, 0, 0, 0, parent);
+    const hip = new THREE.CatmullRomCurve3(profile.map((_, ring) => point(side, 0, ring)));
+    mesh(new THREE.TubeGeometry(hip, 15, 0.047, 6, false), ridge, 0, 0, 0, parent);
+    const eave = new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(u => point(side, u, 0)));
+    mesh(new THREE.TubeGeometry(eave, 12, 0.022, 5, false), eaveEdge, 0, 0, 0, parent);
+    for (let bay = 0; bay < bays; bay++) {
+      const a = point(side, bay / bays, 0);
+      const b = point(side, (bay + 1) / bays, 0);
+      const lowerA = a.clone().add(new THREE.Vector3(0, -0.06, 0));
+      const lowerB = b.clone().add(new THREE.Vector3(0, -0.06, 0));
+      for (const p of [a, lowerA, b, b, lowerA, lowerB]) fasciaPositions.push(p.x, p.y, p.z);
     }
-    const edge = new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(u => point(side, u, 0)));
-    mesh(new THREE.TubeGeometry(edge, 10, 0.025, 5, false), eaveEdge, 0, 0, 0, parent);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
   geometry.computeVertexNormals();
   mesh(geometry, roofSlate, 0, 0, 0, parent);
+  mesh(geometry, roofUnderside, 0, -0.054, 0, parent);
+
+  const fascia = new THREE.BufferGeometry();
+  fascia.setAttribute('position', new THREE.Float32BufferAttribute(fasciaPositions, 3));
+  fascia.computeVertexNormals();
+  mesh(fascia, eaveEdge, 0, 0, 0, parent);
 }
 
-slab(2.92, 0.24, 0.12, stone);
-slab(2.55, 0.28, 0.30, stone);
+slab(2.98, 0.09, 0.028, stoneTop);
+slab(2.90, 0.20, 0.168, [stone, stoneTop, stoneTop]);
+slab(2.93, 0.055, 0.275, stoneTop);
+slab(2.55, 0.18, 0.376, [stone, stoneTop, stoneTop]);
+slab(2.58, 0.052, 0.469, stoneTop);
 slab(2.10, 0.15, 0.51, beam);
 for (let i = 0; i < 8; i++) {
   const angle = i * Math.PI / 4;
@@ -130,13 +166,20 @@ for (let i = 0; i < 8; i++) {
   const z = 1.74 * Math.cos(angle);
   box(0.24, 1.62, 0.24, postWood, x, 1.36, z);
   box(0.36, 0.13, 0.36, stone, x, 0.58, z);
-  box(0.38, 0.17, 0.38, postBeam, x, 2.11, z);
+  box(0.31, 0.10, 0.31, postBeam, x, 0.70, z);
+  box(0.35, 0.125, 0.35, postBeam, x, 2.12, z);
+  box(0.49, 0.095, 0.49, postWood, x, 2.21, z);
   const nextX = 1.74 * Math.sin(angle + Math.PI / 4);
   const nextZ = 1.74 * Math.cos(angle + Math.PI / 4);
   const crossbeam = box(0.13, 0.14, Math.hypot(nextX - x, nextZ - z), postWood, (x + nextX) / 2, 2.00, (z + nextZ) / 2);
   crossbeam.rotation.y = Math.atan2(nextX - x, nextZ - z);
 }
-for (let i = 0; i < 3; i++) box(1.25, 0.15 + i * 0.12, 0.46, stone, 0, 0.075 + i * 0.06, 2.79 - i * 0.35);
+for (let i = 0; i < 4; i++) {
+  const height = 0.112 + i * 0.114;
+  const z = 3.25 - i * 0.29;
+  box(1.25, height, 0.37, stone, 0, height / 2, z);
+  box(1.30, 0.045, 0.40, stoneTop, 0, height, z);
+}
 const roofTiers = [];
 for (let tier = 0; tier < 6; tier++) {
   const radius = 2.60 - tier * 0.35;
@@ -147,6 +190,12 @@ for (let tier = 0; tier < 6; tier++) {
   slab(radius * 0.66, 0.21, y - 0.10, timber, layer);
   slab(radius * 0.87, 0.10, y - 0.02, beam, layer);
   if (tier > 0) slab(radius * 0.61, 0.54, y - 0.28, beam, layer);
+  for (let i = 0; i < 8; i++) {
+    const angle = i * Math.PI / 4;
+    const bracket = box(radius * 0.08, 0.09, radius * 0.23, timber,
+      Math.sin(angle) * radius * 0.73, y - 0.12, Math.cos(angle) * radius * 0.73, layer);
+    bracket.rotation.y = angle;
+  }
   drawRoof(y, radius, 0.57, layer);
 }
 mesh(new THREE.CylinderGeometry(0.055, 0.17, 0.46, 8), brass, 0, 6.25, 0, roofTiers.at(-1));
@@ -168,12 +217,19 @@ glowTexture.colorSpace = THREE.SRGBColorSpace;
 const glowMaterial = new THREE.SpriteMaterial({
   map: glowTexture, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending
 });
-const lantern = new THREE.SphereGeometry(0.115, 14, 10);
+const lantern = new THREE.SphereGeometry(0.115, 18, 12);
+const lanternCap = new THREE.CylinderGeometry(0.065, 0.076, 0.035, 12);
+const lanternRing = new THREE.TorusGeometry(0.109, 0.006, 4, 18);
 for (const [x, y, z] of [[-0.88,1.81,1.48],[0.88,1.81,1.48],[1.65,1.81,-0.68],[-1.65,1.81,-0.68],[0.36,3.32,1.42]]) {
   const parent = y > 3 ? roofTiers[2] : scene;
   box(0.021, 0.19, 0.021, beam, x, y + 0.17, z, parent);
   const body = mesh(lantern, lanternGlass, x, y, z, parent);
   body.scale.y = 1.18;
+  mesh(lanternCap, brass, x, y + 0.12, z, parent);
+  mesh(lanternCap, brass, x, y - 0.12, z, parent);
+  for (const offset of [-0.034, 0.034]) {
+    mesh(lanternRing, brass, x, y + offset, z, parent).rotation.x = Math.PI / 2;
+  }
   const glow = new THREE.Sprite(glowMaterial);
   glow.position.set(x, y, z);
   glow.scale.set(1.09, 1.09, 1);
@@ -183,7 +239,11 @@ for (const [x, y, z] of [[-0.88,1.81,1.48],[0.88,1.81,1.48],[1.65,1.81,-0.68],[-
   parent.add(lamp);
   lanternLights.push(lamp);
 }
-mesh(new THREE.CylinderGeometry(19, 19, 0.36, 64), material(0x283831), 0, -0.20, 0);
+scene.traverse(object => {
+  if (object.isMesh) object.castShadow = object.receiveShadow = true;
+});
+const ground = mesh(new THREE.CylinderGeometry(19, 19, 0.36, 64), material(0x293d34), 0, -0.20, 0);
+ground.receiveShadow = true;
 const hills = new THREE.DodecahedronGeometry(1, 1);
 const nearRock = material(0x344d3f);
 const farRock = material(0x3e5550);
@@ -215,7 +275,7 @@ const starMaterial = new THREE.PointsMaterial({
 });
 scene.add(new THREE.Points(starsGeometry, starMaterial));
 
-const daySky = new THREE.Color(0xe3ecda);
+const daySky = new THREE.Color(0xe6f1dc);
 const nightSky = new THREE.Color(0x879ac8);
 const daytimeFog = new THREE.Color(0x17231e);
 const eveningFog = new THREE.Color(0x1d283e);
@@ -228,13 +288,14 @@ function paintLighting() {
   renderNeeded = true;
   const blend = nightBlend;
   sky.color.copy(daySky).lerp(nightSky, blend);
-  sky.intensity = THREE.MathUtils.lerp(2.1, 1.48, blend);
-  sun.intensity = THREE.MathUtils.lerp(3.1, 0.78, blend);
+  sky.intensity = THREE.MathUtils.lerp(1.48, 1.12, blend);
+  sun.intensity = THREE.MathUtils.lerp(3.35, 0.66, blend);
+  rimLight.intensity = THREE.MathUtils.lerp(0.78, 0.86, blend);
   scene.fog.color.copy(daytimeFog).lerp(eveningFog, blend);
   lanternGlass.emissiveIntensity = blend * 2.5;
   glowMaterial.opacity = blend * 0.58;
   starMaterial.opacity = blend * 0.7;
-  for (const lamp of lanternLights) lamp.intensity = blend * 12;
+  for (const lamp of lanternLights) lamp.intensity = blend * 11;
 }
 
 function toggleLighting() {
@@ -268,7 +329,7 @@ const partViews = {
   roof: {
     position: [5.8, 7.9, 8.9], target: [0, 4.18, 0],
     anchor: [0.8, 4.82, 1], label: '层叠屋檐',
-    note: '屋檐逐层收窄，檐角向外挑起。展开后可以对照每层轮廓。',
+    note: '瓦垄沿屋坡排开，檐角向外挑起。展开后可以对照每层轮廓。',
     materials: [ridge, eaveEdge]
   },
   columns: {
@@ -281,7 +342,7 @@ const partViews = {
     position: [4.9, 2.55, 6.9], target: [0, 0.61, 0],
     anchor: [1.7, 0.24, 1.47], label: '石砌台基',
     note: '看模型如何用石台抬高地面，以及入口台阶的位置。',
-    materials: [stone]
+    materials: [stone, stoneTop]
   }
 };
 const defaultNote = partNote.textContent;
@@ -365,6 +426,7 @@ function updateStructure(time) {
     ? spreadTarget : THREE.MathUtils.lerp(spread, spreadTarget, 0.12);
   if (next !== spread) {
     spread = next;
+    renderer.shadowMap.needsUpdate = true;
     renderNeeded = true;
     for (const [i, layer] of roofTiers.entries()) layer.position.y = (i + 1) * 0.68 * spread;
     layoutGrid.material.opacity = spread * 0.42;
