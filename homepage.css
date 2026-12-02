@@ -183,3 +183,162 @@
   .home-exhibit-links a { grid-template-columns: 36px minmax(0, 1fr); gap: 5px; padding: 5px; }
   .home-exhibit-links img, .home-tile-map { width: 36px; height: 42px; }
 }
+
+/* The structure controls remain outside the canvas so they work with touch and keyboard. */
+#home.hero {
+  min-height: 810px;
+  background: radial-gradient(ellipse at 72% 47%, #476052, #283e33 40%, #131d17 77%);
+}
+
+#home #world {
+  inset: 6% 0 16% 29%;
+}
+
+#home h1 {
+  font-size: clamp(68px, 8.45vw, 132px);
+}
+
+#home .intro {
+  margin-bottom: 1rem;
+}
+
+.home-scene-status {
+  min-height: 0;
+  margin: 8px 0;
+}
+
+.home-scene-status:empty {
+  margin: 0;
+}
+
+.tower-inspector {
+  width: min(100%, 375px);
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #b7a47b89;
+  border-top-color: #d9b478;
+  background: linear-gradient(135deg, #263b2bea, #17271eea);
+  box-shadow: 0 12px 30px #10191055;
+  pointer-events: auto;
+}
+
+.tower-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tower-inspector h2 {
+  margin: 0;
+  color: #fff0d0;
+  font: 700 1.1rem/1.4 var(--serif);
+}
+
+.tower-inspector button {
+  min-height: 33px;
+  padding: 4px 9px;
+  background: #203227;
+  border: 1px solid #b7aa8380;
+  color: #f6e6c6;
+  font: 700 .8rem/1.4 var(--sans);
+}
+
+.tower-inspector button:hover,
+.tower-inspector button[aria-pressed="true"] {
+  background: #dec192;
+  border-color: #dec192;
+  color: #23352a;
+}
+
+.tower-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3ch;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0;
+  color: #efdfbf;
+  font-size: .8rem;
+}
+
+.tower-range input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #e1bc80;
+  cursor: ew-resize;
+}
+
+.tower-range output {
+  text-align: right;
+  color: #f3d4a3;
+  font-variant-numeric: tabular-nums;
+}
+
+.tower-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#tower-part-note {
+  margin: 7px 0 0;
+  color: #dfd4bb;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.tower-marker {
+  position: absolute;
+  z-index: 1;
+  transform: translate(10px, -50%);
+  padding: 3px 9px;
+  background: #15251eee;
+  border: 1px solid #e0ba7e;
+  color: #ffe0ac;
+  white-space: nowrap;
+  font-size: .8rem;
+  pointer-events: none;
+}
+
+.tower-marker::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 10px;
+  border-top: 1px solid #e0ba7e;
+}
+
+@media (max-width: 720px) {
+  #home.hero {
+    min-height: 0;
+    padding: 335px 6vw 156px;
+  }
+
+  #home #world {
+    inset: 35px 0 auto;
+    height: 334px;
+  }
+
+  #home.hero::after {
+    background: linear-gradient(0deg, #131e17 0%, #131e17 57%, transparent 72%);
+  }
+
+  #home h1 {
+    font-size: clamp(44px, 12.6vw, 65px);
+  }
+
+  .home-scene-caption {
+    top: 296px;
+    bottom: auto;
+  }
+
+  .tower-inspector {
+    margin-top: 11px;
+  }
+
+  #tower-part-note {
+    min-height: 2.5em;
+  }
+}

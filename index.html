@@ -247,7 +247,9 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 </head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home" aria-labelledby="home-title">
-  <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意"></div>
+  <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意">
+    <span class="tower-marker" id="tower-marker" aria-hidden="true" hidden></span>
+  </div>
   <div class="hero-copy">
     <p class="home-kicker">中华民族文化数字博物馆</p>
     <h1 id="home-title" aria-label="山海经纬"><span>山海</span><span>经纬</span></h1>
@@ -257,6 +259,23 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <a class="btn home-map-link" href="#map">从地图开始</a>
     </div>
     <p class="home-scene-status" id="home-scene-status" role="status"></p>
+    <section class="tower-inspector" id="tower-inspector" aria-labelledby="tower-inspector-title" hidden>
+      <div class="tower-inspector-head">
+        <h2 id="tower-inspector-title">拆解侗族鼓楼</h2>
+        <button id="tower-explode" type="button" aria-pressed="false">展开屋檐</button>
+      </div>
+      <div class="tower-range">
+        <label for="tower-spread">展开程度</label>
+        <input id="tower-spread" type="range" min="0" max="100" value="0">
+        <output id="tower-spread-value" for="tower-spread">0%</output>
+      </div>
+      <div class="tower-parts" role="group" aria-label="选择鼓楼构件">
+        <button type="button" data-tower-part="roof" aria-pressed="false">屋檐</button>
+        <button type="button" data-tower-part="columns" aria-pressed="false">柱列</button>
+        <button type="button" data-tower-part="stone" aria-pressed="false">石台</button>
+      </div>
+      <p id="tower-part-note" role="status">拖动滑杆，看屋檐逐层分开，或选择构件侧看。</p>
+    </section>
   </div>
   <div class="home-scene-caption">
     <a href="#featured">贵州黎平 · 肇兴鼓楼</a>
