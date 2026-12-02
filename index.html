@@ -243,14 +243,15 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 }
 </style>
 <link rel="stylesheet" href="typography.css">
+<link rel="stylesheet" href="homepage.css">
 </head><body>
 <header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home" aria-labelledby="home-title">
   <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意"></div>
   <div class="hero-copy">
     <p class="home-kicker">中华民族文化数字博物馆</p>
-    <h1 id="home-title">山海<br>经纬</h1>
-    <p class="intro">从贵州侗寨的一座鼓楼出发，走进 56 个民族的服饰、技艺与节庆。</p>
+    <h1 id="home-title" aria-label="山海经纬"><span>山海</span><span>经纬</span></h1>
+    <p class="intro">从贵州侗寨的一座鼓楼出发，沿山河走进 56 个民族的服饰、技艺与节庆。</p>
     <div class="actions home-actions">
       <button class="btn gold" id="tower-lighting" type="button" aria-pressed="false" hidden>点亮鼓楼</button>
       <a class="btn home-map-link" href="#map">从地图开始</a>
@@ -265,10 +266,22 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     </div>
   </div>
   <nav class="home-exhibit-links" aria-label="从首页探索展馆">
-    <a href="#map">民族地图<span>按省区探索</span></a>
-    <a href="#peoples">服饰陈列<span>56 个卡通导览员</span></a>
-    <a href="#costume-trail">看图找服饰<span>四件档案，四道题</span></a>
-    <a href="#water-journey">梯田沙盘<span>追踪一滴水</span></a>
+    <a href="#map">
+      <span class="home-tile-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="home-link-copy"><strong>民族地图</strong><small>按省区探索</small></span>
+    </a>
+    <a href="#peoples">
+      <img src="assets/characters/miao.webp" alt="" width="650" height="820" fetchpriority="low">
+      <span class="home-link-copy"><strong>服饰陈列</strong><small>56 个卡通导览员</small></span>
+    </a>
+    <a href="#costume-trail">
+      <img src="assets/dopa.webp" alt="" fetchpriority="low">
+      <span class="home-link-copy"><strong>看图找服饰</strong><small>四张图，四道题</small></span>
+    </a>
+    <a href="#water-journey">
+      <img src="assets/hani.webp" alt="" fetchpriority="low">
+      <span class="home-link-copy"><strong>梯田沙盘</strong><small>追踪一滴水</small></span>
+    </a>
   </nav>
 </section>
 <section class="section mapsec" id="map" aria-labelledby="map-title">

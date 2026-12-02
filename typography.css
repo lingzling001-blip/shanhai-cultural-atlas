@@ -20,6 +20,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Atlas Sans";
+  src: url("assets/fonts/noto-sans-sc-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --serif: "Atlas Song", "Noto Serif SC", "Songti SC", "SimSun", serif;
   --sans: "Atlas Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -28,7 +35,8 @@
 
 body {
   font-family: var(--sans);
-  line-height: 1.7;
+  line-height: 1.72;
+  font-kerning: normal;
 }
 
 button, input, select {
@@ -49,7 +57,7 @@ button, input, select {
   font-family: var(--serif);
   font-weight: 700;
   line-height: 1.38;
-  letter-spacing: .025em;
+  letter-spacing: .045em;
 }
 
 .section h2 {
@@ -74,7 +82,7 @@ button, input, select {
 .nav .links {
   font-family: var(--sans);
   font-size: .81rem;
-  letter-spacing: .055em;
+  letter-spacing: .035em;
 }
 
 .home-exhibit-links a, .region-marker, .people-index a, .topic-links a, .home-scene-caption, button, summary {

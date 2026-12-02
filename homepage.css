@@ -1,0 +1,185 @@
+#home.hero {
+  min-height: 740px;
+  background: radial-gradient(ellipse at 77% 48%, #455c4d, #27382e 43%, #151d16 76%);
+  padding-bottom: 168px;
+}
+
+#home.hero::after {
+  background: linear-gradient(90deg, #111a14 0%, #141d16c0 27%, transparent 57%),
+    linear-gradient(0deg, #111a15 0%, transparent 27%);
+}
+
+#home #world {
+  inset: 5% 0 14% 30%;
+}
+
+#home h1 {
+  margin: .12em 0 .21em;
+  font-size: clamp(77px, 9.5vw, 150px);
+  letter-spacing: .025em;
+  line-height: .86;
+  color: #fff2d9;
+}
+
+#home h1 span {
+  display: block;
+}
+
+#home h1 span + span {
+  padding-inline-start: .18em;
+  color: #e2c38b;
+}
+
+.home-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: .08em;
+}
+
+.home-kicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+}
+
+#home .intro {
+  max-width: 340px;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: #eee3cd;
+}
+
+.home-actions .btn {
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding-inline: 17px;
+}
+
+.home-scene-caption {
+  bottom: 134px;
+}
+
+.home-exhibit-links {
+  bottom: 26px;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+}
+
+.home-exhibit-links a {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px;
+  background: #1c2a21eb;
+  border: 1px solid #b4a17a62;
+}
+
+.home-exhibit-links a + a {
+  border-left: 1px solid #b4a17a62;
+}
+
+.home-exhibit-links a:hover,
+.home-exhibit-links a:focus-visible {
+  background: #354a38;
+  border-color: #e0bb80;
+}
+
+.home-exhibit-links img,
+.home-tile-map {
+  width: 62px;
+  height: 59px;
+  display: block;
+  object-fit: cover;
+  background: #2d4537;
+}
+
+.home-exhibit-links a[href="#peoples"] img {
+  object-position: center 36%;
+}
+
+.home-exhibit-links a[href="#costume-trail"] img {
+  object-position: center 48%;
+}
+
+.home-exhibit-links strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: .99rem;
+  line-height: 1.45;
+  color: #fff0d2;
+}
+
+.home-exhibit-links small {
+  display: block;
+  margin-top: 3px;
+  color: #d8ceb4;
+  font-size: .75rem;
+  line-height: 1.42;
+}
+
+.home-exhibit-links .home-tile-map {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+  padding: 8px;
+}
+
+.home-tile-map i {
+  background: #89a285;
+  border: 1px solid #b6bfa2;
+}
+
+.home-tile-map i:nth-child(1) { grid-column: 1; grid-row: 1; }
+.home-tile-map i:nth-child(2) { grid-column: 2; grid-row: 2; background: #e6bb7b; }
+.home-tile-map i:nth-child(3) { grid-column: 4; grid-row: 1; }
+.home-tile-map i:nth-child(4) { grid-column: 3; grid-row: 2; }
+.home-tile-map i:nth-child(5) { grid-column: 3; grid-row: 3; }
+.home-tile-map i:nth-child(6) { grid-column: 4; grid-row: 2; }
+
+@media (max-width: 920px) {
+  .home-exhibit-links a { grid-template-columns: 46px minmax(0, 1fr); gap: 7px; }
+  .home-exhibit-links img, .home-tile-map { width: 46px; height: 49px; }
+}
+
+@media (max-width: 720px) {
+  #home.hero {
+    min-height: 750px;
+    padding: 343px 6vw 172px;
+  }
+
+  #home.hero::after {
+    background: linear-gradient(0deg, #111a15 0%, #111a15 44%, transparent 63%);
+  }
+
+  #home #world { inset: 32px 0 auto; height: 350px; }
+
+  #home h1 {
+    display: flex;
+    font-size: clamp(45px, 13vw, 69px);
+    white-space: nowrap;
+    line-height: 1;
+    margin-block: .14em .18em;
+  }
+
+  #home h1 span + span { padding-inline-start: .08em; }
+  #home .intro { font-size: .94rem; line-height: 1.65; margin-bottom: .7rem; }
+
+  .home-scene-caption { top: 317px; }
+  .home-exhibit-links { bottom: 17px; gap: 6px; }
+  .home-exhibit-links a:nth-child(3) { border-left: 1px solid #b4a17a62; }
+  .home-exhibit-links a:nth-child(n+3) { border-top: 1px solid #b4a17a62; }
+  .home-exhibit-links strong { font-size: .87rem; }
+  .home-exhibit-links small { font-size: .72rem; }
+  .home-exhibit-links .home-tile-map { padding: 6px; gap: 2px; }
+}
+
+@media (max-width: 350px) {
+  .home-exhibit-links a { grid-template-columns: 36px minmax(0, 1fr); gap: 5px; padding: 5px; }
+  .home-exhibit-links img, .home-tile-map { width: 36px; height: 42px; }
+}
