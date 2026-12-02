@@ -121,3 +121,49 @@ button, input, select {
   .nav .links a { font-size: .77rem; }
   .section h2 { letter-spacing: .015em; }
 }
+
+@font-face {
+  font-family: "Atlas Song";
+  src: url("assets/fonts/noto-serif-sc-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 4.9vw, 3.55rem);
+  letter-spacing: .055em;
+}
+.section h3 {
+  letter-spacing: .015em;
+}
+#home .intro, .feature-stops details p, .story p,
+.people-card .people-copy > p:not(.people-meta) {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.9;
+}
+.feature-stops summary, .tower-inspector h2, .home-scene-caption > a {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.people-meta, .showcase-place, .feature-kicker, .yi-kicker,
+.region-sites, .water-location, .exhibit-group {
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+.people-pattern figcaption, .costume-character figcaption,
+.showcase-card figcaption, .yi-model-credit, .water-credit {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+}
+.tower-range output, #trail-progress, #people-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .section h2 { font-size: clamp(1.78rem, 7.3vw, 2.5rem); letter-spacing: .025em; }
+  .people-card .people-copy > p:not(.people-meta) { line-height: 1.75; }
+}

@@ -100,3 +100,36 @@
 @media (max-width: 720px) {
   #home.hero::after { background: linear-gradient(0deg, #172729 0%, #172729 57%, transparent 72%); }
 }
+
+/* Heading, archival detail and selected controls share each gallery's accent. */
+.mapsec { --section-ink: #234d60; --section-accent: #377383; }
+.showcases { --section-ink: #4c3927; --section-accent: #936342; }
+.featured { --section-ink: #e2edf0; --section-accent: #9bc6d0; }
+.yi-special { --section-ink: #ffdec0; --section-accent: #e69b7b; }
+.costume-trail { --section-ink: #593e63; --section-accent: #825b88; }
+.peoples { --section-ink: #59402c; --section-accent: #995d36; }
+.atlas { --section-ink: #2e5149; --section-accent: #508173; }
+.story { --section-ink: #2b5445; --section-accent: #578b73; }
+.experiences { --section-ink: #deebeb; --section-accent: #a3cace; }
+
+:where(.mapsec, .showcases, .featured, .yi-special, .costume-trail, .peoples, .atlas, .story, .experiences) h2 {
+  color: var(--section-ink);
+}
+:where(.mapsec, .showcases, .featured, .yi-special, .costume-trail, .peoples, .atlas, .story, .experiences) :focus-visible {
+  outline: 2px solid var(--section-accent);
+  outline-offset: 3px;
+}
+#home h1 span:first-child { color: #fff4dd; }
+#home h1 span + span { color: #ebc38a; }
+.feature-kicker { color: #b3d5db; }
+.yi-kicker { color: #f2b499; }
+.people-card .people-meta { color: #825235; }
+.atlas .exhibit-info h3 { color: #2f554b; }
+.atlas .exhibit-group { color: #805735; }
+.atlas .source-link { color: #285c50; }
+.atlas .filter.active, .atlas .filter:hover { background: #30584f; border-color: #30584f; }
+.people-index a:focus-visible, .people-card:target { border-color: #a46749; }
+#trail-progress { color: #694675; }
+#trail-next:not([hidden]) { background: #5e4268; color: #fff7fa; border-color: #5e4268; }
+#costume-viewer-title { color: #523d31; }
+.costume-detail-controls button[aria-pressed="true"] { background: #345d54; border-color: #345d54; }
