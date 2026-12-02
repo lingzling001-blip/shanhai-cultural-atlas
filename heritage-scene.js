@@ -307,7 +307,7 @@ function toggleLighting() {
   lightingStatus.textContent = nightTarget ? '鼓楼已点亮。' : '已回到暮色。';
 }
 lightingButton.addEventListener('click', toggleLighting);
-lightingButton.hidden = false;
+
 
 const layoutGrid = new THREE.GridHelper(11, 22, 0xcba36b, 0x7d927c);
 layoutGrid.position.y = 0.002;
@@ -417,8 +417,17 @@ resetButton.addEventListener('click', () => {
   updateInspector();
   transitionCamera(overview);
 });
-resetButton.hidden = false;
-inspector.hidden = false;
+const modeButton = hero.querySelector('#tower-mode');
+function showModel(show) {
+  hero.dataset.scene = show ? 'model' : 'photo';
+  modeButton.textContent = show ? '看实景照片' : '看 3D 构造';
+  modeButton.setAttribute('aria-pressed', String(show));
+  inspector.hidden = lightingButton.hidden = resetButton.hidden = !show;
+  lightingStatus.hidden = !show;
+  renderNeeded = true;
+}
+modeButton.hidden = false;
+modeButton.addEventListener('click', () => showModel(hero.dataset.scene !== 'model'));
 host.classList.add('scene-ready');
 
 function updateStructure(time) {
@@ -497,5 +506,8 @@ observer.observe(host);
 const guidedParts = { roof: 'roof', base: 'columns' };
 for (const link of document.querySelectorAll('[data-tower-view]')) {
   link.hidden = false;
-  link.addEventListener('click', () => selectPart(guidedParts[link.dataset.towerView]));
+  link.addEventListener('click', () => {
+    showModel(true);
+    selectPart(guidedParts[link.dataset.towerView]);
+  });
 }
