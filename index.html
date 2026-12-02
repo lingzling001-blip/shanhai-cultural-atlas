@@ -241,12 +241,27 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   .showcase-card figure img { transition: filter .25s ease; }
   .showcase-card:focus-within figure img { filter: brightness(1.10); }
 }
+
+.culture-guide{background:#f3eada;color:#36352d}
+.guide-intro{max-width:620px;line-height:1.8;color:#5b5043;margin-bottom:22px}
+.guide-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.guide-route{--guide-accent:#80533c;border:1px solid #cdbba5;border-top:4px solid var(--guide-accent);background:#fffaf0;padding:18px;min-width:0}
+.guide-route[data-route="place"]{--guide-accent:#356a68}.guide-route[data-route="practice"]{--guide-accent:#73527b}
+.guide-route h3{color:var(--guide-accent);margin:0}.guide-route header>p{margin:6px 0}
+.guide-route ol{padding-left:1.45em;margin-bottom:0}.guide-route li{padding:10px 0;border-top:1px solid #e1d3bc}
+.guide-route li::marker{color:var(--guide-accent);font-weight:700}.guide-route h4{margin:0;font-size:1rem}
+.guide-route h4 a{color:var(--guide-accent);text-decoration:underline;text-underline-offset:4px}
+.guide-route li p{margin:5px 0 8px;line-height:1.7}
+.guide-check{display:inline-flex;align-items:center;gap:.42em;font-size:.87rem;color:#50483a;cursor:pointer}
+.guide-check input{accent-color:var(--guide-accent);width:1rem;height:1rem}
+.guide-progress{color:var(--guide-accent);font-size:.86rem;font-weight:700}
+@media(max-width:900px){.guide-routes{grid-template-columns:1fr}.guide-route{padding:15px}}
 </style>
 <link rel="stylesheet" href="typography.css">
 <link rel="stylesheet" href="homepage.css">
 <link rel="stylesheet" href="palette.css">
 </head><body>
-<header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
+<header class="nav"><a class="brand" href="#"><span class="seal"><span>华</span></span>山海经纬 · CULTURAL ATLAS</a><nav class="links"><a href="#home">首页</a><a href="#culture-guide">文化导览</a><a href="#showcases">代表展台</a><a href="#yi-special">彝族特展</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a><a href="#map">民族地图</a><a href="#spirit">文化精神</a></nav><a class="navbtn" href="#peoples">进入展馆</a></header>
 <section class="hero" id="home" aria-labelledby="home-title">
   <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意">
     <span class="tower-marker" id="tower-marker" aria-hidden="true" hidden></span>
@@ -257,7 +272,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p class="intro">从贵州侗寨的一座鼓楼出发，沿山河走进 56 个民族的服饰、技艺与节庆。</p>
     <div class="actions home-actions">
       <button class="btn gold" id="tower-lighting" type="button" aria-pressed="false" hidden>点亮鼓楼</button>
-      <a class="btn home-map-link" href="#map">从地图开始</a>
+      <a class="btn home-map-link" href="#culture-guide">开始文化导览</a>
     </div>
     <p class="home-scene-status" id="home-scene-status" role="status"></p>
     <section class="tower-inspector" id="tower-inspector" aria-labelledby="tower-inspector-title" hidden>
@@ -303,6 +318,10 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <span class="home-link-copy"><strong>梯田沙盘</strong><small>追踪一滴水</small></span>
     </a>
   </nav>
+</section>
+<section id="culture-guide" class="section culture-guide" aria-labelledby="guide-title">
+<h2 id="guide-title">文化导览</h2><p class="guide-intro">按兴趣选一条路线。每站带着一个问题去看展，看完回来勾选。进度保存在当前浏览器。</p>
+<div class="guide-routes"><article class="guide-route" data-route="dress"><header><h3>从一件衣服读文化</h3><p>把实物、织造过程与图案放在一起看。</p><p class="guide-progress" hidden role="status"></p></header><ol><li><h4><a href="#people-miao">看一件黄平苗族节庆女上衣</a></h4><p>打开服饰图和馆藏对照，找一找衣襟和袖口的装饰分别落在哪些位置。</p><label class="guide-check" hidden><input type="checkbox" value="people-miao"> 我已看过这一站</label></li><li><h4><a href="#loom-exhibit">看经线和纬线怎样交织</a></h4><p>逐步播放织机，注意两组经线分开之后，梭子才有空间带着纬线穿过。</p><label class="guide-check" hidden><input type="checkbox" value="loom-exhibit"> 我已看过这一站</label></li><li><h4><a href="#costume-trail">用四件档案练习观察</a></h4><p>先辨认器形、材料和纹带，再看答案和出处。把润黎筒裙和傣族筒裙放在一起比较。</p><label class="guide-check" hidden><input type="checkbox" value="costume-trail"> 我已看过这一站</label></li></ol></article><article class="guide-route" data-route="place"><header><h3>从山林走进村寨</h3><p>观察水路、建筑与人们共同生活的方式。</p><p class="guide-progress" hidden role="status"></p></header><ol><li><h4><a href="#water-journey">跟一滴水走过哈尼梯田</a></h4><p>放水后观察水经过的三个位置。想一想，为什么只看到稻田，还不足以理解整个梯田景观？</p><label class="guide-check" hidden><input type="checkbox" value="water-journey"> 我已看过这一站</label></li><li><h4><a href="#featured">走进肇兴侗寨的鼓楼</a></h4><p>把实景照片和模型对照，先看屋檐，再看底层柱列。留意柱列围出的公共空间。</p><label class="guide-check" hidden><input type="checkbox" value="featured"> 我已看过这一站</label></li><li><h4><a href="#map-region-guizhou">在地图上比较图鉴地点</a></h4><p>从贵州的苗族与侗族展项开始，再点云南。观察一个省区内出现了哪些不同的文化实践。</p><label class="guide-check" hidden><input type="checkbox" value="map-region-guizhou"> 我已看过这一站</label></li></ol></article><article class="guide-route" data-route="practice"><header><h3>从器物看见手艺与节日</h3><p>跟着一件物品、一段声音和一段影像，认识文化怎样进入生活。</p><p class="guide-progress" hidden role="status"></p></header><ol><li><h4><a href="#yi-special">近看彝族漆碗</a></h4><p>切换纹带和内壁视角，再看馆藏照片。试着说出制胎、髹漆和彩绘各改变了器物的什么。</p><label class="guide-check" hidden><input type="checkbox" value="yi-special"> 我已看过这一站</label></li><li><h4><a href="#exhibit-nanyin">听辨泉州南音的乐器</a></h4><p>顺着档案先听琵琶与洞箫，再留意拍板。看清照片记录的是哪一处演出。</p><label class="guide-check" hidden><input type="checkbox" value="exhibit-nanyin"> 我已看过这一站</label></li><li><h4><a href="#yi-film">看凉山火把节影像</a></h4><p>留意报道中节庆场面和村寨日常之间的切换。看完后打开非遗档案，对照报道与项目说明。</p><label class="guide-check" hidden><input type="checkbox" value="yi-film"> 我已看过这一站</label></li></ol></article></div>
 </section>
 <section class="section mapsec" id="map" aria-labelledby="map-title">
   <header class="region-intro">
@@ -2072,4 +2091,5 @@ revealLinkedExhibit();
 <script type="module" src="costume-trail.js"></script>
 <script type="module" src="exhibit-motion.js"></script>
 <script type="module" src="click-feedback.js"></script>
+<script type="module" src="culture-guide.js"></script>
 </body></html>
