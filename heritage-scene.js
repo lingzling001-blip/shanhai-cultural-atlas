@@ -184,6 +184,8 @@ const daytimeFog = new THREE.Color(0x17231e);
 const eveningFog = new THREE.Color(0x1d283e);
 let nightTarget = 0;
 let nightBlend = 0;
+let lightingStarted = 0;
+let nightFlairActive = false;
 
 function paintLighting() {
   const blend = nightBlend;
@@ -199,6 +201,7 @@ function paintLighting() {
 
 function toggleLighting() {
   nightTarget = 1 - nightTarget;
+  lightingStarted = performance.now();
   hero.dataset.lighting = nightTarget ? 'night' : 'day';
   lightingButton.setAttribute('aria-pressed', String(Boolean(nightTarget)));
   lightingButton.textContent = nightTarget ? '回到暮色' : '点亮鼓楼';
@@ -208,11 +211,23 @@ lightingButton.addEventListener('click', toggleLighting);
 lightingButton.hidden = false;
 
 const observer = new IntersectionObserver(([entry]) => {
-  renderer.setAnimationLoop(entry.isIntersecting ? () => {
+  renderer.setAnimationLoop(entry.isIntersecting ? (time) => {
     const next = reducedMotion.matches || Math.abs(nightTarget - nightBlend) < 0.003
       ? nightTarget : THREE.MathUtils.lerp(nightBlend, nightTarget, 0.08);
     if (next !== nightBlend) {
       nightBlend = next;
+      paintLighting();
+    }
+    const seconds = Math.max(0, (time - lightingStarted) / 1000);
+    const sparkle = nightTarget && !reducedMotion.matches && seconds < 4;
+    if (sparkle) {
+      const envelope = Math.sin(seconds / 4 * Math.PI);
+      const variation = envelope * Math.sin(seconds * 4.2);
+      glowMaterial.opacity = nightBlend * (0.58 + 0.12 * variation);
+      starMaterial.opacity = nightBlend * (0.7 + 0.20 * variation);
+      nightFlairActive = true;
+    } else if (nightFlairActive) {
+      nightFlairActive = false;
       paintLighting();
     }
     controls.update();

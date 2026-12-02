@@ -225,6 +225,22 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .costume-hotspot{position:absolute;z-index:1;right:5%;top:var(--hotspot-y);transform:translateY(-50%);padding:3px 6px;background:#314638;color:#fff5de;border:1px solid #eee0b8;font-size:.76rem;min-height:30px;box-shadow:0 1px 6px #3d332c66}
 .costume-hotspot:hover{background:#597b5e}.costume-viewer-portrait:not([data-detail="full"]) .costume-hotspot{display:none}
 @media(max-width:720px){.costume-trail-activity{grid-template-columns:1fr}.trail-photo img{height:245px}}
+
+@keyframes trail-reveal {
+  from { opacity: .62; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes answer-highlight {
+  from { box-shadow: 0 0 0 0 #557d59a0; }
+  to { box-shadow: 0 0 0 6px #557d5900; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #trail-feedback[data-result] { animation: trail-reveal .32s ease-out both; }
+  #trail-choices button[data-answer="correct"] { animation: answer-highlight .52s ease-out; }
+  .showcase-card figure { overflow: hidden; }
+  .showcase-card figure img { transition: filter .25s ease; }
+  .showcase-card:focus-within figure img { filter: brightness(1.10); }
+}
 </style>
 <link rel="stylesheet" href="typography.css">
 </head><body>
@@ -2021,5 +2037,6 @@ revealLinkedExhibit();
 <script type="module" src="people-directory.js"></script>
 <script type="module" src="costume-viewer.js"></script>
 <script type="module" src="costume-trail.js"></script>
+<script type="module" src="exhibit-motion.js"></script>
 <script type="module" src="click-feedback.js"></script>
 </body></html>
