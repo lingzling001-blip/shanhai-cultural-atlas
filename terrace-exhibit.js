@@ -144,22 +144,57 @@ function mount() {
     setProgress(value);
   }
 
-  release.addEventListener('click', () => {
+  const testButton = exhibit.querySelector('#water-test');
+  const testResult = exhibit.querySelector('#water-test-result');
+  const obstruction = add(new THREE.BoxGeometry(0.31, 0.16, 0.19),
+    new THREE.MeshStandardMaterial({ color: 0xb65c37, emissive: 0x652a12 }), 0, 0, 0);
+  const blockedAt = (forestEnd + villageEnd) / 2;
+  obstruction.position.copy(route.getPoint(blockedAt));
+  obstruction.visible = false;
+
+  function playTo(destination, onComplete = () => {}) {
     skipTo(0);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      skipTo(1);
+      skipTo(destination);
+      onComplete();
       return;
     }
     const started = performance.now();
     function flow(time) {
-      const value = Math.min(1, (time - started) / 6600);
+      const value = Math.min(destination, (time - started) / 5800);
       setProgress(value);
-      if (value < 1) animation = requestAnimationFrame(flow);
+      if (value < destination) animation = requestAnimationFrame(flow);
+      else onComplete();
     }
     animation = requestAnimationFrame(flow);
+  }
+  function clearTest() {
+    obstruction.visible = false;
+    testButton.textContent = '开始排查';
+    testResult.textContent = '';
+  }
+  testButton.addEventListener('click', () => {
+    if (!obstruction.visible) {
+      obstruction.visible = true;
+      testButton.textContent = '清理水渠并复测';
+      testResult.textContent = '跟着亮起的水路，观察水停在什么地方。';
+      playTo(blockedAt, () => {
+        testResult.textContent = '找到断点了：水停在村寨旁的水渠，下游梯田仍然是暗的。';
+      });
+    } else {
+      clearTest();
+      testResult.textContent = '水渠已恢复，观察下游田面是否亮起。';
+      playTo(1, () => {
+        testResult.textContent = '下游田面亮了。山林提供水，沟渠把水送到田里，疏通和日常维护都需要人一起做。';
+      });
+    }
   });
-  reset.addEventListener('click', () => skipTo(0));
-  for (const [index, button] of stops.entries()) button.addEventListener('click', () => skipTo(stopsAt[index]));
+  testButton.hidden = false;
+  release.addEventListener('click', () => { clearTest(); playTo(1); });
+  reset.addEventListener('click', () => { clearTest(); skipTo(0); });
+  for (const [index, button] of stops.entries()) {
+    button.addEventListener('click', () => { clearTest(); skipTo(stopsAt[index]); });
+  }
 
   function resize() {
     camera.aspect = stage.clientWidth / Math.max(1, stage.clientHeight);

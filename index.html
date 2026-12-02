@@ -256,6 +256,13 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
 .guide-check input{accent-color:var(--guide-accent);width:1rem;height:1rem}
 .guide-progress{color:var(--guide-accent);font-size:.86rem;font-weight:700}
 @media(max-width:900px){.guide-routes{grid-template-columns:1fr}.guide-route{padding:15px}}
+
+.water-mission{padding:12px 14px;margin:14px 0;border:1px solid #8baca0;background:#1c3028}
+.water-mission h4{margin:0;color:#e7f4e7;font-size:1rem}
+.water-mission p{font-size:.9rem}
+.water-mission button{background:#d4ecce;color:#21372b;border:1px solid #d4ecce;padding:8px 12px;font-weight:700}
+.water-mission a{color:#cae9d4;text-decoration:underline;text-underline-offset:3px;font-size:.86rem}
+.water-mission #water-test-result:empty{display:none}
 </style>
 <link rel="stylesheet" href="typography.css">
 <link rel="stylesheet" href="homepage.css">
@@ -272,7 +279,7 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
     <p class="intro">从贵州侗寨的一座鼓楼出发，沿山河走进 56 个民族的服饰、技艺与节庆。</p>
     <div class="actions home-actions">
       <button class="btn gold" id="tower-lighting" type="button" aria-pressed="false" hidden>点亮鼓楼</button>
-      <a class="btn home-map-link" href="#culture-guide">开始文化导览</a>
+      <a class="btn home-map-link" href="#water-journey">追查消失的水</a>
     </div>
     <p class="home-scene-status" id="home-scene-status" role="status"></p>
     <section class="tower-inspector" id="tower-inspector" aria-labelledby="tower-inspector-title" hidden>
@@ -587,6 +594,13 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <p class="water-location">云南红河 · 哈尼梯田</p>
       <h3 id="water-title">让一滴水走过哈尼梯田</h3>
       <p>从山林放出一滴水，看它沿沟渠经过村寨，所到之处，田面依次亮起。也可以直接跳到其中一站。</p>
+      <div class="water-mission">
+        <h4>任务：找出水停在哪一站</h4>
+        <p>山林有来水，下方田面却没亮。先猜水会停在山林、村寨旁的水渠，还是田间，再用模型验证。</p>
+        <button type="button" id="water-test" hidden>开始排查</button>
+        <p id="water-test-result" role="status"></p>
+        <a href="#hani-showcase">对照多依树照片和遗产档案</a>
+      </div>
       <div class="water-actions" hidden>
         <div class="water-command"><button type="button" id="water-release">放出一滴水</button><button type="button" id="water-reset">重置水路</button></div>
         <div class="water-stops" role="group" aria-label="水路观察点">
