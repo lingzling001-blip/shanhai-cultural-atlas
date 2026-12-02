@@ -1,0 +1,102 @@
+/* Gallery colors follow the materials and landscapes shown in each exhibit. */
+#home.hero {
+  background: radial-gradient(ellipse at 74% 38%, #526d65, #263e43 46%, #172729 83%);
+}
+#home.hero::after {
+  background: linear-gradient(90deg, #152528 0%, #182b2bd0 28%, transparent 58%),
+              linear-gradient(0deg, #172729, transparent 29%);
+}
+#home .home-exhibit-links a {
+  background: #233b40;
+  border-color: #58757a;
+}
+#home .home-exhibit-links a:hover, #home .home-exhibit-links a:focus-visible {
+  background: #345358;
+  border-color: #e5c38e;
+}
+.tower-inspector {
+  background: linear-gradient(135deg, #324d50, #1c3034);
+}
+
+.mapsec {
+  background: #dde8ec;
+  color: #233c48;
+}
+.region-intro p, .region-footnote { color: #455e68; }
+.region-map {
+  background: radial-gradient(ellipse at 28% 24%, #f2f8f8, #c6dbe2);
+  border-color: #91aab6;
+}
+.region-marker {
+  background: #f5f9fa;
+  color: #254350;
+  border-color: #8cabb7;
+}
+.region-marker:hover, .region-marker[aria-current="true"] {
+  background: #315769;
+  color: #fff7e5;
+  border-color: #315769;
+}
+.region-results { background: #f5f8f7; border-color: #9ab1b8; }
+.region-panel h3, .region-panel h4 a { color: #234655; }
+.region-sites { color: #625139; }
+.region-panel li { border-color: #ccdadd; }
+.region-panel li p { color: #344f5b; }
+.region-panel li > a { color: #23586d; }
+
+.showcases { background: #f5efe4; color: #302b24; }
+.showcase-intro p { color: #5d5142; }
+.showcase-card {
+  background: #fffbf2;
+  border-color: #c9baa4;
+  border-top: 3px solid var(--gallery-accent, #49736a);
+  box-shadow: 0 9px 25px #4130180c;
+}
+.showcase-yi { --gallery-accent: #934334; }
+.showcase-dong { --gallery-accent: #3e6272; }
+.showcase-li { --gallery-accent: #785678; }
+.showcase-hani { --gallery-accent: #467563; }
+.showcase-card figcaption { color: #5f5144; background: #f2e9da; }
+.showcase-copy h3, .showcase-studies h3 { color: #332c25; }
+.showcase-copy .showcase-place { color: var(--gallery-accent, #456355); }
+.showcase-enter {
+  border-color: var(--gallery-accent, #456355);
+  color: var(--gallery-accent, #456355);
+}
+.showcase-enter:hover { background: var(--gallery-accent, #456355); color: #fffaf1; }
+.showcase-studies article { border-color: #c8b8a2; }
+.showcase-studies a { color: #365e52; }
+
+.featured { background: linear-gradient(145deg, #233a46, #203039); }
+.feature-photo { border-color: #6c878b; background: #142831; }
+.feature-stops details { border-color: #627c84; }
+.yi-special { background: radial-gradient(ellipse at 21% 13%, #603328, #3e201f 53%, #2b1a1c); }
+.yi-reading { background: #482c28; border-color: #93634e; }
+.yi-viewer, .yi-model-credit { background: #31201e; }
+#yi-model { background: radial-gradient(ellipse, #6b4132, #2e1c20 74%); }
+.yi-film { background: #25191b; border-color: #976647; }
+
+.costume-trail { background: #e9e0ec; color: #3d2e43; }
+.trail-intro p { color: #59465d; }
+.costume-trail-activity { background: #fbf7fc; border-color: #bfa9c2; }
+.trail-photo { background: #352b3d; color: #f2e1ee; }
+#trail-progress { color: #654269; }
+#trail-choices button, #trail-next { background: #fcf8fc; color: #422e48; border-color: #a88cab; }
+#trail-choices button:hover, #trail-next:hover { background: #e9d9ea; }
+#trail-choices button[data-answer="correct"] { background: #d9e8d7; border-color: #607b60; }
+#trail-choices button[data-answer="selected"] { background: #f3dfd9; border-color: #a97062; }
+
+.peoples { background: #f1e5d3; }
+.people-card { background: #fff9ed; border-top-color: #a67e4f; box-shadow: 0 6px 16px #4b37220e; }
+.people-index a { background: #fcf4e4; }
+.people-index a:hover { background: #e8d1ac; }
+.atlas { background: #f5f1e9; }
+.atlas .card { background: #fdfaf3; border-color: #c9bcaa; }
+.atlas figcaption { background: #ece4d8; }
+.story { background: #dce9e2; }
+.story .reading { background: #f2f7f2; border-color: #9db7aa; }
+.experiences { background: #28363e; }
+
+@media (max-width: 720px) {
+  #home.hero::after { background: linear-gradient(0deg, #172729 0%, #172729 57%, transparent 72%); }
+}
