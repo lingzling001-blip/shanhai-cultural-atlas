@@ -284,20 +284,22 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
   .nav.compact-nav .links{gap:6px 10px}
 }
 </style>
-<link rel="stylesheet" href="home-archive.css">
+<link rel="stylesheet" href="home-exhibition.css">
 </head><body>
 <header class="nav compact-nav">
   <a class="brand" href="#home"><span class="seal" aria-hidden="true"><span>华</span></span>山海经纬</a>
   <nav class="links" aria-label="展馆导航"><a href="#culture-guide">导览</a><a href="#map">地图</a><a href="#peoples">民族陈列</a><a href="#atlas">专题图鉴</a></nav>
 </header>
 <section class="hero" id="home" aria-labelledby="home-title">
+  <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意">
+    <span class="tower-marker" id="tower-marker" aria-hidden="true" hidden></span>
+  </div>
   <div class="hero-copy">
     <p class="home-kicker">中华民族文化数字博物馆</p>
     <h1 id="home-title" aria-label="山海经纬"><span>山海</span><span>经纬</span></h1>
     <p class="intro">山上的水去哪儿了？跟着一滴水走进哈尼梯田。</p>
     <div class="actions home-actions">
       <a class="btn gold" href="#water-journey">追查消失的水</a>
-      <button class="btn" id="tower-mode" type="button" aria-pressed="false" hidden>看 3D 构造</button>
       <button class="btn" id="tower-lighting" type="button" aria-pressed="false" hidden>点亮鼓楼</button>
     </div>
     <p class="home-scene-status" id="home-scene-status" role="status"></p>
@@ -319,19 +321,16 @@ html{scroll-padding-top:85px}.atlas .lead,.intro,.mapcopy p,.story p,.exp p{font
       <p id="tower-part-note" role="status">拖动滑杆，看屋檐逐层分开，或选择构件侧看。</p>
     </section>
   </div>
-  <figure class="home-archive">
-    <div class="home-archive-stage">
-      <img class="home-archive-photo" src="assets/dong.webp" width="591" height="850" alt="贵州黎平肇兴侗寨鼓楼实景，可见多层屋檐和底层柱列" fetchpriority="high">
-      <div id="world" role="img" aria-label="参考肇兴鼓楼制作的侗族鼓楼三维示意">
-    <span class="tower-marker" id="tower-marker" aria-hidden="true" hidden></span>
-  </div>
+  <div class="home-scene-caption">
+    <a class="home-reference" href="#featured">
+      <img src="assets/dong.webp" alt="" width="591" height="850">
+      <span>贵州黎平 · 肇兴鼓楼<span class="home-reference-credit">实景与资料 · Doron / CC BY-SA 3.0</span></span>
+    </a>
+    <div class="home-scene-tools">
+      <span class="scene-controls">拖动旋转 · 滚轮缩放</span>
+      <button type="button" id="replay" hidden>重置视角</button>
     </div>
-    <figcaption class="home-scene-caption">
-      <a href="#featured">贵州黎平 · 肇兴鼓楼</a>
-      <span class="home-archive-credit"><a href="https://commons.wikimedia.org/wiki/File:ZhaoxingDrumTower.jpg">Doron · 原图</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span>
-      <div class="home-scene-tools"><button type="button" id="replay" hidden>重置视角</button></div>
-    </figcaption>
-  </figure>
+  </div>
 </section>
 <section class="water-journey" id="water-journey" aria-labelledby="water-title">
     <div class="water-stage" role="img" aria-label="哈尼梯田水路示意，展示山林、村寨和多层梯田">

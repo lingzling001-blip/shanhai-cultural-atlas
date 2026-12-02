@@ -1,0 +1,50 @@
+#home.hero {
+  background: radial-gradient(ellipse at 72% 42%, #43534a, #293931 43%, #1a2822 76%);
+}
+#home.hero::before {
+  background: radial-gradient(ellipse at 70% 45%, #4c4d40, #24303c 42%, #172421 79%);
+}
+#home.hero::after {
+  background: linear-gradient(90deg, #1a2822 0%, #1a2822bb 27%, transparent 56%),
+              linear-gradient(0deg, #17251e, transparent 27%);
+}
+#home #world { opacity: 1; }
+#home .tower-inspector {
+  background: #26372f;
+  border-color: #7d8876;
+  border-top-color: #b6a583;
+  box-shadow: none;
+}
+#home .home-actions #tower-lighting { box-shadow: none; }
+#home .home-scene-caption {
+  padding: 8px 10px;
+  background: #202d26e8;
+  border: 1px solid #9295808a;
+  text-align: left;
+}
+#home .home-reference {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f3e7cc;
+  text-decoration: none;
+}
+.home-reference img {
+  width: 36px;
+  height: 48px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.home-reference-credit {
+  display: block;
+  color: #d6caaf;
+  font: .74rem/1.55 var(--sans);
+  margin-top: 2px;
+}
+#home .home-scene-tools { margin-top: 5px; }
+@media (max-width: 720px) {
+  #home.hero::after { background: linear-gradient(0deg, #1a2822, #1a2822 55%, transparent 72%); }
+  #home .home-scene-caption { top: 274px; padding: 5px 7px; }
+  .home-reference img { width: 24px; height: 32px; }
+  .home-reference-credit { font-size: .66rem; }
+}

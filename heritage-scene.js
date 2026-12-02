@@ -244,26 +244,6 @@ scene.traverse(object => {
 });
 const ground = mesh(new THREE.CylinderGeometry(19, 19, 0.36, 64), material(0x293d34), 0, -0.20, 0);
 ground.receiveShadow = true;
-const hills = new THREE.DodecahedronGeometry(1, 1);
-const nearRock = material(0x344d3f);
-const farRock = material(0x3e5550);
-for (const [x, z, w, h, depth] of [[-9,-5,5.5,2.7,3],[7,-9,5.5,3.7,4],[-2,-12,7,4.1,3],[12,-7,4.3,2.8,2.8],[-4,-19,8,4.9,3]]) {
-  const hill = mesh(hills, z < -10 ? farRock : nearRock, x, -0.5, z);
-  hill.scale.set(w, h, depth);
-}
-const treeGeometry = new THREE.ConeGeometry(0.43, 1.26, 5);
-const trees = new THREE.InstancedMesh(treeGeometry, material(0x2d493a), 34);
-const tree = new THREE.Object3D();
-for (let i = 0; i < trees.count; i++) {
-  const side = i % 2 ? -1 : 1;
-  const scale = 0.51 + (i * 7 % 11) / 20;
-  tree.position.set(side * (3.4 + (i * 9 % 23) / 6), scale * 0.58, -1.4 - (i * 13 % 31) / 5);
-  tree.scale.setScalar(scale);
-  tree.rotation.y = i * 0.7;
-  tree.updateMatrix();
-  trees.setMatrixAt(i, tree.matrix);
-}
-scene.add(trees);
 const starsGeometry = new THREE.BufferGeometry();
 const stars = [];
 for (let i = 0; i < 140; i++) {
@@ -307,7 +287,7 @@ function toggleLighting() {
   lightingStatus.textContent = nightTarget ? '鼓楼已点亮。' : '已回到暮色。';
 }
 lightingButton.addEventListener('click', toggleLighting);
-
+lightingButton.hidden = false;
 
 const layoutGrid = new THREE.GridHelper(11, 22, 0xcba36b, 0x7d927c);
 layoutGrid.position.y = 0.002;
@@ -417,17 +397,8 @@ resetButton.addEventListener('click', () => {
   updateInspector();
   transitionCamera(overview);
 });
-const modeButton = hero.querySelector('#tower-mode');
-function showModel(show) {
-  hero.dataset.scene = show ? 'model' : 'photo';
-  modeButton.textContent = show ? '看实景照片' : '看 3D 构造';
-  modeButton.setAttribute('aria-pressed', String(show));
-  inspector.hidden = lightingButton.hidden = resetButton.hidden = !show;
-  lightingStatus.hidden = !show;
-  renderNeeded = true;
-}
-modeButton.hidden = false;
-modeButton.addEventListener('click', () => showModel(hero.dataset.scene !== 'model'));
+resetButton.hidden = false;
+inspector.hidden = false;
 host.classList.add('scene-ready');
 
 function updateStructure(time) {
@@ -506,8 +477,5 @@ observer.observe(host);
 const guidedParts = { roof: 'roof', base: 'columns' };
 for (const link of document.querySelectorAll('[data-tower-view]')) {
   link.hidden = false;
-  link.addEventListener('click', () => {
-    showModel(true);
-    selectPart(guidedParts[link.dataset.towerView]);
-  });
+  link.addEventListener('click', () => selectPart(guidedParts[link.dataset.towerView]));
 }
