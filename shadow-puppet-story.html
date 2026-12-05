@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171315">
+  <title>灯影入梦 · 互动皮影小戏台</title>
+  <style>
+    :root{color-scheme:dark;--ink:#171315;--paper:#f1dfbd;--gold:#e5bd74;--red:#a94736;--muted:#c2b7a7;--line:#ffffff24}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:"Noto Serif SC","Songti SC",serif;min-height:100vh}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{width:min(1180px,92vw);margin:auto}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.12em}.brand{display:flex;align-items:center;gap:12px}.seal{width:30px;height:30px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:17px}.nav{display:flex;gap:26px;color:#d4c8b5}.nav a:hover{color:var(--gold)}.sound{background:transparent;border:1px solid #ad8b55;color:var(--gold);padding:8px 12px;font-size:12px}
+    .hero{padding:55px 0 24px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}.kicker,.eyebrow{font:11px/1.4 ui-monospace,monospace;letter-spacing:.17em;color:var(--gold)}h1{font-size:clamp(38px,6vw,68px);font-weight:500;letter-spacing:.12em;margin:12px 0 8px}.hero p{color:var(--muted);font-size:15px;line-height:1.9;margin:0;max-width:590px}.hero-note{font-size:12px;line-height:1.8;text-align:right;color:#a79a86}
+    .play-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.8fr);gap:18px;padding:20px 0 70px}.theater,.story-card{border:1px solid #89714b66;background:#211c1d}.theater-head{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.act{font:11px ui-monospace,monospace;color:var(--gold);letter-spacing:.15em}.stage-name{font-size:13px;color:#d7c7ad}.stage{position:relative;overflow:hidden;aspect-ratio:1.7;background:radial-gradient(ellipse at 52% 33%,#d8a969 0,#9a5740 25%,#39252a 72%,#22191c 100%);transition:background .5s}.stage[data-scene="river"]{background:radial-gradient(ellipse at 50% 34%,#d7bf83 0,#52717b 31%,#24333c 76%,#182126 100%)}.stage[data-scene="village"]{background:radial-gradient(ellipse at 52% 32%,#f2cd80 0,#a35836 28%,#46282b 70%,#23191d 100%)}.stage[data-scene="moon"]{background:radial-gradient(ellipse at 53% 33%,#d2d1bc 0,#646c7b 23%,#303340 62%,#191b25 100%)}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff2cc18,transparent 45%,#110e11a8)}.stage svg{width:100%;height:100%;display:block;position:relative;z-index:1}.scene-caption{position:absolute;left:18px;bottom:15px;z-index:3;color:#fff1d1;font-size:12px;letter-spacing:.12em;text-shadow:0 2px 8px #171315;pointer-events:none}.puppet{transition:transform .28s ease}.puppet .arm{transform-box:fill-box;transform-origin:top center;transition:transform .25s ease}.puppet.wave .arm{transform:rotate(-35deg)}.puppet .bodyline{stroke:#e9b962;stroke-width:3;fill:none;opacity:.78}.puppet .joint{fill:#d18b45;stroke:#24191a;stroke-width:2}.stage[data-light="on"]::before{content:"";position:absolute;z-index:2;inset:-30%;pointer-events:none;background:radial-gradient(ellipse at 52% 50%,#ffe9b433,transparent 45%);mix-blend-mode:screen}
+    .controlbar{padding:15px 18px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;background:#191618}.controlbar label{font-size:12px;color:#d8c9b2;white-space:nowrap}.range-wrap{display:flex;gap:12px;align-items:center;color:var(--gold);font:11px ui-monospace,monospace}.range-wrap input{width:100%;accent-color:var(--gold)}.mini-btn,.choice,.primary{border:1px solid #977846;background:transparent;color:#f1dfbd;padding:10px 13px;transition:.2s}.mini-btn:hover,.choice:hover{background:#3a2b24;border-color:var(--gold)}.mini-btn{white-space:nowrap;font-size:12px}.theater-foot{border-top:1px solid var(--line);padding:10px 18px;color:#a99c89;font-size:11px;line-height:1.7}
+    .story-card{padding:23px;display:flex;flex-direction:column;min-height:100%}.story-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.story-top span:last-child{color:#b2a48f;font-size:11px}.story-card h2{font-weight:500;font-size:25px;letter-spacing:.08em;margin:22px 0 12px}.story-text{font-size:14px;line-height:2;color:#ded2bf;min-height:130px;margin:0}.choices{display:grid;gap:10px;margin-top:20px}.choice{text-align:left;line-height:1.6;font-size:13px;padding:13px 14px}.choice::before{content:"✦";color:var(--gold);padding-right:10px}.choice:disabled{opacity:.45;cursor:default}.end-note{margin-top:auto;padding-top:24px;color:#a89a84;font-size:11px;line-height:1.8}.primary{background:var(--gold);color:#20191a;border-color:var(--gold);padding:12px 18px;font-size:13px}.primary:hover{background:#f1d49a}.replay{margin-top:18px;width:100%;display:none}.replay.show{display:block}.toast{min-height:20px;color:var(--gold);font-size:11px;margin-top:9px}
+    .about{border-top:1px solid var(--line);padding:27px 0 35px;display:grid;grid-template-columns:1fr 2fr;gap:35px;color:#b7aa98}.about h2{font-size:18px;color:#e9d9bb;font-weight:500;margin:0}.about p{font-size:12px;line-height:1.9;margin:0;max-width:690px}.footer{border-top:1px solid var(--line);padding:17px 0 28px;display:flex;justify-content:space-between;gap:15px;color:#938777;font:10px ui-monospace,monospace;letter-spacing:.08em}.notice{font-family:inherit;letter-spacing:0;text-align:right}
+    @media(max-width:850px){.play-layout{grid-template-columns:1fr}.story-card{min-height:400px}.story-text{min-height:0}.about{grid-template-columns:1fr;gap:12px}}
+    @media(max-width:560px){.shell{width:91vw}.topbar{height:62px}.nav{gap:12px;font-size:11px}.nav a:nth-child(2){display:none}.sound{padding:7px 9px;font-size:11px}.hero{grid-template-columns:1fr;padding-top:38px}.hero-note{text-align:left}.play-layout{padding-top:14px}.theater-head{padding:13px}.stage{aspect-ratio:1.15}.controlbar{grid-template-columns:1fr auto;gap:10px}.controlbar label{grid-column:1/-1}.range-wrap{grid-column:1}.mini-btn{grid-column:2;grid-row:2}.story-card{padding:19px}.footer{flex-direction:column}.notice{text-align:left}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="灯影小戏台首页"><span class="seal">影</span><span>灯影小戏台</span></a>
+    <nav class="nav" aria-label="主导航"><a href="#story">入戏</a><a href="#about">皮影小知识</a></nav>
+    <button class="sound" id="soundButton" type="button" aria-pressed="false">♫　锣鼓声：关</button>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero">
+      <div><div class="kicker">AN INTERACTIVE SHADOW PLAY</div><h1>灯影入梦</h1><p>月色落在旧戏台。今晚，你来掌灯、操偶，也来决定故事会走向哪里。</p></div>
+      <div class="hero-note">互动故事原型<br>建议打开声音，开始演出</div>
+    </section>
+    <section class="play-layout" id="story" aria-label="互动皮影故事">
+      <div class="theater">
+        <div class="theater-head"><span class="act" id="actLabel">序幕 · 戏台初亮</span><span class="stage-name" id="sceneLabel">临河古镇</span></div>
+        <div class="stage" id="stage" data-scene="start" data-light="off">
+          <svg viewBox="0 0 900 520" role="img" aria-label="月下古镇戏台与可移动的皮影角色">
+            <defs><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#fff3d2" stop-opacity=".22"/><stop offset="1" stop-color="#f6d596" stop-opacity=".04"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <path d="M0 0h900v520H0z" fill="url(#screen)"/>
+            <circle cx="672" cy="123" r="58" fill="#f7d897" opacity=".9" filter="url(#glow)"/><circle cx="672" cy="123" r="48" fill="#f7d897"/>
+            <path d="M0 290Q110 222 214 279T438 268T654 262T900 245V520H0Z" fill="#34252a" opacity=".78"/><path d="M0 347Q144 290 275 350T528 337T900 322V520H0Z" fill="#261f25"/>
+            <path d="M0 408Q130 376 255 414T500 408T900 394V520H0Z" fill="#17252b" opacity=".88"/><path d="M0 443q90-15 180 2t180 0 180 0 180 0 180 0" fill="none" stroke="#b6c8bd" stroke-opacity=".35" stroke-width="3"/>
+            <g fill="#21191d"><path d="M96 310v-92h23v92zm-15-91 27-47 27 47zM777 327v-104h25v104zm-17-103 29-52 29 52z"/><path d="M578 331v-74h112v74zM565 260l69-49 70 49z"/><path d="M591 276h20v55h-20zm53 0h20v55h-20z"/></g>
+            <g stroke="#e7c17e" stroke-opacity=".36" fill="none"><path d="M0 62h900M25 0v520M875 0v520"/><path d="M34 62l416 94L866 62" stroke-width="2"/></g>
+            <g id="puppet" class="puppet" transform="translate(455 0)">
+              <path d="M0 252V128M-7 253l-4-112M6 253l9-110" stroke="#36201d" stroke-width="4" opacity=".78"/>
+              <path d="M-29 206q-28 29-40 72l20 12q22-24 39-34z" fill="#23191d" stroke="#e4b45f" stroke-width="3"/>
+              <path d="M-32 276q28-26 62 0l22 98-102 0z" fill="#26191d" stroke="#edc269" stroke-width="4"/>
+              <path d="M-48 374l-21 92q20 14 42 0l23-81 20 81q20 12 41-2l-8-90z" fill="#23191d" stroke="#d89c4e" stroke-width="3"/>
+              <path d="M-21 280q20 13 42 0M-36 303q35 18 68 0M-50 375q46 16 96 0" fill="none" stroke="#d6a04f" stroke-width="3"/>
+              <circle cx="0" cy="228" r="38" fill="#2a1b1d" stroke="#e6b762" stroke-width="4"/>
+              <path d="M-38 220q9-53 42-55 36 4 38 54l-22-12-17 12-17-11z" fill="#25191c" stroke="#e7bd70" stroke-width="3"/>
+              <path d="M-15 233h6m18 0h6M-3 247q7 6 14 0" fill="none" stroke="#edc86f" stroke-width="3"/>
+              <g class="arm" id="puppetArm"><path d="M25 292q49 10 69 40" fill="none" stroke="#26191d" stroke-width="22" stroke-linecap="round"/><path d="M25 292q49 10 69 40" class="bodyline"/><circle cx="94" cy="332" r="10" class="joint"/><path d="M94 332l22 55" stroke="#33201e" stroke-width="8" stroke-linecap="round"/></g>
+              <path d="M-31 290q-30 4-46 33" fill="none" stroke="#24191b" stroke-width="19" stroke-linecap="round"/><path d="M-31 290q-30 4-46 33" fill="none" stroke="#d8ac62" stroke-width="2"/><circle cx="-77" cy="323" r="8" fill="#d89b4b"/>
+              <path d="M0 264v25m-52-36 19 21m82-19-21 20" stroke="#d99d4e" stroke-width="4" opacity=".82"/>
+            </g>
+            <path d="M60 45v420M840 45v420" stroke="#e4bd79" stroke-opacity=".72" stroke-width="5"/><path d="M40 50h820M40 467h820" stroke="#e4bd79" stroke-opacity=".72" stroke-width="5"/>
+          </svg>
+          <div class="scene-caption" id="sceneCaption">一盏灯，照见一段奇遇</div>
+        </div>
+        <div class="controlbar">
+          <label for="puppetPosition">试着操纵影偶</label>
+          <div class="range-wrap"><span>左</span><input id="puppetPosition" type="range" min="22" max="78" value="50" aria-label="移动影偶位置"><span>右</span></div>
+          <button class="mini-btn" id="waveButton" type="button">让影偶挥手</button>
+        </div>
+        <div class="theater-foot"><span id="feedback" aria-live="polite">拖动滑杆移动影偶，再选择故事走向。</span></div>
+      </div>
+      <aside class="story-card">
+        <div class="story-top"><span class="eyebrow" id="chapter">第 1 幕 · 奇遇</span><span id="progress">序幕</span></div>
+        <h2 id="storyTitle">月下的纸燕</h2>
+        <p class="story-text" id="storyText">更深了，老戏台的灯却忽然亮起。一只纸燕从幕布后飞出，叼走了掌灯人的红穗。你要跟上去，还是先问问河边的摆渡人？</p>
+        <div class="choices" id="choices" role="group" aria-label="选择故事走向"></div>
+        <p class="end-note">你的选择会改变下一幕。每条路都有不同的戏。</p>
+        <button class="primary replay" id="replayButton" type="button">再演一次</button>
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </aside>
+    </section>
+    <section class="about" id="about"><h2>幕后的手艺</h2><p>皮影戏以影偶、幕布、灯光和操纵表演讲述故事。本页是互动设计原型，角色为原创示意插画；正式介绍时，可以再补充具体地区的皮影风格、传承人资料与影像来源。</p></section>
+  </main>
+  <footer class="shell footer"><span>灯影入梦 · 互动网页概念稿</span><span class="notice">文化内容待按具体地区资料校订</span></footer>
+  <script>
+    const nodes={
+      start:{act:"序幕 · 戏台初亮",scene:"临河古镇",sceneKey:"start",caption:"一盏灯，照见一段奇遇",chapter:"第 1 幕 · 奇遇",progress:"序幕",title:"月下的纸燕",text:"更深了，老戏台的灯却忽然亮起。一只纸燕从幕布后飞出，叼走了掌灯人的红穗。你要跟上去，还是先问问河边的摆渡人？",choices:[["燕子飞向河埠头，我追上去", "river"],["先去问问守夜的摆渡人", "boat"]]},
+      river:{act:"第一幕 · 河上追踪",scene:"雾起渡口",sceneKey:"river",caption:"水面浮着一串微光",chapter:"第 2 幕 · 渡口",progress:"追踪纸燕",title:"河面上的灯火",text:"雾气漫过石阶，纸燕停在一艘乌篷船上。船头有盏灯，船尾却传来轻轻的敲击声。你会先点亮船灯，还是循着声音去找？",choices:[["点亮船灯，照看前路", "lantern"],["循着敲击声，走进芦苇荡", "reed"]]},
+      boat:{act:"第一幕 · 摆渡人的话",scene:"古镇桥边",sceneKey:"village",caption:"桥影摇摇，远处鼓声渐近",chapter:"第 2 幕 · 线索",progress:"听见传说",title:"一段旧戏文",text:"摆渡人说，红穗是戏班的信物，纸燕会把它带到今夜最后一场戏的地方。远处有两条路：一条通向老戏楼，一条通向河边灯市。",choices:[["赶去老戏楼，看最后一场戏", "stage"],["去灯市找那只纸燕", "market"]]},
+      lantern:{act:"终幕 · 灯火相认",scene:"灯火归来",sceneKey:"village",caption:"一盏灯，照亮归途",chapter:"第 3 幕 · 结局",progress:"结局一",title:"归来的红穗",text:"灯光照亮船舱，纸燕把红穗轻轻放在影偶手中。摆渡人敲起木鱼，河面上的灯一盏盏亮起来。今夜的故事，成了古镇新的传说。",choices:[]},
+      reed:{act:"终幕 · 芦苇深处",scene:"月下芦苇",sceneKey:"moon",caption:"月亮藏进芦苇的影子里",chapter:"第 3 幕 · 结局",progress:"结局二",title:"会唱歌的纸燕",text:"你在芦苇深处找到一群纸燕。它们随着风声起落，像在合唱一支古老的曲子。红穗挂在最高的芦苇上，微风一吹，整片河岸都亮了起来。",choices:[]},
+      stage:{act:"终幕 · 戏台重逢",scene:"灯火归来",sceneKey:"village",caption:"台上台下，都是故事的人",chapter:"第 3 幕 · 结局",progress:"结局三",title:"戏中有你",text:"戏楼里正在演一出寻找红穗的戏。台上的影偶正要谢幕，掌灯人却从观众席里认出了你。你走上台，和影偶一起向满堂灯火行礼。",choices:[]},
+      market:{act:"终幕 · 灯市相逢",scene:"灯市夜游",sceneKey:"village",caption:"灯影之间，纸燕轻轻落下",chapter:"第 3 幕 · 结局",progress:"结局四",title:"灯市里的新朋友",text:"灯市上，孩子们正追着纸燕奔跑。你把红穗系在一盏新做的灯笼上，纸燕落在灯顶。小小的戏台从此多了一个新角色：今晚的你。",choices:[]}
+    };
+    const stage=document.querySelector('#stage'), puppet=document.querySelector('#puppet'), slider=document.querySelector('#puppetPosition');
+    const choices=document.querySelector('#choices'), feedback=document.querySelector('#feedback'), replay=document.querySelector('#replayButton');
+    let soundOn=false, audioContext=null, current='start';
+    function render(key){current=key;const n=nodes[key];document.querySelector('#actLabel').textContent=n.act;document.querySelector('#sceneLabel').textContent=n.scene;document.querySelector('#sceneCaption').textContent=n.caption;document.querySelector('#chapter').textContent=n.chapter;document.querySelector('#progress').textContent=n.progress;document.querySelector('#storyTitle').textContent=n.title;document.querySelector('#storyText').textContent=n.text;stage.dataset.scene=n.sceneKey;choices.replaceChildren();n.choices.forEach(([label,next])=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=label;b.addEventListener('click',()=>{render(next);feedback.textContent='剧情已推进：'+nodes[next].title+'。继续操纵影偶，看看下一幕。';if(soundOn)playNote(520,.12)});choices.appendChild(b)});replay.classList.toggle('show',n.choices.length===0);if(n.choices.length)feedback.textContent='拖动滑杆移动影偶，再选择故事走向。'}
+    slider.addEventListener('input',()=>{puppet.setAttribute('transform',`translate(${slider.value*9} 0)`);feedback.textContent='影偶正在幕布上移动。'});
+    document.querySelector('#waveButton').addEventListener('click',()=>{puppet.classList.toggle('wave');feedback.textContent=puppet.classList.contains('wave')?'影偶向你挥了挥手。':'影偶回到原来的动作。';if(soundOn)playNote(660,.1)});
+    document.querySelector('#soundButton').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.setAttribute('aria-pressed',String(soundOn));e.currentTarget.textContent=soundOn?'♫　锣鼓声：开':'♫　锣鼓声：关';if(soundOn){stage.dataset.light='on';playNote(392,.18);feedback.textContent='锣鼓已响起。再次点击可关闭声音。'}else{stage.dataset.light='off';feedback.textContent='锣鼓声已关闭。'}});
+    function playNote(freq,duration){try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration)}catch(_){feedback.textContent='当前浏览器未能播放声音，但故事仍可继续。'}}
+    replay.addEventListener('click',()=>{slider.value=50;puppet.setAttribute('transform','translate(450 0)');puppet.classList.remove('wave');render('start');feedback.textContent='灯重新亮起，故事从头开始。'});
+    render('start');
+  </script>
+</body>
+</html>
